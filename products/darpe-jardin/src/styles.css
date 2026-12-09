@@ -578,7 +578,7 @@ p {
     color: rgb(34 88 61);
   }
   50% {
-    color: rgb(34 88 61 / 35%);
+    color: rgb(34 88 61 / 65%);
   }
 }
 
@@ -602,7 +602,7 @@ p {
     opacity: 1;
   }
   50% {
-    opacity: 0.2;
+    opacity: 0.5;
   }
 }
 
