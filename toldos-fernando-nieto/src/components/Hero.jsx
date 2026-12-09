@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="hero-shade" />
       <div className="wrap hero-in">
         <span className="kicker">Utrera · Toda la provincia de Sevilla</span>
-        <h1>Sombra a tu medida,<br />fabricada e instalada.</h1>
+        <h1>Toldos a medida.</h1>
         <p>Toldos, velas, pérgolas y cortinas. Más de 20 años llevando a casa de nuestros clientes calidad y garantía.</p>
         <div className="hero-cta">
           <a className="btn lime" href="#presupuesto">Calcular presupuesto</a>
