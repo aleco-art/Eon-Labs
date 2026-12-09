@@ -91,7 +91,7 @@ h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}h3{font-size:1.1rem}
 .qty{display:flex;align-items:center;gap:1rem}
 .qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 1.4rem 'DM Sans';cursor:pointer}
 .qty button:hover{background:var(--navy);color:#fff}.qty output{font-size:1.5rem;font-weight:800;min-width:3ch;text-align:center;color:var(--navy)}.qty em{color:var(--mut);font-style:normal}
-.hero2{background:radial-gradient(900px 480px at 90% -10%,#fff1e3 0,transparent 60%),var(--cream);padding:clamp(2.5rem,6vw,5rem) 0}
+.hero2{background:#fff;padding:clamp(2.5rem,6vw,5rem) 0}
 .hero2-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
 .hero2 h1{font-size:clamp(2.4rem,5.4vw,4.1rem);margin:1rem 0 1.1rem}
 .mark{color:var(--org)}
