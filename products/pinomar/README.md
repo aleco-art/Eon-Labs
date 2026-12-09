@@ -5,7 +5,7 @@ Web estática (HTML/CSS/JS, sin build) + una función serverless para reseñas d
 - `config.js` → teléfono/WhatsApp, dirección y **todas las tarifas de la calculadora** (valores provisionales).
 - `app.js` → calculadora, mensaje de WhatsApp y carga de reseñas.
 - `api/reviews.js` → reseñas automáticas desde Google Places API (New), caché 12 h.
-- `tools/make_art.py` → regenera logo 8-bit, favicon y escena (`python3 tools/make_art.py`).
+- `tools/make_art.py` → regenera logo 8-bit y favicon (`python3 tools/make_art.py`).
 
 ## Desplegar en Vercel
 1. Importar el repo y poner **Root Directory** = `products/pinomar`.
