@@ -2,7 +2,7 @@ name: Deploy Fontanería Álvarez + Toldos Fernando Nieto to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/peaceful-galileo-uoqays]
+    branches: [main]
     paths: ['fontaneria-alvarez/**', 'toldos-fernando-nieto/**', '.github/workflows/fontaneria-pages.yml']
   workflow_dispatch:
 
