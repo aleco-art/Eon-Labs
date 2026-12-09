@@ -1,9 +1,9 @@
-name: Deploy Fontanería Álvarez to GitHub Pages
+name: Deploy Fontanería Álvarez + Toldos Fernando Nieto to GitHub Pages
 
 on:
   push:
     branches: [main, claude/peaceful-galileo-uoqays]
-    paths: ['fontaneria-alvarez/**', '.github/workflows/fontaneria-pages.yml']
+    paths: ['fontaneria-alvarez/**', 'toldos-fernando-nieto/**', '.github/workflows/fontaneria-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,9 +23,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build Toldos Fernando Nieto
+        working-directory: toldos-fernando-nieto
+        run: npm install --no-audit --no-fund && npm run build
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r fontaneria-alvarez/. _site/
+          mkdir _site/toldos
+          cp -r toldos-fernando-nieto/dist/. _site/toldos/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: fontaneria-alvarez
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
