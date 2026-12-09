@@ -555,6 +555,7 @@ p {
 }
 
 .hero h1 {
+  isolation: isolate;
   margin-top: 22px;
   font-size: clamp(2.4rem, 4.6vw, 3.7rem);
   line-height: 1.05;
@@ -574,11 +575,23 @@ p {
   position: absolute;
   left: 2%;
   right: 2%;
-  bottom: 0.04em;
-  height: 0.16em;
-  background: rgb(185 88 58 / 28%);
-  border-radius: 4px;
+  bottom: 0.02em;
+  height: 0.08em;
+  background: #000;
+  border-radius: 999px;
   z-index: -1;
+  animation: underline-twinkle 2.8s ease-in-out infinite;
+}
+
+/* Subrayado negro que titila suavemente */
+@keyframes underline-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
 }
 
 .hero__lead {
