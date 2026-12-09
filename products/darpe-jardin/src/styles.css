@@ -568,6 +568,18 @@ p {
   color: var(--green-700);
   position: relative;
   white-space: nowrap;
+  /* Se anima el color y no la opacidad para no apagar también el subrayado */
+  animation: accent-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes accent-twinkle {
+  0%,
+  100% {
+    color: rgb(34 88 61);
+  }
+  50% {
+    color: rgb(34 88 61 / 35%);
+  }
 }
 
 .accent::after {
