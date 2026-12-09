@@ -1,9 +1,11 @@
 import { BUSINESS } from '../config'
 import { WaIcon } from './Icons'
+import BoltRain from './BoltRain'
 
 export default function Hero() {
   return (
     <section className="hero2" id="top">
+      <BoltRain color="#ea580c" opacity={0.28} />
       <div className="wrap hero2-grid">
         <div>
           <span className="kicker dark">Electricistas · Vélez-Málaga y Axarquía</span>
