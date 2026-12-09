@@ -10,7 +10,6 @@ import Reviews from './components/Reviews'
 import Contact from './components/Contact'
 import { BUSINESS } from './config'
 import { WaIcon } from './components/Icons'
-import BoltRain from './components/BoltRain'
 
 export default function App() {
   return (
@@ -20,7 +19,6 @@ export default function App() {
         <Hero />
         <Services />
         <section id="presupuesto" className="sec quote">
-          <BoltRain color="#ffd166" opacity={0.3} count={16} />
           <div className="wrap">
             <div className="head"><span className="kicker lime">Presupuesto</span><h2>Calcula el presupuesto en 3s</h2></div>
             <div className="qgrid">

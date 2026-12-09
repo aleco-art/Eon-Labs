@@ -1,15 +1,13 @@
 import { BUSINESS } from '../config'
 import { WaIcon } from './Icons'
-import BoltRain from './BoltRain'
 
 export default function Hero() {
   return (
     <section className="hero2" id="top">
-      <BoltRain color="#ea580c" opacity={0.3} />
       <div className="wrap hero2-grid">
         <div>
           <span className="kicker dark">Electricistas · Vélez-Málaga y Axarquía</span>
-          <h1>Electricidad segura, <span className="mark">sin sorpresas.</span></h1>
+          <h1>Servicios de Electricistas de <span className="mark">Gran experiencia.</span></h1>
           <p className="lead">Averías, cuadros eléctricos, iluminación, boletines y puntos de recarga. Presupuesto claro antes de empezar.</p>
           <div className="hero-cta">
             <a className="btn lime" href="#presupuesto">Calcular presupuesto</a>

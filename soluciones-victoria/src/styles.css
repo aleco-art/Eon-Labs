@@ -119,11 +119,3 @@ h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}h3{font-size:1.1rem}
 
 .hero2,.quote,.contact{position:relative;overflow:hidden}
 .hero2>.wrap,.quote>.wrap,.contact>.wrap{position:relative;z-index:1}
-.bolt-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.rb{position:absolute;top:-12%;width:var(--s);height:calc(var(--s)*1.5);opacity:0;background:var(--c);
- -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36'%3E%3Cpath d='M14 0 2 20h8l-3 16 15-23h-9z'/%3E%3C/svg%3E") center/contain no-repeat;
- mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36'%3E%3Cpath d='M14 0 2 20h8l-3 16 15-23h-9z'/%3E%3C/svg%3E") center/contain no-repeat;
- animation:rb-fall var(--d) linear var(--w) infinite,rb-flick var(--f) steps(1,end) var(--w) infinite}
-@keyframes rb-fall{from{transform:translate3d(0,0,0) rotate(var(--r))}to{transform:translate3d(var(--x),125vh,0) rotate(calc(var(--r) + 14deg))}}
-@keyframes rb-flick{0%{opacity:.0}6%{opacity:var(--o)}9%{opacity:.04}13%{opacity:var(--o)}40%{opacity:calc(var(--o)*.6)}44%{opacity:.03}48%{opacity:var(--o)}78%{opacity:calc(var(--o)*.7)}82%{opacity:.02}86%{opacity:var(--o)}100%{opacity:.0}}
-@media(prefers-reduced-motion:reduce){.bolt-rain{display:none}}

@@ -1,11 +1,9 @@
 import { BUSINESS } from '../config'
 import Logo from './Logo'
 import { WaIcon } from './Icons'
-import BoltRain from './BoltRain'
 export default function Contact() {
   return (
     <section id="contacto" className="sec contact">
-      <BoltRain color="#ffd166" opacity={0.28} />
       <div className="wrap cgrid">
         <div>
           <Logo light size={52} />
