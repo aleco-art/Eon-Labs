@@ -5,6 +5,7 @@ Portfolio de proyectos, vibe-coded apps, agents y código de Eon Labs.
 ## Productos
 
 - [`products/presupuesto-facil`](products/presupuesto-facil): aplicación de presupuestos para instaladores y pequeñas empresas de servicios.
+- [`products/day-reformas`](products/day-reformas): landing de Day Reformas (Ayamonte) con calculadora de presupuesto por WhatsApp y reseña de Google asistida.
 
 ## Landing V1
 
