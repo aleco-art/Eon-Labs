@@ -5,6 +5,7 @@ Portfolio de proyectos, vibe-coded apps, agents y código de Eon Labs.
 ## Productos
 
 - [`products/presupuesto-facil`](products/presupuesto-facil): aplicación de presupuestos para instaladores y pequeñas empresas de servicios.
+- [`products/darpe-jardin`](products/darpe-jardin): landing de una empresa de jardinería con calculadora de presupuesto vinculada a WhatsApp.
 
 ## Landing V1
 
