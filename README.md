@@ -6,6 +6,10 @@ Portfolio de proyectos, vibe-coded apps, agents y código de Eon Labs.
 
 - [`products/presupuesto-facil`](products/presupuesto-facil): aplicación de presupuestos para instaladores y pequeñas empresas de servicios.
 
+## Clientes
+
+- [`clients/transportes-miguel-raya`](clients/transportes-miguel-raya): landing selectiva para Transportes Miguel Raya (Montilla, Córdoba). HTML estático, desplegado en Vercel.
+
 ## Landing V1
 
 La primera aplicación del repositorio es el sitio público de Eon Labs: landing comercial, showroom de cinco herramientas demostrativas y brief guiado para iniciar un proyecto.
