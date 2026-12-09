@@ -2,13 +2,13 @@
 
 Landing estática (HTML + CSS + JS, sin build) para Transportes Miguel Raya S.L., Montilla (Córdoba).
 
-**Enfoque (v2):** landing comercial centrada en los tres servicios (transporte de mercancías, maquinaria para obra y contenedores), con un presupuesto por pasos y un calendario de reserva que envía la solicitud completa por WhatsApp. Mantiene un tono cuidado y profesional para atraer a empresas.
+**Enfoque (v3):** el calculador de presupuesto y fecha es el protagonista: está en la portada, nada más entrar. El cliente elige servicio, configura los detalles, escoge día y franja en el calendario y envía la solicitud completa por WhatsApp. Debajo, los tres servicios (transporte de mercancías, maquinaria para obra y contenedores), las ventajas y el contacto. Paleta blanco, azul y negro; tipografía DM Sans.
 
 ## Estructura
 
 - `index.html`: contenido y SEO (Open Graph, JSON-LD `LocalBusiness`).
-- `styles.css`: estilos. Fuentes Fraunces y Manrope alojadas en `fonts/` (OFL), sin llamadas a Google Fonts.
-- `main.js`: animaciones y el asistente de presupuesto (servicio → detalles → fecha y franja → contacto). Al enviar abre WhatsApp con la solicitud redactada.
+- `styles.css`: estilos. Fuente DM Sans (variable) alojada en `fonts/` (OFL), sin llamadas a Google Fonts.
+- `main.js`: animaciones y el calculador (servicio → detalles → fecha y franja → contacto), con barra de progreso, ticket de resumen en vivo, deslizadores de duración y atajos a los primeros días libres. Al enviar abre WhatsApp con la solicitud redactada.
   Todo lo configurable está en el objeto `CONFIG` al principio del archivo:
   - `whatsapp`: número que recibe las solicitudes.
   - `slots`: franjas horarias por día de la semana (domingo cerrado, sábado solo mañana).
@@ -29,7 +29,8 @@ Tomados de directorios públicos (Páginas Amarillas, Axesor, Infoempresa, Iberi
 
 ## Mejoras recomendadas
 
-- Sustituir la ilustración del hero por fotos reales: camiones, Miguel, la nave en Montilla. Es lo que más cercanía aporta.
+- Si el cliente pasa sus tarifas base, el calculador puede mostrar un precio orientativo en tiempo real (ahora indica "A medida, sin compromiso" y el precio se envía por WhatsApp).
+- Añadir fotos reales: camiones, maquinaria, Miguel, la nave en Montilla. Es lo que más cercanía aporta.
 - Añadir dos o tres testimonios reales de clientes, con nombre y empresa y su permiso.
 - Dominio propio (p. ej. `transportesmiguelraya.es`).
 

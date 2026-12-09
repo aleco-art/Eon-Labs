@@ -8,7 +8,7 @@ Portfolio de proyectos, vibe-coded apps, agents y código de Eon Labs.
 
 ## Clientes
 
-- [`clients/transportes-miguel-raya`](clients/transportes-miguel-raya): landing comercial para Transportes Miguel Raya (Montilla, Córdoba) con presupuesto y calendario de reserva por WhatsApp. HTML estático, desplegado en Vercel.
+- [`clients/transportes-miguel-raya`](clients/transportes-miguel-raya): landing comercial para Transportes Miguel Raya (Montilla, Córdoba) con calculador de presupuesto y fecha conectado a WhatsApp. HTML estático, desplegado en Vercel.
 
 ## Landing V1
 
