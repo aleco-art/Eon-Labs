@@ -569,7 +569,7 @@ p {
   position: relative;
   white-space: nowrap;
   /* Se anima el color y no la opacidad para no apagar también el subrayado */
-  animation: accent-twinkle 2.8s ease-in-out infinite;
+  animation: accent-twinkle 2s ease-in-out infinite;
 }
 
 @keyframes accent-twinkle {
@@ -592,7 +592,7 @@ p {
   background: #000;
   border-radius: 999px;
   z-index: -1;
-  animation: underline-twinkle 2.8s ease-in-out infinite;
+  animation: underline-twinkle 2s ease-in-out infinite;
 }
 
 /* Subrayado negro que titila suavemente */
