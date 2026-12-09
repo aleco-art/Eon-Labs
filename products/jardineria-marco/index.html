@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jardinería Marco · Jardines y mantenimiento en Rincón de la Victoria, Málaga</title>
+<meta name="description" content="Jardinería Marco: diseño y mantenimiento de jardines y comunidades, riego, poda, contenedores de restos, tierra y compost y miniexcavaciones en Rincón de la Victoria y toda Málaga. Calcula tu presupuesto al instante.">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<style>
+:root{--ink:#10261a;--forest:#1d6b3a;--leaf:#3dbb4f;--lime:#b9f06a;--cream:#f5f0d6;--earth:#8a5526;--sun:#ffd23f;--terra:#d95b2e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* pixel look: bordes escalonados con box-shadow */
+.px{border:0;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none;padding:12px 22px;margin:4px;cursor:pointer;font-size:1rem;font-family:inherit;border:0;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),4px 8px 0 0 var(--ink),8px 4px 0 0 var(--ink);transition:transform .08s}
+.btn:hover{transform:translate(2px,2px)}
+.btn.alt{background:var(--lime)}
+.btn.wa{background:#25d366}
+header{background:var(--ink);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{height:52px;image-rendering:pixelated}
+nav a{color:var(--cream);text-decoration:none;font-weight:700;margin-left:22px;font-size:.95rem}
+nav a:hover{color:var(--sun)}
+@media(max-width:700px){nav a.h{display:none}}
+.hero{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:84px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{margin:20px 0 28px;font-size:1.15rem;max-width:34em;color:#d9d6bd}
+.hero .photo{aspect-ratio:7/5;background:url(img/hero.svg) center/cover;image-rendering:pixelated}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;font-size:.85rem;font-weight:700;color:var(--lime)}
+.badges span{border:2px solid var(--forest);padding:4px 10px}
+.band{height:16px;background:repeating-linear-gradient(90deg,var(--leaf) 0 16px,var(--forest) 16px 32px)}
+section{padding:80px 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.lead{max-width:38em;color:#3b5244;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.card{background:#fff;overflow:hidden;margin:4px}
+.card .ph{aspect-ratio:4/3;background-size:cover;background-position:center;image-rendering:pixelated}
+.card div.t{padding:18px 20px 22px}
+.card h3{font-size:1.15rem;margin-bottom:6px}
+.card p{font-size:.95rem;color:#3b5244}
+.plain{background:var(--ink);color:var(--cream)}
+.plain .lead{color:#c9d3c4}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;counter-reset:s}
+.steps div{counter-increment:s;border:3px solid var(--forest);padding:20px}
+.steps div::before{content:counter(s);display:inline-block;background:var(--sun);color:var(--ink);font-weight:900;width:34px;height:34px;line-height:34px;text-align:center;margin-bottom:10px}
+.steps b{display:block;color:var(--lime);margin-bottom:4px}
+/* calculadora */
+#presupuesto{background:var(--lime)}
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+@media(max-width:860px){.hero .wrap,.calc{grid-template-columns:1fr}.hero .photo{order:-1}}
+.panel{background:var(--cream);padding:26px;margin:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:inherit;font-weight:800;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.f{margin-bottom:18px}
+.f label,.f .l{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.f select,.f input[type=number]{width:100%;padding:10px 12px;font:inherit;border:3px solid var(--ink);background:#fff;color:var(--ink)}
+.f input[type=range]{width:100%;accent-color:var(--forest)}
+.rv{float:right;font-weight:900;color:var(--forest)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.92rem;background:#fff;border:2px solid var(--ink);padding:8px 10px;cursor:pointer}
+.checks input{accent-color:var(--forest);width:18px;height:18px}
+.qty{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.qty{grid-template-columns:1fr}}
+.out{background:var(--ink);color:var(--cream);padding:26px;margin:4px;position:sticky;top:84px}
+.out small{color:#b4c4b0}
+.big{font-size:clamp(2rem,5vw,2.8rem);font-weight:900;color:var(--sun);line-height:1.05;margin:6px 0 2px}
+.out ul{list-style:none;padding:0;margin:18px 0;font-size:.92rem}
+.out li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:2px dotted var(--forest)}
+.out li.tot{border:0;font-weight:800;color:var(--lime)}
+.note{font-size:.8rem;color:#9fb39a;margin-top:14px}
+footer{background:var(--ink);color:var(--cream);padding:48px 0 28px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+footer img{height:60px;image-rendering:pixelated;margin-bottom:12px}
+footer h4{color:var(--lime);margin-bottom:8px}
+footer p,footer a{font-size:.95rem;color:#d9d6bd}
+.legal{grid-column:1/-1;border-top:2px solid var(--forest);padding-top:18px;font-size:.8rem;color:#8ca38a}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:10px;background:#25d366;color:var(--ink);font-weight:800;text-decoration:none;padding:12px 18px;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),4px 8px 0 0 var(--ink),8px 4px 0 0 var(--ink);transition:transform .08s}
+.wa-float:hover{transform:translate(2px,2px)}
+.wa-float svg{width:26px;height:26px;fill:var(--ink)}
+@media(max-width:520px){.wa-float span{display:none}.wa-float{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#"><img src="logo.svg" alt="Jardinería Marco"></a>
+    <nav><a class="h" href="#servicios">Servicios</a><a class="h" href="#proceso">Cómo trabajamos</a><a href="#presupuesto">Presupuesto</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Jardines que se ven <em>cuidados</em> todo el año.</h1>
+      <p>Diseño y mantenimiento de jardines particulares y comunidades en Rincón de la Victoria y toda Málaga, de El Limonar a la Axarquía. Calcula tu presupuesto en un minuto.</p>
+      <a class="btn" href="#presupuesto">Calcular presupuesto</a>
+      <a class="btn alt" href="tel:+34667036931">Llamar ahora</a>
+      <div class="badges"><span>Jardinería Marco</span><span>Rincón de la Victoria · Málaga</span><span>Toda la provincia</span></div>
+    </div>
+    <div class="photo px" role="img" aria-label="Jardín cuidado con césped y arbustos"></div>
+  </div>
+</div>
+<div class="band"></div>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>Todo lo que tu jardín necesita</h2>
+    <p class="lead">Desde el mantenimiento de una comunidad hasta el diseño completo de un jardín nuevo con riego y movimiento de tierras.</p>
+    <div class="cards">
+      <article class="card px"><div class="ph" style="background-image:url(img/comunidad.svg)"></div><div class="t"><h3>Mantenimiento y comunidades</h3><p>Visitas periódicas para césped, setos, riego y limpieza. Para chalets y comunidades de vecinos.</p></div></article>
+      <article class="card px"><div class="ph" style="background-image:url(img/riego.svg)"></div><div class="t"><h3>Diseño y riego</h3><p>Proyectamos tu jardín: parterres, plantación a medida e instalación de sistemas de riego.</p></div></article>
+      <article class="card px"><div class="ph" style="background-image:url(img/poda.svg)"></div><div class="t"><h3>Poda y contenedores</h3><p>Poda de árboles, palmeras y setos, con contenedores para retirar los restos de poda.</p></div></article>
+      <article class="card px"><div class="ph" style="background-image:url(img/tierra.svg)"></div><div class="t"><h3>Tierra, compost y miniexcavaciones</h3><p>Suministro de tierra y compost y trabajos de miniexcavadora para preparar o reformar tu terreno.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="plain">
+  <div class="wrap">
+    <h2>Así trabajamos</h2>
+    <p class="lead">Sin sorpresas: sabes qué se hace y cuánto cuesta antes de empezar.</p>
+    <div class="steps">
+      <div><b>Cuéntanos</b>Calcula una estimación aquí o escríbenos por WhatsApp.</div>
+      <div><b>Visita</b>Vemos el jardín y afinamos el presupuesto sin compromiso.</div>
+      <div><b>Plan</b>Acordamos tareas y frecuencia por escrito.</div>
+      <div><b>Cuidado continuo</b>Nos ocupamos y tú solo disfrutas del jardín.</div>
+    </div>
+  </div>
+</section>
+
+<section id="presupuesto">
+  <div class="wrap">
+    <h2>Calculadora de presupuesto</h2>
+    <p class="lead" style="color:#1d3a29">Elige el tipo de trabajo y ajusta los datos. Es una estimación orientativa; el precio final se confirma tras visitar el jardín.</p>
+    <div class="calc">
+      <div class="panel px">
+        <div class="tabs" id="tabs">
+          <button type="button" data-m="mant" aria-pressed="true">Mantenimiento</button>
+          <button type="button" data-m="dis" aria-pressed="false">Diseño / reforma</button>
+          <button type="button" data-m="pun" aria-pressed="false">Trabajos puntuales</button>
+        </div>
+
+        <div class="f" id="f-tipo"><label for="tipo">Tipo de cliente</label>
+          <select id="tipo"><option value="part">Jardín particular / chalet</option><option value="com">Comunidad de vecinos</option></select></div>
+
+        <div class="f" id="f-nivel" hidden><label for="nivel">Nivel de proyecto</label>
+          <select id="nivel"><option value="b">Básico (plantación y acabado sencillo)</option><option value="m" selected>Medio (parterres, caminos, riego)</option><option value="p">Premium (diseño de autor, materiales nobles)</option></select></div>
+
+        <div class="f" id="f-m2"><label for="m2">Superficie del jardín <span class="rv" id="m2v"></span></label>
+          <input type="range" id="m2" min="20" max="5000" step="10" value="300"></div>
+
+        <div class="f" id="f-frec"><label for="frec">Frecuencia de visitas</label>
+          <select id="frec"><option value="4.33">Semanal</option><option value="2.17" selected>Quincenal</option><option value="1">Mensual</option></select></div>
+
+        <div class="f" id="f-pun" hidden><span class="l">Trabajos a realizar (cantidades)</span>
+          <div class="qty">
+            <div><label for="arb">Árboles a podar</label><input type="number" id="arb" min="0" value="0"></div>
+            <div><label for="pal">Palmeras</label><input type="number" id="pal" min="0" value="0"></div>
+            <div><label for="seto">Setos (metros)</label><input type="number" id="seto" min="0" value="0"></div>
+          </div></div>
+
+        <div class="f"><label for="dif">Estado y acceso</label>
+          <select id="dif"><option value="1">Normal, acceso fácil</option><option value="1.2">Jardín descuidado / mucha vegetación</option><option value="1.35">Pendiente, difícil acceso o abandono total</option></select></div>
+
+        <div class="f"><span class="l">Extras</span>
+          <div class="checks" id="extras">
+            <label><input type="checkbox" data-x="res"> Contenedor para restos de poda</label>
+            <label><input type="checkbox" data-x="tie"> Suministro de tierra / compost</label>
+            <label><input type="checkbox" data-x="mini"> Miniexcavadora</label>
+            <label><input type="checkbox" data-x="rie"> Instalación de riego</label>
+            <label><input type="checkbox" data-x="cesp"> Resiembra / escarificado de césped</label>
+            <label><input type="checkbox" data-x="abo"> Abonado de temporada</label>
+            <label><input type="checkbox" data-x="urg"> Urgente (menos de 7 días)</label>
+          </div></div>
+
+        <div class="f" style="margin-bottom:0"><label for="zona">Ubicación</label>
+          <select id="zona"><option value="1">Rincón de la Victoria / Málaga capital / El Limonar</option><option value="1.08">Axarquía (Vélez-Málaga, Torre del Mar, Nerja…)</option><option value="1.15">Resto de la provincia de Málaga</option></select></div>
+      </div>
+
+      <aside class="out px" aria-live="polite">
+        <small id="o-sub">Estimación</small>
+        <div class="big" id="o-total">—</div>
+        <small id="o-per"></small>
+        <ul id="o-list"></ul>
+        <a class="btn wa" id="o-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <p class="note">Estimación orientativa, IVA (21 %) incluido, con margen del ±15 %. No es un presupuesto vinculante.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div><img src="logo.svg" alt="Jardinería Marco"><p>Jardinería Marco — diseño y mantenimiento de jardines en Málaga.</p></div>
+    <div><h4>Contacto</h4><p><a href="tel:+34667036931">+34 667 03 69 31</a><br><a href="https://wa.me/34667036931">WhatsApp</a></p></div>
+    <div><h4>Oficina</h4><p>Calle Poeta Manuel Alcántara, 17, Bajo 5<br>29730 Rincón de la Victoria, Málaga</p></div>
+    <div><h4>Zona de trabajo</h4><p>Toda la provincia de Málaga,<br>de El Limonar a la Axarquía</p></div>
+    <p class="legal">© Jardinería Marco. Datos de contacto y tarifas a confirmar por el cliente antes de publicar.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/34667036931?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20informaci%C3%B3n%20a%20Jardiner%C3%ADa%20Marco." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.4-2.9-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.200.7 3 .6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+<script>
+/* ============ TARIFAS (EDITAR AQUÍ) ============
+   Valores de partida orientativos: sustitúyelos por las tarifas reales de Marco. */
+const T = {
+  mantPorM2Visita: {part: 0.22, com: 0.15},   // € por m² y visita
+  mantMinVisita:   {part: 35,   com: 55},     // € mínimo por visita
+  descuentoGrande: [[1000, .90], [2500, .82]],// a partir de X m² se multiplica el precio/m²
+  diseno:  {b: 16, m: 32, p: 60},             // € por m² (proyecto completo)
+  arbol: 40, palmera: 30, setoM: 3.5,         // € por unidad / metro
+  extras: {                                   // [fijo €, €/m²]
+    res:[60, .02], tie:[0, .9], mini:[120, 0], rie:[0, 5.5], cesp:[0, 1.4], abo:[0, .045], urg:[0, 0]
+  },
+  urgente: 1.20, iva: 1.21, margen: .15
+};
+const WA = '34667036931';
+const $ = id => document.getElementById(id);
+const eur = n => n.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+let mode = 'mant';
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  mode = b.dataset.m;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('f-tipo').hidden = mode !== 'mant';
+  $('f-frec').hidden = mode !== 'mant';
+  $('f-nivel').hidden = mode !== 'dis';
+  $('f-pun').hidden = mode !== 'pun';
+  calc();
+});
+
+function calc(){
+  const m2 = +$('m2').value, dif = +$('dif').value, zona = +$('zona').value;
+  $('m2v').textContent = m2.toLocaleString('es-ES') + ' m²';
+  const lines = []; let base = 0, label = '';
+  if (mode === 'mant'){
+    const t = $('tipo').value, f = +$('frec').value;
+    let pm = T.mantPorM2Visita[t];
+    for (const [lim, k] of T.descuentoGrande) if (m2 >= lim) pm = T.mantPorM2Visita[t] * k;
+    const visita = Math.max(T.mantMinVisita[t], m2 * pm) * dif * zona;
+    base = visita * f;
+    lines.push(['Por visita', visita], ['Visitas al mes', null, f.toFixed(1).replace('.0','') + '×']);
+    label = 'al mes'; $('o-sub').textContent = 'Cuota de mantenimiento';
+  } else if (mode === 'dis'){
+    base = m2 * T.diseno[$('nivel').value] * dif * zona;
+    lines.push(['Diseño y ejecución', base]);
+    label = 'proyecto completo'; $('o-sub').textContent = 'Inversión estimada';
+  } else {
+    const a = +$('arb').value||0, p = +$('pal').value||0, s = +$('seto').value||0;
+    if (a) lines.push([`Poda de ${a} árbol${a>1?'es':''}`, a*T.arbol*dif*zona]);
+    if (p) lines.push([`Poda de ${p} palmera${p>1?'s':''}`, p*T.palmera*dif*zona]);
+    if (s) lines.push([`Recorte de ${s} m de seto`, s*T.setoM*dif*zona]);
+    base = lines.reduce((x,l)=>x+l[1],0);
+    label = 'trabajo puntual'; $('o-sub').textContent = 'Estimación del trabajo';
+  }
+  let extras = 0, urg = false;
+  document.querySelectorAll('#extras input:checked').forEach(c => {
+    const k = c.dataset.x; if (k === 'urg'){ urg = true; return; }
+    const [fx, pm2] = T.extras[k];
+    const v = (fx + pm2 * (mode === 'pun' ? Math.min(m2, 600) : m2)) * zona;
+    extras += v; lines.push([c.parentNode.textContent.trim(), v]);
+  });
+  let total = base + extras;
+  if (total > 0 && urg){ lines.push(['Recargo urgencia (+20 %)', total * (T.urgente - 1)]); total *= T.urgente; }
+  if (total <= 0){
+    $('o-total').textContent = '—'; $('o-per').textContent = 'Indica cantidades para calcular';
+    $('o-list').innerHTML = ''; $('o-wa').href = '#'; return;
+  }
+  const conIva = total * T.iva;
+  const lo = conIva * (1 - T.margen), hi = conIva * (1 + T.margen);
+  $('o-total').textContent = `${eur(lo)} – ${eur(hi)}`;
+  $('o-per').textContent = `${label} · IVA incluido`;
+  let html = lines.map(l => `<li><span>${l[0]}</span><span>${l[1]==null?l[2]:eur(l[1])}</span></li>`).join('');
+  html += `<li><span>IVA (21 %)</span><span>${eur(total*(T.iva-1))}</span></li>`;
+  html += `<li class="tot"><span>Total orientativo</span><span>${eur(conIva)}</span></li>`;
+  if (mode === 'mant') html += `<li><span>Equivale a (año)</span><span>${eur(conIva*12)}</span></li>`;
+  $('o-list').innerHTML = html;
+  const modes = {mant:'Mantenimiento', dis:'Diseño / reforma', pun:'Trabajos puntuales'};
+  const msg = `Hola, quiero un presupuesto de Jardinería Marco.\nServicio: ${modes[mode]}\n` +
+    (mode !== 'pun' ? `Superficie: ${m2} m²\n` : '') +
+    lines.filter(l=>l[1]!=null).map(l=>`- ${l[0]}`).join('\n') +
+    `\nEstimación web: ${eur(lo)} – ${eur(hi)} (${label}, IVA incl.)`;
+  $('o-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+document.querySelectorAll('.panel select,.panel input').forEach(e => e.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
