@@ -2,7 +2,7 @@
 
 Landing estática (HTML + CSS + JS, sin build) para Transportes Miguel Raya S.L., Montilla (Córdoba).
 
-**Enfoque (v3):** el calculador de presupuesto y fecha es el protagonista: está en la portada, nada más entrar. El cliente elige servicio, configura los detalles, escoge día y franja en el calendario y envía la solicitud completa por WhatsApp. Debajo, los tres servicios (transporte de mercancías, maquinaria para obra y contenedores), las ventajas y el contacto. Paleta blanco, azul y negro; tipografía DM Sans.
+**Enfoque (v3):** el calculador de presupuesto y fecha es el protagonista: está en la portada, nada más entrar. El cliente elige servicio, configura los detalles, escoge día y franja en el calendario y envía la solicitud completa por WhatsApp. Debajo, los tres servicios (transporte de mercancías, maquinaria para obra y contenedores), las ventajas y el contacto. Paleta blanco, azul marino y negro; tipografía DM Sans.
 
 ## Estructura
 
