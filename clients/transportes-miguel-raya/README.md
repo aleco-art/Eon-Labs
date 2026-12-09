@@ -2,13 +2,18 @@
 
 Landing estática (HTML + CSS + JS, sin build) para Transportes Miguel Raya S.L., Montilla (Córdoba).
 
-**Objetivo acordado con el cliente:** subir la calidad de los clientes, no el volumen. Toda la página está escrita para filtrar: posicionamiento selectivo ("Pocas empresas. Toda nuestra atención."), sección "Encajamos si… / Quizá no somos tu opción si…" y una solicitud de colaboración cualificada (sector, servicio, frecuencia) en lugar de un "pide presupuesto".
+**Enfoque (v2):** landing comercial centrada en los tres servicios (transporte de mercancías, maquinaria para obra y contenedores), con un presupuesto por pasos y un calendario de reserva que envía la solicitud completa por WhatsApp. Mantiene un tono cuidado y profesional para atraer a empresas.
 
 ## Estructura
 
 - `index.html`: contenido y SEO (Open Graph, JSON-LD `LocalBusiness`).
 - `styles.css`: estilos. Fuentes Fraunces y Manrope alojadas en `fonts/` (OFL), sin llamadas a Google Fonts.
-- `main.js`: animaciones suaves y formulario. El formulario abre WhatsApp con la solicitud redactada; los números están al principio del archivo.
+- `main.js`: animaciones y el asistente de presupuesto (servicio → detalles → fecha y franja → contacto). Al enviar abre WhatsApp con la solicitud redactada.
+  Todo lo configurable está en el objeto `CONFIG` al principio del archivo:
+  - `whatsapp`: número que recibe las solicitudes.
+  - `slots`: franjas horarias por día de la semana (domingo cerrado, sábado solo mañana).
+  - `fixedHolidays`: festivos nacionales y de Andalucía de fecha fija; Jueves y Viernes Santo se calculan solos. Añadir aquí los locales de Montilla.
+  - `daysAhead`: hasta cuántos días se puede reservar.
 - `og.png`: imagen para compartir (1200×630).
 - `vercel.json`: caché de fuentes y cabeceras básicas.
 
@@ -18,7 +23,9 @@ Tomados de directorios públicos (Páginas Amarillas, Axesor, Infoempresa, Iberi
 
 - Teléfono fijo `957 65 04 23` y móvil/WhatsApp `667 57 88 99`.
 - Dirección: los directorios dan Av. Italia 42, C/ Emigrantes 15 y C/ San Francisco 17 (Montilla). En la web solo figura "Montilla, 14550 Córdoba" hasta confirmar.
-- Que la gerencia (Miguel Raya Luque) atienda personalmente las solicitudes, como promete la página.
+- Horario real de servicio para ajustar las franjas del calendario.
+- Zona de trabajo: la página dice "la Campiña y la provincia de Córdoba".
+- Que la maquinaria se alquile con o sin operario (el formulario pregunta por ambas opciones).
 
 ## Mejoras recomendadas
 
