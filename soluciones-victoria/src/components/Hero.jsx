@@ -5,7 +5,7 @@ import BoltRain from './BoltRain'
 export default function Hero() {
   return (
     <section className="hero2" id="top">
-      <BoltRain color="#ea580c" opacity={0.28} />
+      <BoltRain color="#ea580c" opacity={0.3} />
       <div className="wrap hero2-grid">
         <div>
           <span className="kicker dark">Electricistas · Vélez-Málaga y Axarquía</span>
