@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>crearK 360 — Arquitectura | Construcción</title>
+<meta name="claude:search" content="Sitio web de un estudio de arquitectura y construcción de Málaga, rediseñado como un museo: se recorre por salas con obras, diseños, servicios, la biografía del arquitecto y contacto. Tiene comparadores de antes y después, galerías horizontales y visor de fotos. Estilo sobrio en blanco hielo y celeste, con tipografía Times New Roman.">
+<style>
+:root{
+  --ice:#F3F8FA;
+  --ice-2:#E7F0F4;
+  --ocean:#2F8DB8;
+  --ocean-text:#1F78A3;
+  --ink:#13475F;
+  --ink-soft:#35617A;
+  --line:#BCD6E2;
+  --serif:"Times New Roman",Times,"Liberation Serif",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ocean);outline-offset:3px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ocean-text);margin:0 0 22px}
+h1,h2,h3{font-weight:400;line-height:1.05;margin:0}
+
+/* barra superior */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:92px;display:flex;align-items:center;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(243,248,250,.96);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:78px;width:auto;display:block}
+.foot-logo img{height:110px}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm b{font-weight:400;font-size:27px;letter-spacing:.01em}
+.wm b i{font-style:normal;color:var(--ocean)}
+.wm b sup{font-size:.52em;letter-spacing:.14em;margin-left:.45em;vertical-align:.62em;color:var(--ocean-text)}
+.wm small{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;margin-top:6px;color:var(--ink-soft)}
+.nav{display:flex;gap:30px}
+.nav a{text-decoration:none;font-size:16px;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ocean);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:1px solid var(--ink);width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1px;background:var(--ink);transition:transform .3s,top .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
+.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+/* plano de salas */
+.plan{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:2px}
+.plan a{display:flex;align-items:center;justify-content:flex-end;gap:12px;text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;height:26px;color:var(--ink-soft)}
+.plan a span{opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap}
+.plan a i{width:9px;height:9px;border:1px solid var(--ink);background:transparent;transition:.3s;flex:none}
+.plan a:hover span{opacity:1;transform:none;background:var(--ice);padding:2px 8px;border:1px solid var(--line)}
+.plan a.on i{background:var(--ocean);border-color:var(--ocean)}
+
+/* salas */
+.room{padding:140px 0 120px;position:relative}
+.room.alt{background:var(--ice-2)}
+.room-head{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:end;margin-bottom:72px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.room-head .num{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean-text);padding-bottom:10px}
+.room-head h2{font-size:clamp(2.6rem,6vw,5rem)}
+.lead{font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.3;margin:0}
+.reveal,.drop{will-change:transform,opacity}
+.js .reveal,.js .drop{opacity:0}
+@keyframes fall{0%{opacity:0;transform:translateY(-110px)}55%{opacity:1;transform:translateY(9px)}78%{transform:translateY(-3px)}100%{opacity:1;transform:none}}
+.fall{animation:fall 1.2s cubic-bezier(.3,.7,.3,1) both}
+
+/* entrada */
+.hero{min-height:100vh;padding:150px 0 70px;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,8.4vw,7.6rem);letter-spacing:-.01em;margin-bottom:34px}
+.hero h1 em{font-style:italic;color:var(--ocean-text)}
+.hero p.in{max-width:34em;margin:0 0 40px;color:var(--ink-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 28px;border:1px solid var(--ink);text-decoration:none;font-size:16px;letter-spacing:.04em;background:transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--ice)}
+.btn.fill{background:var(--ocean-text);border-color:var(--ocean-text);color:var(--ice)}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink)}
+.hero-art{position:relative}
+.frame{background:#fff;border:1px solid var(--line);padding:clamp(14px,2vw,26px);box-shadow:0 30px 60px -34px rgba(19,71,95,.45)}
+.frame button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.frame img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover}
+.cartela{background:#fff;border:1px solid var(--line);padding:16px 20px;font-size:14px;line-height:1.45;max-width:270px;position:absolute;right:-18px;bottom:-34px;box-shadow:0 14px 30px -22px rgba(19,71,95,.5)}
+.cartela b{display:block;font-weight:400;font-size:17px;font-style:italic;margin-bottom:4px}
+.cartela span{color:var(--ink-soft)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue::after{content:"";width:1px;height:38px;background:var(--ocean);transform-origin:top;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* logotipo animado */
+.mark .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* conócenos */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.diff{counter-reset:d;list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.diff li{counter-increment:d;display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:21px}
+.diff li::before{content:counter(d,upper-roman);color:var(--ocean-text);font-size:15px;letter-spacing:.15em;padding-top:5px}
+.team-note{margin-top:60px;padding-top:28px;border-top:1px solid var(--ink)}
+.team-note h3{font-size:1.7rem;margin-bottom:12px}
+.team-note p{margin:0 0 14px;color:var(--ink-soft)}
+
+/* obras */
+.exhibit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start;margin-bottom:100px}
+.exhibit.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.exhibit.flip .compare{order:2}
+.compare{position:relative;aspect-ratio:3/4;max-height:78vh;width:100%;margin:0 auto;overflow:hidden;background:#fff;border:1px solid var(--line);--pos:50%;user-select:none;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .bef{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .hdl{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:#fff;box-shadow:0 0 0 1px rgba(19,71,95,.25)}
+.compare .hdl::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:1px solid #fff;background:rgba(19,71,95,.55);border-radius:50%}
+.compare .hdl::before{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);color:#fff;font-size:19px;letter-spacing:.1em;z-index:2;white-space:nowrap}
+.compare .tag{position:absolute;bottom:16px;padding:5px 12px;background:var(--ice);font-size:12px;letter-spacing:.22em;text-transform:uppercase;z-index:2}
+.compare .tag.l{left:16px}.compare .tag.r{right:16px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.compare:focus-within{outline:2px solid var(--ocean);outline-offset:3px}
+.plaque{border:1px solid var(--ink);padding:36px 36px 30px;background:#fff}
+.plaque .kind{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ocean-text);margin:0 0 14px}
+.plaque h3{font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:10px}
+.plaque .sub{font-style:italic;margin:0 0 26px;color:var(--ink-soft)}
+.plaque dl{display:grid;grid-template-columns:130px 1fr;gap:10px 18px;margin:0;font-size:17px;border-top:1px solid var(--line);padding-top:20px}
+.plaque dt{color:var(--ocean-text);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding-top:4px}
+.plaque dd{margin:0}
+.plaque dd ul{margin:0;padding:0;list-style:none}
+.plaque .hint{margin:24px 0 0;font-size:14px;color:var(--ink-soft);font-style:italic}
+
+/* pasillo (galería horizontal) */
+.corr-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:0 0 26px}
+.corr-head h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.corr-head p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.arrows{display:flex;gap:10px;flex:none}
+.arrows button{width:50px;height:50px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:22px;line-height:1;transition:.3s}
+.arrows button:hover{background:var(--ink);color:var(--ice)}
+.corridor{display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 30px;margin-bottom:90px;scrollbar-width:thin;scrollbar-color:var(--ocean) var(--ice-2);counter-reset:piece}
+.corridor figure{margin:0;flex:none;scroll-snap-align:start;min-width:0;counter-increment:piece}
+.corridor .lb{display:block;border:0;padding:12px;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:zoom-in;transition:transform .5s,box-shadow .5s}
+.corridor .lb:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--ocean),0 26px 36px -26px rgba(19,71,95,.55)}
+.corridor img{height:clamp(300px,52vh,520px);width:auto}
+.corridor figcaption{margin-top:14px;font-size:15px;line-height:1.4;max-width:26em}
+.corridor figcaption::before{content:"N.º " counter(piece,decimal-leading-zero);display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean-text);margin-bottom:3px}
+.room.alt .corridor{margin-bottom:0}
+
+/* servicios */
+.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.cat section{padding:34px 34px 40px 0}
+.cat section+section{padding-left:34px;border-left:1px solid var(--line)}
+.cat h3{font-size:1.7rem;margin-bottom:22px;display:flex;gap:16px;align-items:baseline}
+.cat h3{min-height:3.7rem;align-items:flex-start}
+.cat h3 span{padding-top:.6em;font-size:15px;letter-spacing:.18em;color:var(--ocean-text)}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li{padding:11px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.4}
+.cat li:last-child{border-bottom:0}
+.cat-end{margin-top:56px;font-size:1.4rem;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);padding-top:32px}
+.cat-end p{margin:0}
+
+/* arquitecto */
+.bio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:90px;align-items:start}
+.portrait{position:sticky;top:110px}
+.portrait .frame{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;position:relative}
+.portrait .mono{font-size:clamp(6rem,13vw,11rem);line-height:1;letter-spacing:.04em;color:var(--ocean);font-style:italic}
+.portrait .mono small{font-style:normal;color:var(--ink)}
+.portrait .corner{position:absolute;width:18px;height:18px;border-color:var(--ink);border-style:solid;border-width:0}
+.portrait .c1{top:12px;left:12px;border-top-width:1px;border-left-width:1px}
+.portrait .c2{top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+.portrait .c3{bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}
+.portrait .c4{bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+.portrait figcaption{margin-top:18px;font-size:15px;line-height:1.45;color:var(--ink-soft)}
+.portrait figcaption b{display:block;font-weight:400;font-size:20px;color:var(--ink)}
+.bio h3.name{font-size:clamp(2.8rem,6vw,5rem);margin-bottom:12px}
+.bio .role{font-style:italic;font-size:1.35rem;margin:0 0 54px;color:var(--ink-soft)}
+.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.timeline li{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s}
+.timeline li:hover{padding-left:14px}
+.timeline .yr{font-size:clamp(1.5rem,2.4vw,2.1rem);color:var(--ocean-text)}
+.timeline .ev{font-size:1.25rem}
+.prize{margin-top:54px;border:1px solid var(--ink);padding:30px 34px;background:#fff}
+.prize .eyebrow{margin-bottom:12px}
+.prize p{margin:0;font-size:1.5rem;line-height:1.35}
+.prize p span{display:block;margin-top:10px;font-size:16px;color:var(--ink-soft);font-style:italic}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:90px}
+.ficha{border-top:1px solid var(--ink)}
+.ficha div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ficha dt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean-text)}
+.ficha dd{margin:0;font-size:1.45rem}
+.ficha a{text-decoration:none;border-bottom:1px solid var(--ocean)}
+.ficha a:hover{color:var(--ocean-text)}
+form{display:grid;gap:30px}
+.f label{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean-text);margin-bottom:6px}
+.f input,.f textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:10px 0;font-size:1.3rem;border-radius:0;resize:vertical}
+.f input:focus,.f textarea:focus{outline:0;border-bottom-color:var(--ocean);box-shadow:0 1px 0 var(--ocean)}
+.f textarea{min-height:130px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.status{min-height:1.6em;margin:0;font-size:17px;color:var(--ink-soft);font-style:italic}
+.status.err{color:#8A2D2D}
+.note{font-size:14px;color:var(--ink-soft);margin:0}
+
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
+
+/* visor */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(231,240,244,.99);display:none;grid-template-rows:1fr auto;padding:24px}
+.lightbox.open{display:grid}
+.lightbox .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:14px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(19,71,95,.55)}
+.lightbox .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;font-size:17px}
+.lightbox .bar span{color:var(--ink-soft)}
+.lightbox button{position:absolute;width:52px;height:52px;border:1px solid var(--ink);background:var(--ice);cursor:pointer;font-size:24px;line-height:1}
+.lightbox button:hover{background:var(--ink);color:var(--ice)}
+.lb-prev{left:0}.lb-next{right:0}.lb-close{top:0;right:0;position:absolute}
+.lb-close{z-index:2}
+
+.ring-cursor{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid var(--ocean);border-radius:50%;pointer-events:none;z-index:200;opacity:0;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.ring-cursor.show{opacity:1}
+.ring-cursor.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(243,248,250,.85)}
+@media (hover:none){.ring-cursor{display:none}}
+
+/* movimiento y detalles */
+::selection{background:var(--ocean);color:#fff}
+img{-webkit-user-drag:none}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ocean);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.top{transition:background .3s,border-color .3s,height .35s}
+.brand img{transition:height .35s}
+.top.solid{height:72px}
+.top.solid .brand img{height:56px}
+.btn::after{content:"→";font-size:1.05em;transition:transform .3s}
+.btn:hover::after{transform:translateX(5px)}
+.hero-art{width:min(100%,520px);margin:0 0 0 auto;position:relative}
+.frame{box-shadow:none}
+.cartela{box-shadow:none}
+.ph{display:block;position:relative;aspect-ratio:4/4.4;overflow:hidden;background:var(--ice-2)}
+.frame .slide{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.frame .slide.on{opacity:1;animation:kb 8s ease-out both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.corridor .lb:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--ocean)}
+.corridor{cursor:grab}
+.corridor.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.band{overflow:hidden;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band>div{display:flex;white-space:nowrap;width:max-content;will-change:transform;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.1;font-style:italic;color:transparent;-webkit-text-stroke:1px var(--ocean);opacity:.75}
+.band span{padding-right:.4em}
+.band b{font-weight:400;font-style:normal;color:var(--ocean);-webkit-text-stroke:0;padding:0 .35em}
+footer{padding:70px 0 0}
+footer .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:48px;align-items:start}
+footer h4{font-weight:400;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ocean-text);margin:0 0 16px}
+footer p,footer ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.9;color:var(--ink)}
+footer a{text-decoration:none;background:linear-gradient(var(--ocean),var(--ocean)) 0 100%/0 1px no-repeat;transition:background-size .35s}
+footer a:hover{background-size:100% 1px}
+footer .brand{background:none}
+footer .legal{display:flex;justify-content:space-between;gap:16px;margin-top:60px;padding:22px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
+@media (max-width:980px){footer .foot{grid-template-columns:1fr 1fr;gap:36px}.hero-art{margin:0 auto;width:min(100%,420px)}}
+@media (max-width:560px){footer .foot{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.frame .slide.on{animation:none}.progress{display:none}}
+
+@media (max-width:1100px){.plan{display:none}}
+@media (max-width:980px){
+  body{font-size:18px}
+  .cat h3{min-height:0}
+  .burger{display:block}
+  .nav{position:fixed;inset:92px 0 0 0;background:var(--ice);flex-direction:column;gap:0;padding:20px 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s}
+  .menu-open .nav{opacity:1;visibility:visible;transform:none}
+  .nav a{font-size:30px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .menu-open .top{background:var(--ice)}
+  .hero .wrap,.two,.exhibit,.exhibit.flip,.bio,.contact{grid-template-columns:minmax(0,1fr);gap:48px}
+  .exhibit.flip .compare{order:0}
+  .portrait{position:static}
+  .portrait .frame{max-width:380px}
+  .cat{grid-template-columns:1fr}
+  .cat section,.cat section+section{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .room{padding:110px 0 80px}
+  .room-head{grid-template-columns:1fr;gap:8px}
+  .cartela{position:static;margin-top:18px;max-width:none}
+  .scroll-cue{display:none}
+  .hero{min-height:0}
+  .timeline li{grid-template-columns:1fr;gap:2px}
+  .compare{max-height:70vh;max-width:460px}
+  .row2{grid-template-columns:1fr}
+  .ficha div{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:560px){
+  .brand img{height:60px}
+  .plaque{padding:26px 22px}
+  .plaque dl{grid-template-columns:1fr;gap:2px}
+  .plaque dd{margin-bottom:10px}
+  .corr-head{align-items:start;flex-direction:column}
+  .corridor img{height:46vh}
+  .lightbox{padding:12px}
+  .lightbox button{width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal,.js .drop{opacity:1!important;transform:none!important}
+  .fall{animation:none}
+  .mark .draw{animation:none;stroke-dashoffset:0}
+  .scroll-cue::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="crearK 360, inicio"><img src="img/logo.svg" alt="crearK 360 · arquitectura | construcción" width="208" height="173"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#conocenos">Conócenos</a>
+      <a href="#obras">Obras</a>
+      <a href="#disenos">Diseños</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#arquitecto">El arquitecto</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="plan" id="plan" aria-label="Plano de salas">
+  <a href="#inicio"><span>Entrada</span><i></i></a>
+  <a href="#conocenos"><span>I · Conócenos</span><i></i></a>
+  <a href="#obras"><span>II · Obras</span><i></i></a>
+  <a href="#disenos"><span>III · Diseños</span><i></i></a>
+  <a href="#servicios"><span>IV · Servicios</span><i></i></a>
+  <a href="#arquitecto"><span>V · El arquitecto</span><i></i></a>
+  <a href="#contacto"><span>VI · Contacto</span><i></i></a>
+</nav>
+
+<main>
+
+<!-- ENTRADA -->
+<section class="hero" id="inicio" data-room="Entrada">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Arquitectura | Construcción · Málaga</p>
+      <h1>Cuestión<br>de <em>confianza</em></h1>
+      <p class="in">Desde una vivienda hasta un parque industrial. Con crearK 360 la planificación y el asesoramiento que requiere su proyecto de construcción estarán en buenas manos.</p>
+      <div class="btns">
+        <a class="btn fill" href="#conocenos">Entrar a la exposición</a>
+        <a class="btn" href="#obras">Ver las obras</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <div class="frame">
+        <button class="lb" data-src="img/torre-piscina.jpg" data-cap="Piscina de una vivienda reformada en Torremolinos, 2013" data-alt="Piscina iluminada al anochecer en el patio de una vivienda" aria-label="Ampliar la imagen"><span class="ph">
+          <img class="slide on" src="img/torre-piscina.jpg" alt="Piscina iluminada al anochecer en el patio de una vivienda" data-cap="Piscina de una vivienda reformada en Torremolinos, 2013" data-t="Piscina y patio" data-s="Reforma de vivienda en Torremolinos<br>2013">
+          <img class="slide" src="img/rehab-fachada.jpg" alt="Fachada roja rehabilitada con local comercial en planta baja" data-cap="Fachada rehabilitada, centro de Málaga, 2014" data-t="Fachada rehabilitada" data-s="Edificio en el centro de Málaga<br>2014">
+          <img class="slide" src="img/dis-oficina.jpg" alt="Oficina con mesa de madera y ventanal sobre la ciudad" data-cap="Oficina con vistas a la ciudad" data-t="Oficina con vistas" data-s="Diseño de interior">
+          <img class="slide" src="img/ext-infinita.jpg" alt="Piscina de borde infinito con el mar al fondo" data-cap="Piscina de borde infinito frente al mar" data-t="Borde infinito" data-s="Terrazas y piscinas">
+        </span></button>
+      </div>
+      <figcaption class="cartela"><b>Piscina y patio</b><span>Reforma de vivienda en Torremolinos<br>2013</span></figcaption>
+    </figure>
+  </div>
+  <a class="scroll-cue" href="#conocenos">Recorrer</a>
+</section>
+
+<div class="band" data-dir="1" aria-hidden="true"><div><span>Arquitectura<b>·</b>Construcción<b>·</b>Diseño<b>·</b>Reforma<b>·</b>Rehabilitación<b>·</b></span><span>Arquitectura<b>·</b>Construcción<b>·</b>Diseño<b>·</b>Reforma<b>·</b>Rehabilitación<b>·</b></span><span>Arquitectura<b>·</b>Construcción<b>·</b>Diseño<b>·</b>Reforma<b>·</b>Rehabilitación<b>·</b></span></div></div>
+
+<!-- SALA I -->
+<section class="room" id="conocenos" data-room="Conócenos">
+  <div class="wrap">
+    <header class="room-head reveal"><span class="num">Sala I</span><h2>Conócenos</h2></header>
+    <div class="two">
+      <div class="reveal">
+        <p class="lead">crearK 360: un concepto nuevo de diseño y construcción.</p>
+        <p style="margin:30px 0 0">crearK se ha puesto como meta diseñar hoy la arquitectura de mañana. Conjugamos un diseño moderno e inconfundible, la gestión profesional de los proyectos y la experiencia de muchos años. El éxito obtenido en numerosos proyectos y la calidad de nuestras obras nos avala.</p>
+        <div class="team-note">
+          <h3>Nuestro equipo</h3>
+          <p>Los responsables de crearK Málaga y su equipo se caracterizan por el alto nivel de sus competencias, su entrega y los numerosos años de experiencia dedicados a la realización de proyectos.</p>
+          <p>¿Desea conocer mejor nuestra filosofía? Llámenos al <a href="tel:+34639546083">+34 639 546 083</a> o escríbanos desde la <a href="#contacto" style="border-bottom:1px solid var(--ocean)">sala de contacto</a>.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">El factor diferencial</p>
+        <p class="lead">Construir con nosotros es una apuesta por:</p>
+        <ol class="diff">
+          <li>Una clara comprensión de la arquitectura</li>
+          <li>Un equipo creativo y experimentado</li>
+          <li>Bases flexibles para los proyectos</li>
+          <li>Un amplio espectro de rendimiento</li>
+          <li>Gestión de calidad comprobada</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALA II -->
+<section class="room alt" id="obras" data-room="Obras">
+  <div class="wrap">
+    <header class="room-head reveal"><span class="num">Sala II</span><h2>Obras</h2></header>
+
+    <article class="exhibit reveal">
+      <div class="compare" data-compare>
+        <img src="img/rehab-despues.jpg" alt="Fachada roja del edificio rehabilitado en el centro de Málaga">
+        <div class="bef"><img src="img/rehab-antes.jpg" alt="Fachada deteriorada del mismo edificio antes de la rehabilitación"></div>
+        <span class="tag l">Antes</span><span class="tag r">Rehabilitado</span>
+        <div class="hdl"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslice para comparar el edificio antes y después de la rehabilitación">
+      </div>
+      <div class="plaque">
+        <p class="kind">Rehabilitación</p>
+        <h3>Rehabilitación de edificio en el centro de Málaga</h3>
+        <p class="sub">3 viviendas y local comercial</p>
+        <dl>
+          <dt>Año</dt><dd>2014</dd>
+          <dt>Presupuesto</dt><dd>200.000 €</dd>
+          <dt>Participación</dt><dd><ul><li>Elaboración del proyecto</li><li>Dirección y supervisión de obras</li><li>Ejecución de la obra</li></ul></dd>
+        </dl>
+        <p class="hint">Deslice la imagen para ver el antes y el después.</p>
+      </div>
+    </article>
+
+    <div class="corr-head reveal">
+      <div><h3>Interiores y fachada</h3><p>Rehabilitación del edificio, centro de Málaga</p></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="corridor reveal" tabindex="0" role="region" aria-label="Galería: rehabilitación del edificio en Málaga">
+      <figure><button class="lb" data-src="img/rehab-fachada.jpg" data-cap="Fachada y planta baja tras la rehabilitación" aria-label="Ampliar"><img src="img/rehab-fachada.jpg" loading="lazy" alt="Fachada roja con local comercial en planta baja"></button><figcaption>Fachada y planta baja tras la rehabilitación</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-detalle.jpg" data-cap="Balcones y carpintería de la fachada" aria-label="Ampliar"><img src="img/rehab-detalle.jpg" loading="lazy" alt="Detalle de balcones y ventanas de la fachada roja"></button><figcaption>Balcones y carpintería de la fachada</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-salon.jpg" data-cap="Vivienda a doble altura con cocina y escalera" aria-label="Ampliar"><img src="img/rehab-salon.jpg" loading="lazy" alt="Cocina blanca bajo un altillo con vigas, y escalera"></button><figcaption>Vivienda a doble altura con cocina y escalera</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-escalera.jpg" data-cap="Escalera con barandilla de forja" aria-label="Ampliar"><img src="img/rehab-escalera.jpg" loading="lazy" alt="Escalera blanca con barandilla de forja y aplique de pared"></button><figcaption>Escalera con barandilla de forja</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-lampara.jpg" data-cap="Apliques de madera en pared blanca" aria-label="Ampliar"><img src="img/rehab-lampara.jpg" loading="lazy" alt="Aplique de lámina de madera sobre una pared blanca"></button><figcaption>Apliques de madera en pared blanca</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-baranda.jpg" data-cap="Barandilla torneada de madera" aria-label="Ampliar"><img src="img/rehab-baranda.jpg" loading="lazy" alt="Barandilla de balaustres torneados de madera"></button><figcaption>Barandilla torneada de madera</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-pasillo.jpg" data-cap="Pasillo con pavimento hidráulico" aria-label="Ampliar"><img src="img/rehab-pasillo.jpg" loading="lazy" alt="Pasillo estrecho con suelo de mosaico hidráulico"></button><figcaption>Pasillo con pavimento hidráulico</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-cubierta-antes.jpg" data-cap="Cubierta antes de la intervención" aria-label="Ampliar"><img src="img/rehab-cubierta-antes.jpg" loading="lazy" alt="Tejas antiguas y deterioradas de la cubierta"></button><figcaption>Cubierta antes de la intervención</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-cubierta-despues.jpg" data-cap="Cubierta renovada" aria-label="Ampliar"><img src="img/rehab-cubierta-despues.jpg" loading="lazy" alt="Cubierta de teja renovada con andamios"></button><figcaption>Cubierta renovada</figcaption></figure>
+      <figure><button class="lb" data-src="img/rehab-estructura.jpg" data-cap="Refuerzo de estructura metálica" aria-label="Ampliar"><img src="img/rehab-estructura.jpg" loading="lazy" alt="Vigas de madera y estructura metálica azul durante la obra"></button><figcaption>Refuerzo de estructura metálica</figcaption></figure>
+    </div>
+
+    <article class="exhibit flip reveal">
+      <div class="compare" data-compare>
+        <img src="img/torre-despues.jpg" alt="Vivienda reformada en Torremolinos con fachada blanca y voladizo oscuro">
+        <div class="bef"><img src="img/torre-antes.jpg" alt="La misma vivienda antes de la reforma"></div>
+        <span class="tag l">Antes</span><span class="tag r">Reformado</span>
+        <div class="hdl"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslice para comparar la vivienda antes y después de la reforma">
+      </div>
+      <div class="plaque">
+        <p class="kind">Reforma</p>
+        <h3>Reforma de vivienda en Torremolinos</h3>
+        <p class="sub">Modificación estructural, piscina y exteriores</p>
+        <dl>
+          <dt>Año</dt><dd>2013</dd>
+          <dt>Presupuesto</dt><dd>134.543 €</dd>
+          <dt>Participación</dt><dd><ul><li>Elaboración del proyecto básico y de ejecución</li><li>Dirección y supervisión de obras</li><li>Ejecución de la obra</li></ul></dd>
+        </dl>
+        <p class="hint">Deslice la imagen para ver el antes y el después.</p>
+      </div>
+    </article>
+
+    <div class="corr-head reveal">
+      <div><h3>Patio, piscina e interior</h3><p>Reforma de vivienda, Torremolinos</p></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="corridor reveal" tabindex="0" role="region" aria-label="Galería: reforma de vivienda en Torremolinos">
+      <figure><button class="lb" data-src="img/torre-piscina.jpg" data-cap="Piscina y patio al anochecer" aria-label="Ampliar"><img src="img/torre-piscina.jpg" loading="lazy" alt="Piscina iluminada en el patio de la vivienda"></button><figcaption>Piscina y patio al anochecer</figcaption></figure>
+      <figure><button class="lb" data-src="img/torre-patio.jpg" data-cap="Fachada al patio con la piscina" aria-label="Ampliar"><img src="img/torre-patio.jpg" loading="lazy" alt="Fachada interior de la vivienda con ventanales sobre la piscina"></button><figcaption>Fachada al patio con la piscina</figcaption></figure>
+      <figure><button class="lb" data-src="img/torre-escalera.jpg" data-cap="Escalera exterior con iluminación led" aria-label="Ampliar"><img src="img/torre-escalera.jpg" loading="lazy" alt="Escalera exterior de pizarra con iluminación led violeta"></button><figcaption>Escalera exterior con iluminación led</figcaption></figure>
+      <figure><button class="lb" data-src="img/torre-cocina.jpg" data-cap="Cocina con isla y campana central" aria-label="Ampliar"><img src="img/torre-cocina.jpg" loading="lazy" alt="Cocina con isla blanca, frentes de madera y campana central"></button><figcaption>Cocina con isla y campana central</figcaption></figure>
+      <figure><button class="lb" data-src="img/torre-obra.jpg" data-cap="Vaso de la piscina durante la obra" aria-label="Ampliar"><img src="img/torre-obra.jpg" loading="lazy" alt="Operarios trabajando en el vaso de la piscina en construcción"></button><figcaption>Vaso de la piscina durante la obra</figcaption></figure>
+    </div>
+
+    <div class="corr-head reveal">
+      <div><h3>En obra</h3><p>Excavación, estructura y hormigonado</p></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="corridor reveal" tabindex="0" role="region" aria-label="Galería: la obra en curso">
+      <figure><button class="lb" data-src="img/obra-excavacion.jpg" data-cap="Excavación y cimentación" aria-label="Ampliar"><img src="img/obra-excavacion.jpg" loading="lazy" alt="Excavadora y operario durante la excavación de una cimentación"></button><figcaption>Excavación y cimentación</figcaption></figure>
+      <figure><button class="lb" data-src="img/obra-encofrado.jpg" data-cap="Encofrado de muros" aria-label="Ampliar"><img src="img/obra-encofrado.jpg" loading="lazy" alt="Equipo de obra montando el encofrado de un muro"></button><figcaption>Encofrado de muros</figcaption></figure>
+      <figure><button class="lb" data-src="img/obra-hormigon.jpg" data-cap="Hormigonado con bomba" aria-label="Ampliar"><img src="img/obra-hormigon.jpg" loading="lazy" alt="Hormigonado con bomba sobre armado de acero"></button><figcaption>Hormigonado con bomba</figcaption></figure>
+      <figure><button class="lb" data-src="img/obra-grua.jpg" data-cap="Maquinaria izada en obra" aria-label="Ampliar"><img src="img/obra-grua.jpg" loading="lazy" alt="Pequeña máquina suspendida de una grúa con el mar al fondo"></button><figcaption>Maquinaria izada en obra</figcaption></figure>
+      <figure><button class="lb" data-src="img/obra-replanteo.jpg" data-cap="Revisión de planos en el solar" aria-label="Ampliar"><img src="img/obra-replanteo.jpg" loading="lazy" alt="Técnico con casco consultando planos junto a una casa en construcción"></button><figcaption>Revisión de planos en el solar</figcaption></figure>
+      <figure><button class="lb" data-src="img/obra-acero.jpg" data-cap="Estructura de acero" aria-label="Ampliar"><img src="img/obra-acero.jpg" loading="lazy" alt="Estructura de acero vista desde abajo"></button><figcaption>Estructura de acero</figcaption></figure>
+    </div>
+
+    <div class="corr-head reveal">
+      <div><h3>Terrazas y piscinas</h3><p>Exteriores</p></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="corridor reveal" tabindex="0" role="region" aria-label="Galería: terrazas y piscinas" style="margin-bottom:0">
+      <figure><button class="lb" data-src="img/ext-infinita.jpg" data-cap="Piscina de borde infinito frente al mar" aria-label="Ampliar"><img src="img/ext-infinita.jpg" loading="lazy" alt="Piscina de borde infinito con el mar al fondo"></button><figcaption>Piscina de borde infinito frente al mar</figcaption></figure>
+      <figure><button class="lb" data-src="img/ext-piscina.jpg" data-cap="Piscina en terraza con vistas" aria-label="Ampliar"><img src="img/ext-piscina.jpg" loading="lazy" alt="Piscina turquesa en una terraza con vistas al horizonte"></button><figcaption>Piscina en terraza con vistas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SALA III -->
+<section class="room" id="disenos" data-room="Diseños">
+  <div class="wrap">
+    <header class="room-head reveal"><span class="num">Sala III</span><h2>Diseños</h2></header>
+    <div class="corr-head reveal">
+      <div><h3>Interiores</h3><p>Espacios de trabajo y detalles</p></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="corridor reveal" tabindex="0" role="region" aria-label="Galería de diseños de interior" style="margin-bottom:0">
+      <figure><button class="lb" data-src="img/dis-muro.jpg" data-cap="Muro calado y mobiliario de sala" aria-label="Ampliar"><img src="img/dis-muro.jpg" loading="lazy" alt="Sala blanca con muro calado, luminarias circulares y sofá verde"></button><figcaption>Muro calado y mobiliario de sala</figcaption></figure>
+      <figure><button class="lb" data-src="img/dis-oficina.jpg" data-cap="Oficina con vistas a la ciudad" aria-label="Ampliar"><img src="img/dis-oficina.jpg" loading="lazy" alt="Oficina con mesa de madera, luminarias circulares y ventanal sobre la ciudad"></button><figcaption>Oficina con vistas a la ciudad</figcaption></figure>
+      <figure><button class="lb" data-src="img/dis-despacho.jpg" data-cap="Despacho con iluminación lineal" aria-label="Ampliar"><img src="img/dis-despacho.jpg" loading="lazy" alt="Despacho amplio con mesa de madera, maqueta de barco y luz lineal en el techo"></button><figcaption>Despacho con iluminación lineal</figcaption></figure>
+      <figure><button class="lb" data-src="img/dis-lavabo.jpg" data-cap="Lavabo sobre encimera de madera" aria-label="Ampliar"><img src="img/dis-lavabo.jpg" loading="lazy" alt="Lavabo blanco sobre encimera de madera con revestimiento en relieve"></button><figcaption>Lavabo sobre encimera de madera, revestimiento en relieve</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SALA IV -->
+<section class="room alt" id="servicios" data-room="Servicios">
+  <div class="wrap">
+    <header class="room-head reveal"><span class="num">Sala IV</span><h2>Servicios</h2></header>
+    <p class="lead reveal" style="max-width:30em;margin-bottom:56px">Planificación, gestión, asesoramiento. Le ofrecemos apoyo profesional en todas las fases de su proyecto, diseño y construcción.</p>
+    <div class="cat reveal">
+      <section>
+        <h3><span>1</span>Asesoramiento</h3>
+        <ul>
+          <li>Investigación de bases</li>
+          <li>Planificación individual de concepto</li>
+          <li>Elaboración de solicitudes de construcción</li>
+          <li>Desarrollo y coordinación del proyecto</li>
+          <li>Peritaje sobre daños en edificaciones</li>
+          <li>Tasación de terrenos con o sin edificación</li>
+          <li>Construcción respetuosa con el medioambiente</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span>2</span>Planificación de edificaciones</h3>
+        <ul>
+          <li>Edificaciones comerciales e industriales</li>
+          <li>Construcción de viviendas</li>
+          <li>Saneamiento y planificación para un cambio de uso</li>
+          <li>Reparación y conservación de monumentos</li>
+          <li>Planificación de jardines y paisajes</li>
+          <li>Selección de ubicación y asesoramiento sobre terrenos</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span>3</span>Asesoramiento en materia de construcción</h3>
+        <ul>
+          <li>Orientación del proyecto</li>
+          <li>Licitación, adjudicación, liquidación (AVA)</li>
+          <li>Supervisión y dirección de la obra</li>
+          <li>Administración de inmuebles</li>
+        </ul>
+      </section>
+    </div>
+    <div class="cat-end reveal">
+      <p>¿Desea hacernos partícipe de su proyecto? Será un placer atenderle al teléfono +34 639 546 083.</p>
+      <a class="btn" href="#contacto">Escribirnos</a>
+    </div>
+  </div>
+</section>
+
+<div class="band" data-dir="-1" aria-hidden="true"><div><span>Arquitectura<b>·</b>Construcción<b>·</b>Diseño<b>·</b>Reforma<b>·</b>Rehabilitación<b>·</b></span><span>Arquitectura<b>·</b>Construcción<b>·</b>Diseño<b>·</b>Reforma<b>·</b>Rehabilitación<b>·</b></span><span>Arquitectura<b>·</b>Construcción<b>·</b>Diseño<b>·</b>Reforma<b>·</b>Rehabilitación<b>·</b></span></div></div>
+
+<!-- SALA V -->
+<section class="room" id="arquitecto" data-room="El arquitecto">
+  <div class="wrap">
+    <header class="room-head reveal"><span class="num">Sala V</span><h2>El arquitecto</h2></header>
+    <div class="bio">
+      <figure class="portrait reveal" style="margin:0">
+        <div class="frame"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="mono" aria-hidden="true"><small>L</small>C</div></div>
+        <figcaption><b>Luis Crooke</b>Arquitecto colegiado, ETSAB<br>Natural de Benalmádena</figcaption>
+      </figure>
+      <div class="reveal">
+        <h3 class="name">Luis Crooke</h3>
+        <p class="role">Arquitecto colegiado ETSAB · Fundador de crearK Málaga</p>
+        <p class="eyebrow">Carrera profesional</p>
+        <ol class="timeline">
+          <li><span class="yr">1984 – 1990</span><span class="ev">Estudio de arquitectura</span></li>
+          <li><span class="yr">1990</span><span class="ev">Diploma</span></li>
+          <li><span class="yr">1990 – 1993</span><span class="ev">Docencia</span></li>
+          <li><span class="yr">1994 – 1999</span><span class="ev">Empleado en crearK Málaga</span></li>
+          <li><span class="yr">1999</span><span class="ev">Inauguración de crearK Málaga</span></li>
+          <li><span class="yr">2003</span><span class="ev">Distinción por el proyecto «25 viviendas unifamiliares en zona suburbana de Madrid»</span></li>
+        </ol>
+        <div class="prize">
+          <p class="eyebrow">Distinción</p>
+          <p>Galardonado por el proyecto «25 viviendas unifamiliares en zona suburbana de Madrid».<span>2003</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALA VI -->
+<section class="room alt" id="contacto" data-room="Contacto">
+  <div class="wrap">
+    <header class="room-head reveal"><span class="num">Sala VI</span><h2>Contacto</h2></header>
+    <div class="contact">
+      <div class="reveal">
+        <p class="lead" style="margin-bottom:40px">Estaremos encantados de colaborar con usted en la realización de sus proyectos. No dude en ponerse en contacto con nosotros.</p>
+        <dl class="ficha" style="margin:0">
+          <div><dt>Teléfono</dt><dd><a href="tel:+34639546083">+34 639 546 083</a></dd></div>
+          <div><dt>Fax</dt><dd>+34 952 053 415</dd></div>
+          <div><dt>Correo</dt><dd><a href="mailto:info@creark.net">info@creark.net</a></dd></div>
+          <div><dt>Estudio</dt><dd>crearK 360 · Arquitectura | Construcción<br>Málaga</dd></div>
+        </dl>
+      </div>
+      <form class="reveal" id="form" novalidate>
+        <div class="f"><label for="n">Nombre *</label><input id="n" name="nombre" autocomplete="name" required></div>
+        <div class="row2">
+          <div class="f"><label for="e">Correo electrónico *</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="t">Teléfono</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="f"><label for="m">Mensaje *</label><textarea id="m" name="mensaje" required></textarea></div>
+        <div class="btns"><button class="btn fill" type="submit">Preparar mensaje</button></div>
+        <p class="status" id="status" role="status"></p>
+        <p class="note">Los campos marcados con * son obligatorios.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand foot-logo" href="#inicio" aria-label="Volver al inicio"><img src="img/logo.svg" alt="crearK 360 · arquitectura | construcción" width="208" height="173"></a></div>
+    <div><h4>Estudio</h4><p>crearK 360<br>Arquitectura | Construcción<br>Málaga</p></div>
+    <div><h4>Salas</h4><ul><li><a href="#conocenos">Conócenos</a></li><li><a href="#obras">Obras</a></li><li><a href="#disenos">Diseños</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#arquitecto">El arquitecto</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div><h4>Contacto</h4><p><a href="tel:+34639546083">+34 639 546 083</a><br>Fax +34 952 053 415<br><a href="mailto:info@creark.net">info@creark.net</a></p></div>
+  </div>
+  <div class="wrap legal"><span>© crearK 360</span><a href="#inicio">Volver arriba ↑</a></div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+  <div class="stage">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+    <button class="lb-prev" id="lbPrev" aria-label="Anterior">←</button>
+    <img id="lbImg" alt="">
+    <button class="lb-next" id="lbNext" aria-label="Siguiente">→</button>
+  </div>
+  <div class="bar"><span id="lbCap"></span><span id="lbCount"></span></div>
+</div>
+<div class="ring-cursor" id="ring" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* abrir siempre en la portada; el menú se desplaza sin escribir la dirección */
+  try{history.scrollRestoration='manual'}catch(x){}
+  try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(x){}
+  var touched=false;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(){touched=true},{passive:true,once:true})});
+  function home(){if(!touched)window.scrollTo({top:0,left:0,behavior:'instant'})}
+  home();[0,60,250,600,1200].forEach(function(t){setTimeout(home,t)});
+  addEventListener('load',home);
+  addEventListener('hashchange',function(){if(!touched)home()});
+  $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+    var t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();
+    t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  })});
+
+  /* barra superior y menú */
+  var top=$('#top'),burger=$('#burger'),prog=$('#prog');
+  function onScroll(){
+    top.classList.toggle('solid',window.scrollY>40);
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,window.scrollY/max):0;
+    prog.style.transform='scaleX('+p.toFixed(4)+')';
+    $$('.ring').forEach(function(g){g.setAttribute('transform','rotate('+(p*360).toFixed(1)+' 50 50)')});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  burger.addEventListener('click',function(){
+    var o=document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');
+  });
+  $$('#nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')})});
+
+  /* caída de componentes según el scroll */
+  var drops=[];
+  function add(el,d,delay,rot){el.classList.add('drop');drops.push({el:el,d:d,delay:delay||0,rot:rot||0,off:0})}
+  $$('.reveal').forEach(function(el){el.classList.remove('drop');add(el,150,0,0)});
+  [['.diff li',90],['.timeline li',80],['.cat section',110],['.cat-end > *',70],['.ficha > div',80],['form .f',70],['.plaque dl > *',60],['.exhibit .compare',200],['.prize',90]].forEach(function(g){
+    $$(g[0]).forEach(function(el,i){add(el,g[1],Math.min(i*.09,.4),0)});
+  });
+  $$('.corridor').forEach(function(c){
+    $$('figure',c).forEach(function(f,i){add(f,120,Math.min(i*.08,.4),i%2?1.6:-1.6)});
+  });
+  $$('.hero .eyebrow,.hero h1,.hero p.in,.hero .btns,.hero-art').forEach(function(el,i){el.classList.add('fall');el.style.animationDelay=(.15+i*.16)+'s'});
+  var ticking=false;
+  function fall(){
+    ticking=false;var vh=innerHeight;motion();
+    drops.forEach(function(it){
+      if(reduce){it.el.style.opacity='1';return}
+      var r=it.el.getBoundingClientRect(),top=r.top-it.off;
+      var p=Math.max(0,Math.min(1,(vh*.98-top)/(vh*.5)-it.delay));
+      var e=1-Math.pow(1-p,3);
+      it.off=-(1-e)*it.d;
+      it.el.style.opacity=p>=1?'1':String(Math.min(1,p*2.4));
+      it.el.style.transform=p>=1?'':'translateY('+it.off.toFixed(1)+'px) rotate('+((1-e)*it.rot).toFixed(2)+'deg)';
+    });
+  }
+  var bands=$$('.band');
+  function motion(){
+    if(reduce)return;
+    bands.forEach(function(b){
+      var d=b.firstElementChild,w=d.firstElementChild.offsetWidth||1,dir=+b.dataset.dir||1,x=(scrollY*.3)%w;
+      d.style.transform='translate3d('+(dir>0?-x:x-w)+'px,0,0)';
+    });
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(fall)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  addEventListener('load',req);fall();
+
+  /* sala actual */
+  var rooms=$$('[data-room]'),navA=$$('#nav a'),planA=$$('#plan a');
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var id='#'+e.target.id;
+    navA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===id)});
+    planA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===id)});
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  rooms.forEach(function(r){ro.observe(r)});
+
+  /* comparadores antes / después */
+  $$('[data-compare]').forEach(function(c){
+    var inp=$('input',c);
+    function set(v){c.style.setProperty('--pos',v+'%')}
+    inp.addEventListener('input',function(){set(inp.value)});
+    if(!reduce){
+      set(100);
+      var done=false,co=new IntersectionObserver(function(es){
+        if(!es[0].isIntersecting||done)return;done=true;co.disconnect();
+        var t0=null;
+        (function step(t){
+          if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,3);
+          if(inp.dataset.touched)return;
+          var v=100-50*e;set(v);inp.value=v;
+          if(k<1)requestAnimationFrame(step);
+        })(performance.now());
+      },{threshold:.5});
+      co.observe(c);
+      inp.addEventListener('pointerdown',function(){inp.dataset.touched=1});
+      inp.addEventListener('keydown',function(){inp.dataset.touched=1});
+    }
+  });
+
+  /* portada: fotos que cambian y parallax con el ratón */
+  var slides=$$('.slide'),cart=$('.hero-art .cartela'),hlb=$('.hero-art .lb'),si=0;
+  function setSlide(n){
+    slides[si].classList.remove('on');si=n;var s=slides[si];s.classList.add('on');
+    hlb.dataset.src=s.getAttribute('src');hlb.dataset.cap=s.dataset.cap;hlb.dataset.alt=s.alt;
+    $('b',cart).textContent=s.dataset.t;$('span',cart).innerHTML=s.dataset.s;
+  }
+  if(!reduce)setInterval(function(){setSlide((si+1)%slides.length)},5600);
+  /* pasillos: arrastrar con el ratón */
+  $$('.corridor').forEach(function(c){
+    var sx=0,sl=0,down=false,moved=false;
+    c.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=c.scrollLeft});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(!moved&&Math.abs(dx)>6){moved=true;c.classList.add('drag')}if(moved)c.scrollLeft=sl-dx});
+    addEventListener('pointerup',function(){if(!down)return;down=false;c.classList.remove('drag')});
+    c.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+    c.addEventListener('dragstart',function(e){e.preventDefault()});
+  });
+
+  /* pasillos */
+  $$('.corr-head').forEach(function(h){
+    var cor=h.nextElementSibling;
+    $$('.arrows button',h).forEach(function(b){
+      b.addEventListener('click',function(){cor.scrollBy({left:+b.dataset.dir*cor.clientWidth*.8,behavior:reduce?'auto':'smooth'})});
+    });
+  });
+
+  /* visor */
+  var lb=$('#lb'),img=$('#lbImg'),cap=$('#lbCap'),cnt=$('#lbCount'),items=[],cur=0,opener=null;
+  var seen={};
+  $$('.lb').forEach(function(b){items.push(b);b.addEventListener('click',function(){open(b)})});
+  function show(i){
+    cur=(i+items.length)%items.length;var b=items[cur];
+    img.src=b.dataset.src;img.alt=b.dataset.alt||$('img',b).alt;cap.textContent=b.dataset.cap;cnt.textContent=(cur+1)+' / '+items.length;
+  }
+  function open(b){opener=b;show(items.indexOf(b));lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(opener)opener.focus()}
+  $('#lbClose').addEventListener('click',close);
+  $('#lbPrev').addEventListener('click',function(){show(cur-1)});
+  $('#lbNext').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('stage'))close()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(cur-1);
+    else if(e.key==='ArrowRight')show(cur+1);
+    else if(e.key==='Tab'){
+      var f=$$('button',lb),i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+    }
+  });
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+
+  /* cursor anillo */
+  var ring=$('#ring');
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+    var x=0,y=0,rx=0,ry=0,on=false;ring.style.transform='translate(-100px,-100px)';
+    addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!on){on=true;rx=x;ry=y;ring.classList.add('show');loop()}});
+    document.addEventListener('mouseleave',function(){ring.classList.remove('show')});
+    document.addEventListener('mouseenter',function(){if(on)ring.classList.add('show')});
+    function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)}
+    document.addEventListener('mouseover',function(e){
+      var t=e.target.closest&&e.target.closest('.lb,.compare');
+      if(t&&t.classList.contains('lb')){ring.classList.add('big');ring.textContent='Ver'}
+      else if(t){ring.classList.add('big');ring.textContent='Deslizar'}
+      else{ring.classList.remove('big');ring.textContent=''}
+    });
+  }
+
+  /* formulario */
+  var form=$('#form'),st=$('#status');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=form.nombre.value.trim(),em=form.email.value.trim(),m=form.mensaje.value.trim();
+    var bad=!n||!m||!/^\S+@\S+\.\S+$/.test(em);
+    if(bad){st.className='status err';st.textContent='Indíquenos su nombre, un correo válido y su mensaje, gracias.';return}
+    var txt='Para: info@creark.net\nNombre: '+n+'\nCorreo: '+em+(form.tel.value?'\nTeléfono: '+form.tel.value:'')+'\n\n'+m;
+    var msg='Mensaje preparado. Envíelo a info@creark.net o llámenos al +34 639 546 083.';
+    var fin=function(ok){st.className='status';st.textContent=ok?'Mensaje copiado. Péguelo en un correo a info@creark.net o llámenos al +34 639 546 083.':msg};
+    try{navigator.clipboard.writeText(txt).then(function(){fin(true)},function(){fin(false)})}catch(x){fin(false)}
+  });
+})();
+</script>
+</body>
+</html>
