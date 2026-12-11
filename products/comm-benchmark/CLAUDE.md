@@ -16,8 +16,9 @@ Local research benchmark for human comprehension of model explanations. See READ
 * Never train on or export held-out/unassigned concepts; splits are by family + source. Don't weaken `exports._guard`/`_eligible_split`.
 * Claim only what was run: training loop is untested; stats are exploratory below thresholds.
 * Pilot metrics must say "insufficient"/"not estimable" rather than invent a number; never power a study on a pilot's observed effect.
+* Security: public mode must stay fail-closed; keep the same-origin check, CSP and `tests/test_security.py` passing. Participant pages must stay plain English (`tests/test_participant_content.py`).
 * No secrets in the repo (`.env` is ignored). No medical/legal content in the initial dataset.
 
 ## Map
 `app/service.py` workflow · `scoring.py` · `randomization.py` · `splits.py` · `stats.py` · `analysis.py` (results) · `exports.py` · `report.py` ·
-`main.py` routes · `templates/` · `cli.py` · `reliability.py` + `pilot.py` (milestone B metrics, gates, pilot report) · `seed.py` (fixtures + null-effect simulator) · `training/` (pre-flight + TRL/PEFT entry points).
+`main.py` routes · `templates/` · `cli.py` · `reliability.py` + `pilot.py` (milestone B metrics, gates, pilot report) · `security.py` (middleware, hashing, rate limits) · `accounts.py` (users, audit) · `seed.py` (fixtures + null-effect simulator) · `training/` (pre-flight + TRL/PEFT entry points).

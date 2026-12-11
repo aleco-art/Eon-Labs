@@ -1,16 +1,20 @@
 {% extends "base.html" %}{% block title %}Questions{% endblock %}
-{% block body %}<h1>{% if retention %}Follow-up questions{% else %}Questions{% endif %}</h1>
-<p class="muted">{% if retention %}Answer from memory. Skip anything you do not know.{% else %}Answer from what you remember. Skip anything you do not know.{% endif %}</p>
+{% block body %}
+{% if not retention %}<p class="step">Idea {{ n }} of {{ total }} · Step 2 of 2: Questions</p>{% endif %}
+<h1>{% if retention %}Follow-up questions{% else %}Now answer the questions{% endif %}</h1>
+<div class="callout"><p>{% if retention %}Answer from memory, without looking anything up. If you're not sure, give your best guess, or leave it blank if you have no idea. A wrong answer and a blank answer count the same.{% else %}The explanation is hidden now. Answer from what you remember, without looking anything up. If you're not sure, give your best guess. A wrong answer and a blank answer count the same, so guessing costs you nothing. If you truly have no idea, you can leave it blank.{% endif %}</p></div>
 <form method="post" action="/p/{{ p.id }}/a/{{ a.id }}/{{ 'retention' if retention else 'quiz' }}">
 {% for q in items %}<fieldset><legend>{{ loop.index }}. {{ q.question }}</legend>
 {% if q.type=="mcq" %}{% for o in q.options %}<label class="opt"><input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}"> <span>{{ o }}</span></label>{% endfor %}
-{% elif q.type=="numeric" %}<label for="q_{{ q.id }}" class="muted">Your answer (number or fraction)</label><input type="text" inputmode="decimal" id="q_{{ q.id }}" name="q_{{ q.id }}" autocomplete="off">
-{% elif q.type=="short_text" %}<label for="q_{{ q.id }}" class="muted">Your answer (a word or short phrase)</label><input type="text" id="q_{{ q.id }}" name="q_{{ q.id }}" autocomplete="off">
-{% else %}<label for="q_{{ q.id }}" class="muted">Your answer</label><textarea id="q_{{ q.id }}" name="q_{{ q.id }}"></textarea>{% endif %}</fieldset>{% endfor %}
+{% elif q.type=="numeric" %}<label for="q_{{ q.id }}" class="muted">Type a number. A fraction like 3/4 or a decimal like 0.75 are both fine.</label><input type="text" inputmode="decimal" id="q_{{ q.id }}" name="q_{{ q.id }}" autocomplete="off">
+{% elif q.type=="short_text" %}<label for="q_{{ q.id }}" class="muted">Type a word or short phrase.</label><input type="text" id="q_{{ q.id }}" name="q_{{ q.id }}" autocomplete="off">
+{% else %}<label for="q_{{ q.id }}" class="muted">Write a sentence or two in your own words.</label><textarea id="q_{{ q.id }}" name="q_{{ q.id }}" maxlength="2000"></textarea>{% endif %}</fieldset>{% endfor %}
 {% if not retention %}
-<fieldset><legend>How natural did the explanation sound?</legend><div class="scale">{% for i in range(1,6) %}<label class="opt"><input type="radio" name="naturalness" value="{{ i }}" required> {{ i }}{% if i==1 %} (very unnatural){% elif i==5 %} (very natural){% endif %}</label>{% endfor %}</div></fieldset>
-<fieldset><legend>How clear was the explanation?</legend><div class="scale">{% for i in range(1,6) %}<label class="opt"><input type="radio" name="clarity" value="{{ i }}" required> {{ i }}{% if i==1 %} (very unclear){% elif i==5 %} (very clear){% endif %}</label>{% endfor %}</div></fieldset>
-<label for="confidence">How confident are you in your answers? (0 = guessing, 100 = certain)</label><input type="number" id="confidence" name="confidence" min="0" max="100" required>
-<label for="feedback">Anything else? (optional; please do not include personal details)</label><textarea id="feedback" name="feedback" maxlength="2000"></textarea>
+<h2>About the explanation you read</h2>
+<p class="muted">These ratings are about the <em>explanation</em>, not about you. There are no right or wrong ratings.</p>
+<fieldset><legend>How <strong>natural</strong> did it sound? <span class="small muted">Like something a thoughtful person would say, or stiff and robotic?</span></legend><div class="scale">{% for i in range(1,6) %}<label class="opt"><input type="radio" name="naturalness" value="{{ i }}" required> {{ i }}{% if i==1 %} (very unnatural){% elif i==5 %} (very natural){% endif %}</label>{% endfor %}</div></fieldset>
+<fieldset><legend>How <strong>clear</strong> was it? <span class="small muted">Easy to follow, or confusing?</span></legend><div class="scale">{% for i in range(1,6) %}<label class="opt"><input type="radio" name="clarity" value="{{ i }}" required> {{ i }}{% if i==1 %} (very unclear){% elif i==5 %} (very clear){% endif %}</label>{% endfor %}</div></fieldset>
+<label for="confidence">How <strong>confident</strong> are you that your answers above are right? Enter a number from 0 (I was just guessing) to 100 (completely sure).</label><input type="number" id="confidence" name="confidence" min="0" max="100" required>
+<label for="feedback">Anything else you'd like to tell us? (optional. Please don't include personal details.)</label><textarea id="feedback" name="feedback" maxlength="2000"></textarea>
 {% endif %}
-<p><button type="submit">Submit</button></p></form>{% endblock %}
+<p><button type="submit">Submit my answers</button></p></form>{% endblock %}

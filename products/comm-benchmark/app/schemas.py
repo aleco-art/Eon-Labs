@@ -191,6 +191,9 @@ class ExperimentIn(BaseModel):
     retention_delay_hours: int = Field(default=24, ge=0)
     is_demo: bool = False
     analysis_plan: str = ""
+    join_code: str | None = Field(default=None, min_length=8, max_length=40)
+    max_participants: int | None = Field(default=None, ge=1)
+    participant_info: dict[str, str] = Field(default_factory=dict)
 
     @field_validator("id")
     @classmethod
@@ -200,6 +203,14 @@ class ExperimentIn(BaseModel):
 
 class ObservationIn(BaseModel):
     quiz_answers: dict[str, str | int | float]
+
+    @field_validator("quiz_answers")
+    @classmethod
+    def _cap(cls, v):
+        if len(v) > 50 or any(len(str(x)) > 2000 for x in v.values()):
+            raise ValueError("answers too long or too many")
+        return v
+
     naturalness_1_5: int = Field(ge=1, le=5)
     clarity_1_5: int = Field(ge=1, le=5)
     confidence_0_100: int = Field(ge=0, le=100)

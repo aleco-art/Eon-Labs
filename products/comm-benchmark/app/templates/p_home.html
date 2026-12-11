@@ -1,6 +1,15 @@
 {% extends "base.html" %}{% block title %}Your progress{% endblock %}
 {% block body %}<h1>Your progress</h1>
-<p>Completed <b>{{ done }}</b> of <b>{{ total }}</b> explanations. Save this page's address to come back: your anonymous code is <code>{{ p.id }}</code>.</p>
-{% if done < total %}<form method="post" action="/p/{{ p.id }}/next"><button type="submit">{{ "Continue" if done else "Begin" }}</button></form>
-{% else %}<div class="banner" role="status">All done. Thank you! You may be invited to a short follow-up later.</div>{% endif %}
-<p><a href="/p/{{ p.id }}/retention">Follow-up questions</a> · <a href="/p/{{ p.id }}/withdraw">Withdraw and delete my data</a></p>{% endblock %}
+<p>You have completed <strong>{{ done }} of {{ total }}</strong> ideas.</p>
+<progress max="{{ total }}" value="{{ done }}" aria-label="Progress">{{ done }} of {{ total }}</progress>
+<p class="small">Keep this page's address. It is your personal link back to the study, and the code in it is the only thing that identifies you: <code>{{ p.id }}</code></p>
+{% if done < total %}<form method="post" action="/p/{{ p.id }}/next"><button type="submit">{{ "Continue to the next idea" if done else "Begin" }}</button></form>
+{% else %}
+<div class="banner" role="status"><strong>All done. Thank you!</strong> Here is what the study was really about.</div>
+<h2>What was this study about?</h2>
+<p>Each idea you read had more than one version of its explanation. By chance, different people were shown different versions, and nobody was told which version they had. We then compared how well people answered the questions after each version, how clear and natural people said it felt, and how much people remembered later. We did this because an explanation can sound very good without helping you understand, and we want to measure the understanding itself.</p>
+<p>We did not say who or what wrote each explanation while you were reading, because that could have influenced your judgement. Your answers, together with everyone else's, will be reported only as group results.</p>
+{% if info.debrief_extra %}<p>{{ info.debrief_extra }}</p>{% endif %}
+<p>{% if info.contact %}Questions, or want to see or delete your data? Contact <strong>{{ info.contact }}</strong>.{% endif %} {% if info.compensation %}{{ info.compensation }}{% endif %}</p>
+{% endif %}
+<p><a href="/p/{{ p.id }}/retention">Follow-up questions (a few days later)</a> · <a href="/p/{{ p.id }}/withdraw">Withdraw and delete my data</a> · <a href="/about">How this study works</a></p>{% endblock %}

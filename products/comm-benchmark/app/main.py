@@ -2,25 +2,29 @@
 from __future__ import annotations
 
 import json
+import logging
 import secrets
+from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
-from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from starlette.middleware.sessions import SessionMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import exports, service, splits
+from . import accounts, exports, service, splits
 from .analysis import build_results
-from .config import APP_VERSION, AUDIENCE_LEVELS, DOMAINS, PAIR_BASES, SUPPORTED_LOCALES, get_settings
+from .config import APP_VERSION, AUDIENCE_LEVELS, DOMAINS, PAIR_BASES, SUPPORTED_LOCALES, get_settings, is_public
 from .db import init_db, make_engine, make_session_factory
 from .models import (
     Assignment, Candidate, Concept, Experiment, FamilySplit, Observation, Participant, PreferencePair,
-    Review, SubjectiveItem,
+    Review, SubjectiveItem, User, AuditEvent,
 )
 from .randomization import shuffled
 from .pilot import build_pilot, render_pilot_markdown
@@ -28,11 +32,33 @@ from .report import render_report
 from .schemas import (
     CandidateIn, ConceptIn, ExperimentIn, ObservationIn, PairIn, ReviewIn,
 )
+from .security import RateLimiter, SecurityMiddleware, client_key
 from .service import WorkflowError
 
 BASE = Path(__file__).parent
 templates = Jinja2Templates(directory=str(BASE / "templates"))
-_basic = HTTPBasic(auto_error=False)
+log = logging.getLogger("comm_benchmark")
+
+
+@dataclass
+class UserCtx:
+    username: str
+    role: str
+    local: bool = False  # local mode: no login, loopback only
+
+
+class LoginRequired(Exception):
+    def __init__(self, next_url: str = "/"):
+        self.next_url = next_url
+
+
+class Forbidden(Exception):
+    pass
+
+
+def safe_next(url: str | None) -> str:
+    """Only same-site relative paths (prevents open redirects)."""
+    return url if url and url.startswith("/") and not url.startswith("//") and "\\" not in url and "\n" not in url else "/"
 
 
 def fmt_errors(e: Exception) -> str:
@@ -42,7 +68,25 @@ def fmt_errors(e: Exception) -> str:
 
 
 def create_app(database_url: str | None = None) -> FastAPI:
-    app = FastAPI(title="Human Communication Benchmark", version=APP_VERSION, docs_url=None, redoc_url=None)
+    cfg = get_settings()
+    if cfg.mode not in ("local", "public"):
+        raise RuntimeError("COMM_BENCH_MODE must be 'local' or 'public'")
+    if is_public(cfg):  # fail closed: refuse to serve participants with weak or missing security config
+        if not cfg.secret_key or len(cfg.secret_key) < 32:
+            raise RuntimeError("public mode needs COMM_BENCH_SECRET_KEY of at least 32 characters (e.g. `python -c \"import secrets;print(secrets.token_urlsafe(48))\"`)")
+        if "COMM_BENCH_ALLOWED_HOSTS" not in __import__("os").environ:
+            raise RuntimeError("public mode needs COMM_BENCH_ALLOWED_HOSTS (comma-separated public host names)")
+        if any(h in ("*", "") for h in cfg.allowed_hosts):
+            raise RuntimeError("COMM_BENCH_ALLOWED_HOSTS must not contain '*'")
+    app = FastAPI(title="Human Communication Benchmark", version=APP_VERSION, docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(SessionMiddleware, secret_key=cfg.secret_key or secrets.token_urlsafe(32), session_cookie="cb_session",
+                       max_age=cfg.session_hours * 3600, same_site="lax", https_only=is_public(cfg))
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(cfg.allowed_hosts))
+    app.add_middleware(SecurityMiddleware, public=is_public(cfg), max_body=cfg.max_body_bytes, hsts=is_public(cfg))
+    login_limiter = RateLimiter(cfg.login_max_attempts, cfg.login_window_seconds)
+    user_limiter = RateLimiter(cfg.login_max_attempts * 2, cfg.login_window_seconds)
+    join_limiter = RateLimiter(cfg.join_max_per_hour, 3600)
+    app.state.limiters = {"login": login_limiter, "user": user_limiter, "join": join_limiter}
     engine = make_engine(database_url)
     init_db(engine)
     app.state.engine = engine
@@ -60,16 +104,38 @@ def create_app(database_url: str | None = None) -> FastAPI:
         finally:
             s.close()
 
-    def require_researcher(creds: HTTPBasicCredentials | None = Depends(_basic)):
-        token = get_settings().researcher_token
-        if token is None:
-            return
-        if creds is None or not secrets.compare_digest(creds.password.encode(), token.encode()):
-            from fastapi import HTTPException
-            raise HTTPException(401, "researcher authentication required", headers={"WWW-Authenticate": "Basic"})
+    def current_user(request: Request, db: Session = Depends(get_db)) -> UserCtx:
+        if not is_public():
+            return UserCtx("local", "admin", local=True)
+        name = request.session.get("user")
+        u = db.get(User, name) if name else None
+        if u is None or not u.active:
+            request.session.clear()
+            raise LoginRequired(request.url.path + (("?" + request.url.query) if request.url.query else ""))
+        ctx = UserCtx(u.username, u.role)
+        request.state.user = ctx
+        return ctx
+
+    def roles(*allowed: str):
+        def dep(request: Request, user: UserCtx = Depends(current_user)) -> UserCtx:
+            if user.role not in allowed:
+                raise Forbidden()
+            request.state.user = user
+            return user
+        return dep
+
+    researcher_user = roles("researcher", "admin")
+    reviewer_user = roles("reviewer", "researcher", "admin")
+    admin_user = roles("admin")
+
+    def act(db: Session, request: Request, action: str, detail: str = "") -> None:
+        u = getattr(request.state, "user", None)
+        accounts.audit(db, u.username if u else "-", action, detail)
 
     def render(request: Request, name: str, status: int = 200, **ctx):
-        ctx.update(app_version=APP_VERSION, path=request.url.path)
+        u = getattr(request.state, "user", None)
+        ctx.update(app_version=APP_VERSION, path=request.url.path, public=is_public(),
+                   user=u, role=(u.role if u else None))
         return templates.TemplateResponse(request, name, ctx, status_code=status)
 
     @app.exception_handler(ValueError)
@@ -77,8 +143,28 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return render(request, "message.html", 400, title="Request not accepted", message=fmt_errors(exc),
                       participant=request.url.path.startswith(("/p/", "/join/")))
 
-    R = APIRouter(dependencies=[Depends(require_researcher)])
-    P = APIRouter()
+    @app.exception_handler(LoginRequired)
+    async def login_required(request: Request, exc: LoginRequired):
+        if request.method != "GET":
+            return Response("login required", status_code=401)
+        return RedirectResponse("/login?next=" + quote(exc.next_url, safe="/"), 303)
+
+    @app.exception_handler(Forbidden)
+    async def forbidden(request: Request, exc: Forbidden):
+        return render(request, "message.html", 403, title="Not allowed", message="Your account does not have access to this page.")
+
+    @app.exception_handler(Exception)
+    async def unexpected(request: Request, exc: Exception):
+        log.exception("unhandled error on %s %s", request.method, request.url.path)  # details stay in the server log
+        return render(request, "message.html", 500, title="Something went wrong",
+                      message="An unexpected error occurred. Your answers may not have been saved; please try again. "
+                              "If it keeps happening, contact the study team.",
+                      participant=request.url.path.startswith(("/p/", "/join/")))
+
+    R = APIRouter(dependencies=[Depends(researcher_user)])   # researchers and admins
+    V = APIRouter(dependencies=[Depends(reviewer_user)])     # blinded review pages: reviewers too
+    A = APIRouter(dependencies=[Depends(admin_user)])
+    P = APIRouter()                                          # participants: no accounts, bearer-code URLs
 
     # ------------------------------------------------------------ dashboard
     @R.get("/", response_class=HTMLResponse)
@@ -170,10 +256,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     @R.post("/candidates/import")
     async def candidates_import(request: Request, db: Session = Depends(get_db), file: UploadFile = File(...)):
-        text = (await file.read()).decode("utf-8", errors="replace")
+        text = (await file.read(get_settings().max_body_bytes + 1)).decode("utf-8", errors="replace")
         ok, errors = service.import_candidates_jsonl(db, text.splitlines())
+        act(db, request, 'candidates_imported', f'{ok} ok, {len(errors)} rejected')
         msg = f"Imported {ok} candidates." + (f" {len(errors)} rejected: " + " | ".join(errors[:5]) if errors else "")
-        return RedirectResponse(f"/candidates?msg={msg}", 303)
+        return RedirectResponse("/candidates?msg=" + quote(msg), 303)
 
     @R.get("/candidates/{cid}", response_class=HTMLResponse)
     def candidate_view(request: Request, cid: str, db: Session = Depends(get_db)):
@@ -183,8 +270,9 @@ def create_app(database_url: str | None = None) -> FastAPI:
         reviews = db.scalars(select(Review).where(Review.candidate_id == cid).order_by(Review.id)).all()
         return render(request, "candidate_view.html", c=c, reviews=reviews, concept=db.get(Concept, c.concept_id), researcher=True)
 
-    @R.get("/review", response_class=HTMLResponse)
-    def review_next(request: Request, db: Session = Depends(get_db), reviewer: str = ""):
+    @V.get("/review", response_class=HTMLResponse)
+    def review_next(request: Request, db: Session = Depends(get_db), reviewer: str = "", user: UserCtx = Depends(reviewer_user)):
+        reviewer = reviewer if user.local else user.username   # logged-in identity cannot be spoofed
         """Blinded factual review: no model, condition or provenance is shown."""
         cand = None
         if reviewer:
@@ -200,10 +288,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
                       concept=db.get(Concept, cand.concept_id) if cand else None, researcher=True,
                       remaining=(len(order) if reviewer and cand else 0))
 
-    @R.post("/review")
+    @V.post("/review")
     def review_submit(request: Request, db: Session = Depends(get_db), candidate_id: str = Form(...),
-                      reviewer_id: str = Form(...), accuracy_score: int = Form(...), approval_status: str = Form(...),
+                      user: UserCtx = Depends(reviewer_user), reviewer_id: str = Form(""), accuracy_score: int = Form(...), approval_status: str = Form(...),
                       factual_errors: str = Form(""), notes: str = Form("")):
+        reviewer_id = reviewer_id if user.local else user.username
         service.add_review(db, ReviewIn(
             candidate_id=candidate_id, reviewer_id=reviewer_id, accuracy_score=accuracy_score,
             approval_status=approval_status, notes=notes,
@@ -234,7 +323,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
             concept_ids=f.getlist("concept_ids"), reference_condition=(f.get("reference_condition") or None),
             min_meaningful_effect=float(eff) if eff else None,
             retention_delay_hours=int(f.get("retention_delay_hours") or 24), is_demo=bool(f.get("is_demo")),
-            analysis_plan=f.get("analysis_plan", "")))
+            analysis_plan=f.get("analysis_plan", ""),
+            max_participants=int(f.get("max_participants")) if f.get("max_participants") else None,
+            participant_info={k: str(f.get(k, "")).strip()[:1500] for k in
+                              ("organisation", "contact", "compensation", "minutes", "debrief_extra") if str(f.get(k, "")).strip()}))
+        act(db, request, "experiment_created", str(f.get("id")))
         return RedirectResponse(f"/experiments/{f.get('id')}", 303)
 
     def _exp(db: Session, eid: str) -> Experiment:
@@ -247,13 +340,14 @@ def create_app(database_url: str | None = None) -> FastAPI:
     def experiment_view(request: Request, eid: str, db: Session = Depends(get_db)):
         e = _exp(db, eid)
         n_part = db.scalar(select(func.count()).select_from(Participant).where(Participant.experiment_id == eid)) or 0
-        join_url = f"{request.base_url}join/{eid}"
+        join_url = f"{request.base_url}join/{eid}" + (f"?k={e.join_code}" if e.join_code else "")
         return render(request, "experiment_view.html", e=e, n_part=n_part, join_url=join_url, researcher=True,
                       concepts=[db.get(Concept, ec.concept_id) for ec in e.concepts])
 
     @R.post("/experiments/{eid}/{action}")
-    def experiment_action(eid: str, action: str, db: Session = Depends(get_db)):
+    def experiment_action(request: Request, eid: str, action: str, db: Session = Depends(get_db)):
         e = _exp(db, eid)
+        act(db, request, f'experiment_{action}', eid)
         if action == "lock":
             service.lock_analysis(db, e)
         elif action == "activate":
@@ -275,17 +369,20 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return render(request, "pilot.html", e=e, r=build_pilot(db, e), researcher=True)
 
     @R.get("/experiments/{eid}/pilot.md")
-    def pilot_md(eid: str, db: Session = Depends(get_db)):
+    def pilot_md(request: Request, eid: str, db: Session = Depends(get_db)):
+        act(db, request, 'export_pilot_report', eid)
         e = _exp(db, eid)
         return _download(render_pilot_markdown(build_pilot(db, e)), f"pilot-{e.id}.md", "text/markdown")
 
     @R.get("/experiments/{eid}/results.json")
-    def results_json(eid: str, db: Session = Depends(get_db)):
+    def results_json(request: Request, eid: str, db: Session = Depends(get_db)):
+        act(db, request, 'view_results_json', eid)
         return JSONResponse(build_results(db, _exp(db, eid)))
 
     # ------------------------------------------------------------ subjective
-    @R.get("/subjective", response_class=HTMLResponse)
-    def subjective(request: Request, db: Session = Depends(get_db), reviewer: str = ""):
+    @V.get("/subjective", response_class=HTMLResponse)
+    def subjective(request: Request, db: Session = Depends(get_db), reviewer: str = "", user: UserCtx = Depends(reviewer_user)):
+        reviewer = reviewer if user.local else user.username
         """Blinded: shows question, rubric and the answer only."""
         items = db.scalars(select(SubjectiveItem).where(SubjectiveItem.scored_at.is_(None)).order_by(SubjectiveItem.id)).all()
         order = shuffled([str(i.id) for i in items], f"subj|{reviewer}")
@@ -298,8 +395,10 @@ def create_app(database_url: str | None = None) -> FastAPI:
             rows.append((it, q))
         return render(request, "subjective.html", rows=rows, reviewer=reviewer, total=len(items), researcher=True)
 
-    @R.post("/subjective/{item_id}")
-    def subjective_score(item_id: int, db: Session = Depends(get_db), reviewer_id: str = Form(...), points: float = Form(...)):
+    @V.post("/subjective/{item_id}")
+    def subjective_score(item_id: int, db: Session = Depends(get_db), user: UserCtx = Depends(reviewer_user),
+                         reviewer_id: str = Form(""), points: float = Form(...)):
+        reviewer_id = reviewer_id if user.local else user.username
         service.score_subjective(db, item_id, reviewer_id, points)
         return RedirectResponse(f"/subjective?reviewer={reviewer_id}", 303)
 
@@ -318,7 +417,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
             raise ValueError("unknown candidate")
         service.add_pair(db, PairIn(concept_id=ch.concept_id, chosen_candidate_id=chosen, rejected_candidate_id=rejected,
                                     reviewer_id=reviewer_id, basis=basis, rationale=rationale))
-        return RedirectResponse("/pairs?msg=Pair saved", 303)
+        return RedirectResponse("/pairs?msg=Pair%20saved", 303)
 
     # -------------------------------------------------------------- exports
     @R.get("/exports", response_class=HTMLResponse)
@@ -338,59 +437,84 @@ def create_app(database_url: str | None = None) -> FastAPI:
         splits.make_split(db)
         if lock:
             splits.lock_test_set(db)
-        return RedirectResponse("/exports?msg=Split updated", 303)
+        return RedirectResponse("/exports?msg=Split%20updated", 303)
 
     def _download(text: str, name: str, mime: str = "application/x-ndjson"):
         return Response(text, media_type=mime, headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
     @R.get("/exports/sft.jsonl")
-    def dl_sft(db: Session = Depends(get_db), include_synthetic: int = 0):
+    def dl_sft(request: Request, db: Session = Depends(get_db), include_synthetic: int = 0):
+        act(db, request, 'export_sft', f"synthetic={include_synthetic}")
         res = exports.export_sft(db, bool(include_synthetic))
         return _download("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res.records),
                          "sft" + (".SYNTHETIC" if include_synthetic else "") + ".jsonl")
 
     @R.get("/exports/sft.provenance.jsonl")
-    def dl_sft_prov(db: Session = Depends(get_db), include_synthetic: int = 0):
+    def dl_sft_prov(request: Request, db: Session = Depends(get_db), include_synthetic: int = 0):
+        act(db, request, 'export_sft_provenance', f"synthetic={include_synthetic}")
         res = exports.export_sft(db, bool(include_synthetic))
         return _download("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res.provenance),
                          "sft" + (".SYNTHETIC" if include_synthetic else "") + ".provenance.jsonl")
 
     @R.get("/exports/dpo.jsonl")
-    def dl_dpo(db: Session = Depends(get_db), include_synthetic: int = 0):
+    def dl_dpo(request: Request, db: Session = Depends(get_db), include_synthetic: int = 0):
+        act(db, request, 'export_dpo', f"synthetic={include_synthetic}")
         res = exports.export_dpo(db, bool(include_synthetic))
         return _download("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res.records),
                          "dpo" + (".SYNTHETIC" if include_synthetic else "") + ".jsonl")
 
     @R.get("/exports/dpo.provenance.jsonl")
-    def dl_dpo_prov(db: Session = Depends(get_db), include_synthetic: int = 0):
+    def dl_dpo_prov(request: Request, db: Session = Depends(get_db), include_synthetic: int = 0):
+        act(db, request, 'export_dpo_provenance', f"synthetic={include_synthetic}")
         res = exports.export_dpo(db, bool(include_synthetic))
         return _download("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res.provenance),
                          "dpo" + (".SYNTHETIC" if include_synthetic else "") + ".provenance.jsonl")
 
     @R.get("/exports/observations.csv")
-    def dl_obs(experiment_id: str, db: Session = Depends(get_db), include_feedback: int = 0):
+    def dl_obs(request: Request, experiment_id: str, db: Session = Depends(get_db), include_feedback: int = 0):
+        act(db, request, 'export_observations', f"{experiment_id} feedback={include_feedback}")
         e = _exp(db, experiment_id)
         rows = exports.observation_rows(db, e.id, salt=e.id, include_feedback=bool(include_feedback), include_simulated=e.is_demo)
         return _download(exports.observations_csv(rows), f"observations-{e.id}{'.DEMO' if e.is_demo else ''}.csv", "text/csv")
 
     @R.get("/exports/report.md")
-    def dl_report(experiment_id: str, db: Session = Depends(get_db)):
+    def dl_report(request: Request, experiment_id: str, db: Session = Depends(get_db)):
+        act(db, request, 'export_report', experiment_id)
         e = _exp(db, experiment_id)
         return _download(render_report(db, e), f"report-{e.id}.md", "text/markdown")
 
     # ============================================================ participant
+    def _progress(db: Session, p: Participant, a: Assignment) -> tuple[int, int]:
+        order = db.scalars(select(Assignment.id).where(Assignment.participant_id == p.id).order_by(Assignment.id)).all()
+        return order.index(a.id) + 1, len(db.get(Experiment, p.experiment_id).concepts)
+
     def _pp(db: Session, pid: str) -> Participant:
         return service.get_participant(db, pid)
 
+    def _check_invite(e: Experiment, code: str | None) -> None:
+        if e.join_code and not secrets.compare_digest((code or "").encode(), e.join_code.encode()):
+            raise WorkflowError("This study link is not valid. Please use the exact link you were sent.")
+
     @P.get("/join/{eid}", response_class=HTMLResponse)
-    def join_page(request: Request, eid: str, db: Session = Depends(get_db)):
+    def join_page(request: Request, eid: str, k: str = "", db: Session = Depends(get_db)):
         e = _exp(db, eid)
-        return render(request, "join.html", e=e, participant=True)
+        _check_invite(e, k)
+        return render(request, "join.html", e=e, k=k, info=e.participant_info or {}, participant=True)
 
     @P.post("/join/{eid}")
-    def join(eid: str, db: Session = Depends(get_db), consent: str = Form("")):
-        p = service.join_experiment(db, _exp(db, eid), consent=bool(consent))
+    def join(request: Request, eid: str, db: Session = Depends(get_db), consent: str = Form(""), k: str = Form("")):
+        ip = client_key(request)
+        if join_limiter.blocked(ip):
+            raise WorkflowError("Too many sign-ups from this connection. Please try again later.")
+        e = _exp(db, eid)
+        _check_invite(e, k)
+        join_limiter.hit(ip)
+        p = service.join_experiment(db, e, consent=bool(consent))
         return RedirectResponse(f"/p/{p.id}", 303)
+
+    @P.get("/about", response_class=HTMLResponse)
+    def about(request: Request):
+        return render(request, "about.html", info={}, participant=True)
 
     @P.get("/p/{pid}", response_class=HTMLResponse)
     def home(request: Request, pid: str, db: Session = Depends(get_db)):
@@ -398,7 +522,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         e = db.get(Experiment, p.experiment_id)
         mine = db.scalars(select(Assignment).where(Assignment.participant_id == pid)).all()
         done = db.scalar(select(func.count()).select_from(Observation).where(Observation.assignment_id.in_([a.id for a in mine] or [-1]))) or 0
-        return render(request, "p_home.html", p=p, e=e, total=len(e.concepts), done=done, participant=True)
+        return render(request, "p_home.html", p=p, e=e, total=len(e.concepts), done=done, info=e.participant_info or {}, participant=True)
 
     @P.post("/p/{pid}/next")
     def next_(pid: str, db: Session = Depends(get_db)):
@@ -414,7 +538,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if a.read_finished_at is not None:  # no re-reading once the quiz has been reached
             return RedirectResponse(f"/p/{pid}/a/{aid}/quiz", 303)
         service.start_reading(a)
-        return render(request, "p_read.html", p=p, a=a, concept=db.get(Concept, a.concept_id),
+        n, total = _progress(db, p, a)
+        return render(request, "p_read.html", p=p, a=a, n=n, total=total, concept=db.get(Concept, a.concept_id),
                       text=db.get(Candidate, a.candidate_id).text, participant=True)
 
     @P.post("/p/{pid}/a/{aid}/read")
@@ -432,7 +557,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if a.read_finished_at is None:
             return RedirectResponse(f"/p/{pid}/a/{aid}/read", 303)
         concept = db.get(Concept, a.concept_id)
-        return render(request, "p_quiz.html", p=p, a=a, concept=concept, items=_public_items(concept), participant=True)
+        n, total = _progress(db, p, a)
+        return render(request, "p_quiz.html", p=p, a=a, n=n, total=total, concept=concept, items=_public_items(concept), participant=True)
 
     def _public_items(concept: Concept):
         """Quiz items without keys/rubrics."""
@@ -497,12 +623,61 @@ def create_app(database_url: str | None = None) -> FastAPI:
     @P.post("/p/{pid}/withdraw", response_class=HTMLResponse)
     def withdraw(request: Request, pid: str, db: Session = Depends(get_db)):
         _pp(db, pid)
-        service.withdraw_participant(db, pid)
+        counts = service.withdraw_participant(db, pid)
+        accounts.audit(db, "participant", "participant_withdrawn", f"{pid} {counts}")
         return render(request, "message.html", title="Your data was deleted",
                       message="Your responses have been deleted and you have been withdrawn. Data already included in an "
                               "exported dataset before withdrawal cannot be recalled; see the privacy notice.", participant=True)
 
+    # ------------------------------------------------------------ login
+    @P.get("/login", response_class=HTMLResponse)
+    def login_page(request: Request, next: str = ""):
+        if not is_public():
+            return RedirectResponse("/", 303)
+        return render(request, "login.html", next=safe_next(next), error=None)
+
+    @P.post("/login")
+    def login(request: Request, db: Session = Depends(get_db), username: str = Form(""), password: str = Form(""),
+              next: str = Form("")):
+        if not is_public():
+            return RedirectResponse("/", 303)
+        ip, uname = client_key(request), username.strip().lower()[:80]
+        for lim, key in ((login_limiter, ip), (user_limiter, uname)):
+            if lim.blocked(key):
+                accounts.audit(db, uname or "-", "login_blocked", f"ip={ip}")
+                db.commit()
+                return render(request, "login.html", 429, next=safe_next(next),
+                              error=f"Too many failed attempts. Try again in about {max(1, lim.retry_after(key) // 60)} minutes.")
+        u = accounts.authenticate(db, uname, password)
+        if u is None:
+            login_limiter.hit(ip)
+            user_limiter.hit(uname)
+            accounts.audit(db, uname or "-", "login_failed", f"ip={ip}")
+            db.commit()
+            return render(request, "login.html", 401, next=safe_next(next), error="Wrong username or password.")
+        login_limiter.reset(ip)
+        user_limiter.reset(uname)
+        request.session.clear()                     # new session on login (no fixation)
+        request.session["user"] = u.username
+        accounts.audit(db, u.username, "login", f"ip={ip}")
+        return RedirectResponse(safe_next(next), 303)
+
+    @P.post("/logout")
+    def logout(request: Request, db: Session = Depends(get_db)):
+        name = request.session.get("user")
+        request.session.clear()
+        if name:
+            accounts.audit(db, name, "logout")
+        return RedirectResponse("/login" if is_public() else "/", 303)
+
+    @A.get("/audit", response_class=HTMLResponse)
+    def audit_page(request: Request, db: Session = Depends(get_db)):
+        rows = db.scalars(select(AuditEvent).order_by(AuditEvent.id.desc()).limit(300)).all()
+        return render(request, "audit.html", rows=rows)
+
     app.include_router(R)
+    app.include_router(V)
+    app.include_router(A)
     app.include_router(P)
     return app
 

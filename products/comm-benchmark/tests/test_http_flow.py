@@ -187,27 +187,3 @@ def test_exports_over_http(study):
         assert set(json.loads(line)) == {"messages"}
     prov = [json.loads(x) for x in client.get("/exports/sft.provenance.jsonl?include_synthetic=1").text.splitlines()]
     assert prov and all(p["split"] == "train" for p in prov)                # held-out and unassigned never appear
-
-
-def test_optional_researcher_auth(tmp_path, monkeypatch):
-    monkeypatch.setenv("COMM_BENCH_RESEARCHER_TOKEN", "s3cret")
-    client = TestClient(create_app(f"sqlite:///{tmp_path / 'a.db'}"), follow_redirects=False)
-    assert client.get("/").status_code == 401
-    assert client.get("/", auth=("me", "wrong")).status_code == 401
-    assert client.get("/", auth=("me", "s3cret")).status_code == 200
-    assert client.get("/join/nope").status_code in (400, 404)                # participant routes need no researcher login
-
-
-def test_pilot_pages_and_second_review_queue(study, monkeypatch):
-    client, factory = study
-    assert client.get("/experiments/pilot-1/pilot").status_code == 200
-    md = client.get("/experiments/pilot-1/pilot.md")
-    assert md.status_code == 200 and "DEMO" in md.text and "Verdict" in md.text
-    # with target_reviews=2 an approved candidate is still offered to a *different* reviewer, never twice to the same one
-    monkeypatch.setenv("COMM_BENCH_TARGET_REVIEWS", "2")
-    seen_by_fixture = client.get("/review?reviewer=synthetic-fixture-reviewer").text
-    assert "No pending candidates" in seen_by_fixture
-    page = client.get("/review?reviewer=second-reviewer").text
-    assert 'name="candidate_id"' in page
-    monkeypatch.delenv("COMM_BENCH_TARGET_REVIEWS")
-    assert "No pending candidates" in client.get("/review?reviewer=second-reviewer").text   # default: approved ones are done

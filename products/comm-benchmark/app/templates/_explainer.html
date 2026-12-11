@@ -1,0 +1,88 @@
+{# Plain-English explanation of the study. Shared by the sign-up page and /about. #}
+<section aria-labelledby="what">
+<h2 id="what">What is this study about?</h2>
+<p><strong>The short version:</strong> Many people now learn things from explanations written by computer programs, such as AI chatbots. But an explanation that <em>sounds</em> good is not always one that actually <em>helps you understand</em>. We are trying to find out which ways of explaining things really help people understand and remember them.</p>
+<p>To do that, we ask volunteers like you to read a few short explanations of everyday ideas (for example, <em>why do we have seasons?</em> or <em>how does a fraction get divided?</em>) and then answer a few questions about what they read.</p>
+<p class="callout"><strong>We are testing the explanations, not you.</strong> There is no pass mark, and you cannot do badly in a way that matters to us. Honest answers, including "I'm not sure", are exactly what we need.</p>
+</section>
+
+<section aria-labelledby="why">
+<h2 id="why">Why does it matter?</h2>
+<p>If we learn what makes an explanation easy to understand, we can help build tools that teach better: for students, for people learning something new at work, or for anyone who wants a clear answer. Right now, most tools are judged by whether their writing sounds natural or impressive. We want to judge them by whether people actually learn from them.</p>
+</section>
+
+<section aria-labelledby="steps">
+<h2 id="steps">What will I do? (step by step)</h2>
+<ol class="steps">
+  <li><strong>Read.</strong> You will see a short explanation of one idea. Take as long as you like. Read it the way you normally would.</li>
+  <li><strong>Answer questions.</strong> When you press <em>Continue</em>, the explanation disappears and you answer a few questions about the idea. They are a mix of multiple choice, numbers and short answers.</li>
+  <li><strong>Tell us what you thought.</strong> You will rate how natural and how clear the explanation felt, and how confident you are in your answers.</li>
+  <li><strong>Repeat.</strong> You will do this for several different ideas. Each idea takes about 3 to 4 minutes.</li>
+  <li><strong>Optional follow-up later.</strong> A day or a few days later, we may invite you to answer a few of the same questions again, to see what stayed in your memory. That takes about 5 minutes.</li>
+</ol>
+<p>{% if info.minutes %}Altogether the first session takes about <strong>{{ info.minutes }} minutes</strong>.{% else %}The study page will tell you roughly how long the whole session takes before you start.{% endif %} You can stop at any time.</p>
+</section>
+
+<section aria-labelledby="rules">
+<h2 id="rules">How to take part (please read)</h2>
+<p>To get results we can trust, we need everyone to do it the same way. Please:</p>
+<ul>
+  <li><strong>Do it on your own</strong>, in one sitting, somewhere reasonably quiet.</li>
+  <li><strong>Don't look anything up</strong> and don't use search engines, AI chatbots, or other websites, even if you are curious. We want to know what the explanation taught you, not what you can find.</li>
+  <li><strong>Don't take notes while you read.</strong> Scrap paper for working out a sum during the questions is fine.</li>
+  <li><strong>Don't worry about being wrong.</strong> A wrong answer and an empty answer count the same, so if you are unsure, give your best guess. If you truly have no idea, you may leave it blank.</li>
+  <li><strong>You can't go back.</strong> After you press <em>Continue</em> you won't see the explanation again, on purpose.</li>
+  <li><strong>If your connection drops or you get interrupted</strong>, open your personal link again. You will pick up where you left off. Keep your link (or the code in it) safe: it is how the system knows it is you, without us asking for your name.</li>
+</ul>
+</section>
+
+<section aria-labelledby="example">
+<h2 id="example">What does a question look like?</h2>
+<p class="small muted">This example is only for illustration and is not part of the study.</p>
+<div class="card">
+<p><strong>Example explanation:</strong> "A fraction like 3/4 means the whole was cut into 4 equal pieces and you have 3 of them."</p>
+<p><strong>Example question:</strong> If a pizza is cut into 8 equal slices and you eat 2, what fraction of the pizza did you eat?</p>
+<p class="small">You could answer <code>2/8</code> or <code>1/4</code> or <code>0.25</code>. Numbers can be written as fractions or decimals; we accept either.</p>
+</div>
+</section>
+
+<section aria-labelledby="ratings">
+<h2 id="ratings">What do the ratings mean?</h2>
+<p>After each set of questions we ask for three quick ratings. They are about the explanation, not about you:</p>
+<ul>
+  <li><strong>How natural did it sound?</strong> Did it read like something a thoughtful person would say, or did it feel stiff, robotic or odd? (1 = very unnatural, 5 = very natural)</li>
+  <li><strong>How clear was it?</strong> Was it easy to follow, or confusing? (1 = very unclear, 5 = very clear)</li>
+  <li><strong>How confident are you in your answers?</strong> (0 = I was just guessing, 100 = I'm completely sure)</li>
+</ul>
+<p>"Natural" and "clear" are different. Something can sound very natural and still be confusing, or be clear but a bit stiff. Please rate each one honestly and separately.</p>
+</section>
+
+<section aria-labelledby="who">
+<h2 id="who">Who wrote the explanations?</h2>
+<p>The explanations may have been written by people, by computer programs, or a mix. <strong>We will not tell you which one you are reading while you take part</strong>, because knowing might change how you judge it. When you have finished, we will explain exactly how the study worked. Different people are shown different versions of the same explanation by chance, so that we can compare fairly.</p>
+</section>
+
+<section aria-labelledby="data">
+<h2 id="data">What happens to my information?</h2>
+<ul>
+  <li>We do <strong>not</strong> ask for your name or email in this application. You are identified only by a random code.</li>
+  <li>We save your answers, your ratings, how long you spent reading, and anything you choose to type in the optional comments box. <strong>Please don't write personal details in the comments.</strong></li>
+  <li>Results are reported as group totals and averages, never as individual people.</li>
+  <li><strong>You can withdraw at any time</strong> and your responses will be deleted, using the "Withdraw" link on your progress page. Data that has already been included in a finished analysis file or a published group result cannot be taken back out.</li>
+  <li>Taking part is voluntary. Stopping, or not finishing, has no penalty.{% if info.compensation %} {{ info.compensation }}{% endif %}</li>
+</ul>
+{% if info.organisation or info.contact %}<p>This study is run by {{ info.organisation or "the study team" }}{% if info.contact %}. Questions, or want your data deleted? Contact <strong>{{ info.contact }}</strong>{% endif %}.</p>{% endif %}
+</section>
+
+<section aria-labelledby="faq">
+<h2 id="faq">Common questions</h2>
+<dl class="faq">
+  <dt>Is this a test of how smart I am?</dt><dd>No. We compare <em>explanations</em>. Nobody's score is ever reported or compared on its own.</dd>
+  <dt>I don't know much about this topic. Should I still take part?</dt><dd>Yes. Some ideas will be familiar and some new. That mix is useful to us.</dd>
+  <dt>Can I use a calculator?</dt><dd>Please don't. The sums are small. Scrap paper is fine.</dd>
+  <dt>A question has no answer I like.</dt><dd>Pick the closest one or give your best guess. You can leave it blank if you really have no idea.</dd>
+  <dt>Can I take a break?</dt><dd>Yes, between ideas. Use your personal link to come back. Try not to leave in the middle of reading an explanation.</dd>
+  <dt>Why can't I go back to the explanation?</dt><dd>Because we want to measure what you understood and remembered, not whether you can find the answer in the text.</dd>
+  <dt>What if the page shows an error?</dt><dd>Reload it, or open your personal link again. Your earlier answers are saved. If it keeps happening, contact the study team.</dd>
+</dl>
+</section>

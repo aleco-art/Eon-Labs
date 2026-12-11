@@ -8,6 +8,13 @@
 <label for="min_meaningful_effect">Minimum meaningful effect (quiz points, predeclare before data)</label><input type="number" step="any" id="min_meaningful_effect" name="min_meaningful_effect">
 <label for="retention_delay_hours">Delay before retention assessment (hours)</label><input type="number" id="retention_delay_hours" name="retention_delay_hours" value="24" min="0">
 <label for="analysis_plan">Predeclared analysis plan</label><textarea id="analysis_plan" name="analysis_plan" placeholder="Primary metric, contrasts, exclusion rules, clustering model, stopping rule…"></textarea>
+<label for="max_participants">Maximum participants (optional; stops sign-ups when reached)</label><input type="number" id="max_participants" name="max_participants" min="1">
+<fieldset><legend>Shown to participants (plain language; leave blank what does not apply)</legend>
+<label for="organisation">Who is running the study</label><input type="text" id="organisation" name="organisation">
+<label for="contact">Contact for questions and data deletion (email or form)</label><input type="text" id="contact" name="contact">
+<label for="minutes">Total minutes for the first session</label><input type="text" id="minutes" name="minutes" placeholder="e.g. 20">
+<label for="compensation">Payment / thank-you statement</label><input type="text" id="compensation" name="compensation" placeholder="e.g. You will receive a €10 voucher whether or not you finish.">
+<label for="debrief_extra">Extra debrief sentence (optional, e.g. which conditions were compared)</label><textarea id="debrief_extra" name="debrief_extra"></textarea></fieldset>
 <label class="opt"><input type="checkbox" name="is_demo" value="1"> Demo experiment (results are labelled DEMO and never count as evidence)</label>
 <fieldset><legend>Concepts (activation needs ≥2 approved candidates from ≥2 conditions per concept)</legend>
 {% for c,n in eligible %}<label class="opt"><input type="checkbox" name="concept_ids" value="{{ c.id }}"> <span>{{ c.id }} <span class="muted small">({{ n }} approved candidates){% if c.is_synthetic %} <span class="tag demo">synthetic</span>{% endif %}</span></span></label>

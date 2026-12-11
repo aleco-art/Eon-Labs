@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% block title %}Follow-up{% endblock %}
 {% block body %}<h1>Follow-up questions</h1>
-<ul>{% for a,c,o,ok in rows %}<li>{{ c.title or c.id }}: {% if o.retention_submitted_at %}done{% elif ok %}<a href="/p/{{ p.id }}/a/{{ a.id }}/retention">answer now</a>{% else %}not available yet{% endif %}</li>{% else %}<li class="muted">Nothing yet.</li>{% endfor %}</ul>
-<p><a href="/p/{{ p.id }}">Back</a></p>{% endblock %}
+<p>A little while after the main session we ask a few of the same questions again, to see what stayed in your memory. It is fine if you have forgotten some of it. That is exactly what we want to measure. Please don't look anything up first.</p>
+<ul>{% for a,c,o,ok in rows %}<li>{{ c.title or c.id }}: {% if o.retention_submitted_at %}done, thank you{% elif ok %}<a href="/p/{{ p.id }}/a/{{ a.id }}/retention">answer now</a>{% else %}not available yet. Please come back later.{% endif %}</li>{% else %}<li class="muted">Nothing yet.</li>{% endfor %}</ul>
+<p><a href="/p/{{ p.id }}">Back to my progress</a></p>{% endblock %}

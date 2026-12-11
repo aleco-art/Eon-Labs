@@ -1,8 +1,14 @@
 {% extends "base.html" %}{% block title %}Join study{% endblock %}
-{% block body %}<h1>Reading and understanding study</h1>
+{% block body %}
+<h1>{{ e.name if not e.is_demo else "Reading and understanding study (demo)" }}</h1>
+{% if e.is_demo %}<div class="banner">Demo experiment with synthetic content; no real study.</div>{% endif %}
 {% if e.status != "active" %}<div class="banner" role="alert">This study is not open right now.</div>{% else %}
-<p>You will read short explanations and answer questions about them. It helps us learn which explanations are easiest to understand. There are no trick questions and you can stop at any time.</p>
-<ul><li>We store an anonymous code, your answers, ratings and how long you took. We do not ask for your name or email.</li><li>You can withdraw at any time and your responses will be deleted.</li></ul>
-<div class="banner">Local pilot build: replace this text with your approved consent form before any real participant uses it.</div>
-<form method="post"><label class="opt"><input type="checkbox" name="consent" value="1" required> <span>I have read this and agree to take part.</span></label>
-<button type="submit">Start</button></form>{% endif %}{% endblock %}
+<p class="lead">Thank you for considering taking part. This page explains what the study is for and what you will be asked to do. Please read it, then decide.</p>
+{% include "_explainer.html" %}
+<section aria-labelledby="consent-h">
+<h2 id="consent-h">Ready to take part?</h2>
+<div class="banner">Pilot build: the study team must replace this text with their approved consent form before real participants use it.</div>
+<form method="post" action="/join/{{ e.id }}"><input type="hidden" name="k" value="{{ k }}">
+<label class="opt"><input type="checkbox" name="consent" value="1" required> <span>I am 18 or over. I have read the information above and I agree to take part. I understand I can stop at any time and ask for my answers to be deleted.</span></label>
+<button type="submit">Start the study</button></form>
+</section>{% endif %}{% endblock %}

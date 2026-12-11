@@ -11,7 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from . import scoring
-from .config import RANDOMIZATION_VERSION, get_settings
+from .config import RANDOMIZATION_VERSION, get_settings, is_public
 from .models import (
     Assignment, Candidate, Concept, Experiment, ExperimentConcept, Observation, Participant,
     PreferencePair, Review, SubjectiveItem, utcnow,
@@ -140,6 +140,8 @@ def create_experiment(session: Session, data: ExperimentIn) -> Experiment:
         id=data.id, name=data.name, seed=data.seed, randomization_version=RANDOMIZATION_VERSION,
         reference_condition=data.reference_condition, min_meaningful_effect=data.min_meaningful_effect,
         retention_delay_hours=data.retention_delay_hours, is_demo=data.is_demo, analysis_plan=data.analysis_plan,
+        join_code=data.join_code or (secrets.token_urlsafe(12) if is_public() else None),   # invite-only links when public
+        max_participants=data.max_participants, participant_info=data.participant_info or None,
     )
     exp.concepts = [ExperimentConcept(concept_id=cid) for cid in dict.fromkeys(data.concept_ids)]
     session.add(exp)
@@ -183,6 +185,11 @@ def join_experiment(session: Session, exp: Experiment, consent: bool, simulated:
         raise WorkflowError("this experiment is not open for participation")
     if not consent:
         raise WorkflowError("explicit consent is required to participate")
+    if exp.max_participants is not None:
+        n = session.scalar(select(func.count()).select_from(Participant).where(
+            Participant.experiment_id == exp.id, Participant.withdrawn_at.is_(None)))
+        if n >= exp.max_participants:
+            raise WorkflowError("this study has reached its number of participants; thank you for your interest")
     pid = "p-" + secrets.token_urlsafe(9).replace("_", "x").replace("-", "y").lower()
     p = Participant(id=pid, experiment_id=exp.id, is_simulated=simulated)
     session.add(p)

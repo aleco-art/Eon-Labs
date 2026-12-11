@@ -1,6 +1,9 @@
 {% extends "base.html" %}{% block title %}Read{% endblock %}
-{% block body %}<h1>Read this explanation</h1>
-<p><b>Question:</b> {{ concept.prompt }}</p>
-<p class="muted">Read at your own pace. After you continue you will not be able to see it again.</p>
+{% block body %}
+<p class="step">Idea {{ n }} of {{ total }} · Step 1 of 2: Read</p>
+<h1>Read this explanation</h1>
+<div class="callout"><p><strong>Before you start:</strong> read it the way you normally would. Take as long as you need. No notes and no looking things up. When you press Continue, the text disappears and you'll answer a few questions about it.</p></div>
+<p><strong>The question being explained:</strong> {{ concept.prompt }}</p>
 <div class="explain" lang="{{ concept.locale }}">{{ text }}</div>
-<form method="post" action="/p/{{ p.id }}/a/{{ a.id }}/read"><button type="submit">I have finished reading — continue to the questions</button></form>{% endblock %}
+<form method="post" action="/p/{{ p.id }}/a/{{ a.id }}/read"><button type="submit">I've finished reading. Continue to the questions</button></form>
+<p class="small muted">You won't be able to come back to this text.</p>{% endblock %}

@@ -15,7 +15,7 @@ Requires Python 3.11+. From the repository root:
 cd products/comm-benchmark
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                   # 82 tests
+pytest                                   # full suite incl. security + real-browser smoke test (browser test skips if node/playwright missing)
 python -m app.cli demo --participants 24 # SYNTHETIC fixtures + simulated null-effect demo experiment
 python -m app.cli serve                  # http://127.0.0.1:8000
 ```
@@ -91,13 +91,16 @@ observed condition effect is deliberately not used for powering. Revised items g
 ## Research protocol and policies
 
 `research/protocol.md` (design, constructs), `analysis_plan.md` (predeclaration template), `rubric_v1.md`,
-`privacy.md` (consent, withdrawal, retention, rights), `dataset_card.md` (template). Training: `training/README.md`.
+`privacy.md` (consent, withdrawal, retention, rights), `security.md` (public deployment), `participant_guide.md` (plain-English study explanation, recruitment text), `dataset_card.md` (template). Training: `training/README.md`.
 
 ## Limitations and privacy boundaries
 
-* Local MVP: **no authentication** by default (optional shared password via `COMM_BENCH_RESEARCHER_TOKEN` is convenience, not security),
-  no CSRF protection, no TLS. Do not expose it, and do not run it with external participants until authentication,
-  authorization, a security review, a real consent form and GDPR obligations are in place.
+* **Two modes.** `local` (default) has no login and refuses non-loopback hosts. `public` (`COMM_BENCH_MODE=public`) adds accounts
+  (admin / researcher / reviewer), scrypt passwords, signed cookies, login rate limiting, same-origin (CSRF) checks, invite-code join links,
+  participant caps, security headers and an audit log, and refuses to start without a strong secret and explicit allowed hosts.
+  See `research/security.md` (setup, reverse proxy, limits). **There is no built-in TLS**: put it behind HTTPS.
+* Not externally security-reviewed or pen-tested. No 2FA, no email password reset (CLI only), in-memory per-process rate limits.
+  A real consent form, ethics approval and GDPR obligations remain yours (`research/privacy.md`).
 * Pseudonymous codes only; no names/emails/IPs stored; free text may still contain personal data.
 * The demo experiment uses a **null-effect simulator**: every condition has the same success probability. Its output demonstrates
   the pipeline, not any finding. `fixture-baseline` / `fixture-scaffolded` differ only in writing style and make no claim.
@@ -122,3 +125,14 @@ tests/      pytest suite (unit + end-to-end HTTP)
 
 Run the milestone B pilot following `research/pilot_protocol.md` (needs real concepts, ≥2 expert reviewers, consenting participants); add auth/CSRF before any
 external use; Spanish locale content; then C (training on real approved data) and D (reproducible report, dataset card, buyer interviews).
+
+## Running for participants (public mode)
+
+```bash
+export COMM_BENCH_MODE=public COMM_BENCH_SECRET_KEY=$(python -c "import secrets;print(secrets.token_urlsafe(48))")
+export COMM_BENCH_ALLOWED_HOSTS=study.example.org COMM_BENCH_TRUSTED_PROXY=1
+python -m app.cli create-user alice --role admin       # prompts for a password (12+ chars)
+python -m app.cli serve --host 127.0.0.1 --port 8000   # reverse proxy with TLS in front
+```
+Researchers sign in at `/login`; participants never need an account: they open the experiment's invite link (`/join/<id>?k=<code>`),
+which shows a plain-English explanation of the study (`/about`) before consent.

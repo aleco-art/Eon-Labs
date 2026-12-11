@@ -27,6 +27,6 @@ rights, recorded per candidate in `provenance`. Track `source_license` per conce
 copyrighted literature. Synthetic fixtures are excluded from real exports.
 
 ## Before external participants
-Authentication and authorization for researcher pages, CSRF protection, TLS, a security review,
+Authentication, roles and CSRF protection now exist in `public` mode (see `security.md`); still required: TLS via a reverse proxy, an independent security review,
 a lawful basis and a real consent form, a DPIA if required, a data-processing agreement for any
 vendor, and a participant-compensation procedure. The bundled consent text is a placeholder.

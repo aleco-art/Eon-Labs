@@ -79,7 +79,7 @@ calibration notes, count of withdrawals, and the decision (go / revise / stop) w
 
 ## Checklist
 - [ ] Ethics / legal basis / DPIA decision recorded
-- [ ] Researcher authentication, TLS, backups, deletion procedure in place
+- [ ] Public mode configured (`research/security.md` checklist), TLS in front, backups, deletion procedure in place
 - [ ] Final consent text loaded (see `consent_form_template.md`); sharing consent separated from participation consent
 - [ ] Thresholds, minimum meaningful effect, retention delay written in the locked plan
 - [ ] Two independent blinded reviews per candidate; κ and agreement computed; disagreements adjudicated

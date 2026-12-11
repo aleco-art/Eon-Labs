@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Audit log{% endblock %}
+{% block body %}<h1>Audit log</h1><p class="muted">Logins, exports, experiment state changes and withdrawals (latest 300). Passwords are never logged.</p>
+<div class="tablewrap"><table><thead><tr><th>When (UTC)</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.at.strftime("%Y-%m-%d %H:%M:%S") }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.detail }}</td></tr>{% else %}<tr><td colspan="4" class="muted">Nothing yet.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

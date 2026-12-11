@@ -8,7 +8,7 @@ from app.main import create_app
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
-    for k in ("COMM_BENCH_RESEARCHER_TOKEN", "COMM_BENCH_REQUIRED_APPROVALS", "COMM_BENCH_ADAPTER_URL", "COMM_BENCH_ADAPTER_MODEL"):
+    for k in ("COMM_BENCH_MODE", "COMM_BENCH_SECRET_KEY", "COMM_BENCH_ALLOWED_HOSTS", "COMM_BENCH_REQUIRED_APPROVALS", "COMM_BENCH_TARGET_REVIEWS", "COMM_BENCH_ADAPTER_URL", "COMM_BENCH_ADAPTER_MODEL"):
         monkeypatch.delenv(k, raising=False)
 
 

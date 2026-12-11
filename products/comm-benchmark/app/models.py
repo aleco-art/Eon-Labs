@@ -107,6 +107,9 @@ class Experiment(Base):
     retention_delay_hours: Mapped[int] = mapped_column(Integer, default=24)
     analysis_locked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     analysis_plan: Mapped[str] = mapped_column(Text, default="")
+    join_code: Mapped[str | None] = mapped_column(String(40), nullable=True)  # invite secret in the participant link
+    max_participants: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    participant_info: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # contact, compensation, minutes, debrief
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     activated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     concepts: Mapped[list["ExperimentConcept"]] = relationship(back_populates="experiment", cascade="all, delete-orphan")
@@ -176,3 +179,24 @@ class SubjectiveItem(Base):
     reviewer_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
     scored_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     __table_args__ = (UniqueConstraint("assignment_id", "item_id", name="uq_subjective_once"),)
+
+
+class User(Base):
+    """Researcher / reviewer / admin account. Participants never have accounts."""
+    __tablename__ = "users"
+    username: Mapped[str] = mapped_column(String(80), primary_key=True)
+    role: Mapped[str] = mapped_column(String(20))  # admin | researcher | reviewer
+    password_hash: Mapped[str] = mapped_column(String(300))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class AuditEvent(Base):
+    """Who did what: logins, data exports, experiment state changes, withdrawals."""
+    __tablename__ = "audit_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    actor: Mapped[str] = mapped_column(String(80))
+    action: Mapped[str] = mapped_column(String(60), index=True)
+    detail: Mapped[str] = mapped_column(Text, default="")

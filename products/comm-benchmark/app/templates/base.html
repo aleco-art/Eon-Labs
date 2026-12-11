@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>{% block title %}{% endblock %} · Communication Benchmark</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -12,14 +13,24 @@
   <strong>{% if researcher %}Communication Benchmark{% else %}Reading &amp; understanding study{% endif %}</strong>
   {% if researcher %}
   <nav aria-label="Researcher navigation">
-    {% for href,label in [("/","Dashboard"),("/concepts","Concepts"),("/candidates","Candidates"),("/review","Blinded review"),("/experiments","Experiments"),("/subjective","Open answers"),("/pairs","Pairs"),("/exports","Exports")] %}
+    {% if role == "reviewer" %}
+      {% set items = [("/review","Blinded review"),("/subjective","Open answers")] %}
+    {% else %}
+      {% set items = [("/","Dashboard"),("/concepts","Concepts"),("/candidates","Candidates"),("/review","Blinded review"),("/experiments","Experiments"),("/subjective","Open answers"),("/pairs","Pairs"),("/exports","Exports")] + ([("/audit","Audit log")] if role == "admin" else []) %}
+    {% endif %}
+    {% for href,label in items %}
     <a href="{{ href }}"{% if path==href or (href!="/" and path.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
+  {% if public and user %}
+  <form method="post" action="/logout" class="inline"><span class="small muted">{{ user.username }} ({{ user.role }})</span> <button type="submit" class="secondary small">Log out</button></form>
+  {% endif %}
+  {% elif participant %}
+  <nav aria-label="Help"><a href="/about">How this study works</a></nav>
   {% endif %}
 </div></header>
 <main id="main" class="{% if not researcher %}narrow{% endif %}">
-{% if researcher %}<p class="small muted">Local research tool · no production authentication · v{{ app_version }}</p>{% endif %}
+{% if researcher and not public %}<p class="small muted">Local mode: no login, reachable from this computer only · v{{ app_version }}</p>{% endif %}
 {% block body %}{% endblock %}
 </main>
 </body>

@@ -8,7 +8,10 @@ from pathlib import Path
 
 from sqlalchemy import select
 
-from . import exports, seed, service, splits
+import getpass
+import os
+
+from . import accounts, exports, seed, service, splits
 from .adapters import MockAdapter, OpenAICompatibleAdapter
 from .db import init_db, make_engine, make_session_factory
 from .models import Candidate, Concept, Experiment
@@ -145,9 +148,50 @@ def cmd_sample_size(args, s):
     print(json.dumps(estimate_sample_size(args.sd, args.min_effect, args.alpha, args.power, args.design_effect), indent=2))
 
 
+def _read_password(args) -> str:
+    if args.password_stdin:
+        return sys.stdin.readline().rstrip("\n")
+    pw = getpass.getpass("Password (min 12 characters): ")
+    if pw != getpass.getpass("Repeat password: "):
+        raise SystemExit("passwords do not match")
+    return pw
+
+
+def cmd_create_user(args, s):
+    accounts.create_user(s, args.username, _read_password(args), args.role)
+    print(f"created {args.role} {args.username.lower()}")
+
+
+def cmd_set_password(args, s):
+    accounts.set_password(s, args.username, _read_password(args))
+    print("password changed")
+
+
+def cmd_set_active(args, s):
+    accounts.set_active(s, args.username, args.enable)
+    print(("enabled " if args.enable else "disabled ") + args.username)
+
+
+def cmd_list_users(args, s):
+    for u in accounts.list_users(s):
+        print(f"{u.username:24} {u.role:11} {'active' if u.active else 'DISABLED':9} last login: {u.last_login_at or 'never'}")
+
+
 def cmd_serve(args, s):
     import uvicorn
-    uvicorn.run("app.main:app_factory", factory=True, host=args.host, port=args.port)
+    from .config import get_settings, is_public
+    cfg = get_settings()
+    loopback = args.host in ("127.0.0.1", "localhost", "::1")
+    if not is_public(cfg) and not loopback:
+        raise SystemExit("refusing to listen on a non-loopback address in local mode (no login). "
+                         "For participants set COMM_BENCH_MODE=public (see research/security.md).")
+    if is_public(cfg):
+        print("PUBLIC mode: logins required, invite links enforced. Put it behind a TLS reverse proxy; do not expose this port directly.")
+        if not accounts.list_users(s):
+            print("WARNING: no researcher accounts yet; run `python -m app.cli create-user <name> --role admin`")
+    uvicorn.run("app.main:app_factory", factory=True, host=args.host, port=args.port, server_header=False,
+                proxy_headers=bool(os.environ.get("COMM_BENCH_TRUSTED_PROXY")),
+                forwarded_allow_ips=os.environ.get("COMM_BENCH_TRUSTED_PROXY"))
 
 
 def main(argv=None) -> int:
@@ -194,6 +238,16 @@ def main(argv=None) -> int:
     p.add_argument("--sd", type=float, required=True); p.add_argument("--min-effect", type=float, required=True)
     p.add_argument("--alpha", type=float, default=0.05); p.add_argument("--power", type=float, default=0.8)
     p.add_argument("--design-effect", type=float, default=1.0)
+    for name, fn, h in (("create-user", cmd_create_user, "create a researcher/reviewer/admin account"),
+                        ("set-password", cmd_set_password, "change a user's password")):
+        p = add(name, fn, h)
+        p.add_argument("username")
+        if name == "create-user":
+            p.add_argument("--role", choices=["admin", "researcher", "reviewer"], required=True)
+        p.add_argument("--password-stdin", action="store_true", help="read the password from stdin (scripts); default prompts")
+    for name, enable in (("disable-user", False), ("enable-user", True)):
+        p = add(name, cmd_set_active, f"{name.split('-')[0]} an account"); p.add_argument("username"); p.set_defaults(enable=enable)
+    add("list-users", cmd_list_users, "list accounts")
     p = add("serve", cmd_serve, "run the local web app")
     p.add_argument("--host", default="127.0.0.1"); p.add_argument("--port", type=int, default=8000)
 
