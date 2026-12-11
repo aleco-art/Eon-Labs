@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1>Dashboard</h1>
+{% if stats.synthetic_concepts %}<div class="banner"><strong>Synthetic fixtures present:</strong> {{ stats.synthetic_concepts }} of {{ stats.concepts }} concepts are synthetic demo data. They never count as research evidence, and training exports exclude them by default.</div>{% endif %}
+{% if leakage %}<div class="banner err" role="alert"><strong>Leakage check failed:</strong> {{ leakage|join("; ") }}</div>{% endif %}
+<div class="grid">
+  <div class="card stat"><b>{{ stats.concepts }}</b>concepts</div>
+  <div class="card stat"><b>{{ stats.candidates }}</b>candidates</div>
+  <div class="card stat"><b>{{ stats.pending }}</b>awaiting factual review</div>
+  <div class="card stat"><b>{{ stats.approved }}</b>approved</div>
+  <div class="card stat"><b>{{ stats.subjective_pending }}</b>open answers to score</div>
+  <div class="card stat"><b>{{ stats.pairs }}</b>preference pairs</div>
+</div>
+<h2>Experiments</h2>
+{% if not exps %}<p class="muted">No experiments yet. Create concepts, import and review candidates, then <a href="/experiments/new">set up an experiment</a>.</p>{% else %}
+<div class="tablewrap"><table><thead><tr><th>Experiment</th><th>Status</th><th class="num">Real observations</th><th class="num">Simulated observations</th><th></th></tr></thead><tbody>
+{% for e,nr,ns in exps %}<tr><td><a href="/experiments/{{ e.id }}">{{ e.name }}</a> {% if e.is_demo %}<span class="tag demo">DEMO</span>{% endif %}</td><td>{{ e.status }}</td><td class="num">{{ nr }}</td><td class="num">{{ ns }}</td><td><a href="/experiments/{{ e.id }}/results">results</a></td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

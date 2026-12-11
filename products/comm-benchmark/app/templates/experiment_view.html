@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ e.name }}{% endblock %}
+{% block body %}
+<h1>{{ e.name }} {% if e.is_demo %}<span class="tag demo">DEMO</span>{% endif %}</h1>
+{% if e.is_demo %}<div class="banner">Demo experiment: any data here is simulated or exploratory and is not experimental evidence.</div>{% endif %}
+<div class="card"><p>Status <b>{{ e.status }}</b> · seed {{ e.seed }} · randomization <code>{{ e.randomization_version }}</code> · reference condition <b>{{ e.reference_condition or "–" }}</b> · min. meaningful effect {{ e.min_meaningful_effect or "–" }} · retention delay {{ e.retention_delay_hours }} h · {{ n_part }} participants</p>
+<p>Analysis plan locked: <b>{{ e.analysis_locked_at or "no — results will be labelled exploratory" }}</b></p>
+{% if e.analysis_plan %}<pre class="small">{{ e.analysis_plan }}</pre>{% endif %}
+{% if e.status=="active" %}<p>Participant link: <code>{{ join_url }}</code></p>{% endif %}
+<form method="post" style="display:inline">
+{% if e.status=="draft" %}
+<button formaction="/experiments/{{ e.id }}/lock" {% if e.analysis_locked_at %}disabled{% endif %} class="secondary">Lock analysis plan</button>
+<button formaction="/experiments/{{ e.id }}/activate">Activate (freezes quiz keys and arms)</button>
+{% elif e.status=="active" %}<button formaction="/experiments/{{ e.id }}/close" class="secondary">Close</button>{% endif %}
+<a class="btn secondary" href="/experiments/{{ e.id }}/results">Results</a></form></div>
+<h2>Concepts</h2>
+<div class="tablewrap"><table><thead><tr><th>Concept</th><th>Frozen arms (candidate ids)</th><th>Quiz hash</th></tr></thead><tbody>
+{% for ec in e.concepts %}<tr><td>{{ ec.concept_id }}</td><td>{{ ec.candidate_ids|join(", ") or "not frozen yet" }}</td><td><code class="small">{{ (ec.quiz_hash or "")[:12] }}</code></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

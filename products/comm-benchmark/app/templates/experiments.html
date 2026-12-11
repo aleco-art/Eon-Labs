@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Experiments{% endblock %}
+{% block body %}<h1>Experiments</h1><p><a class="btn" href="/experiments/new">New experiment</a></p>
+<div class="tablewrap"><table><thead><tr><th>Id</th><th>Name</th><th>Status</th><th>Plan locked</th><th>Reference</th></tr></thead><tbody>
+{% for e in exps %}<tr><td><a href="/experiments/{{ e.id }}">{{ e.id }}</a></td><td>{{ e.name }} {% if e.is_demo %}<span class="tag demo">DEMO</span>{% endif %}</td><td>{{ e.status }}</td><td>{{ "yes" if e.analysis_locked_at else "no" }}</td><td>{{ e.reference_condition or "–" }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No experiments.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

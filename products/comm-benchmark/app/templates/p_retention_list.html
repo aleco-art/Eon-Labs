@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Follow-up{% endblock %}
+{% block body %}<h1>Follow-up questions</h1>
+<ul>{% for a,c,o,ok in rows %}<li>{{ c.title or c.id }}: {% if o.retention_submitted_at %}done{% elif ok %}<a href="/p/{{ p.id }}/a/{{ a.id }}/retention">answer now</a>{% else %}not available yet{% endif %}</li>{% else %}<li class="muted">Nothing yet.</li>{% endfor %}</ul>
+<p><a href="/p/{{ p.id }}">Back</a></p>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Blinded review{% endblock %}
+{% block body %}
+<h1>Blinded factual review</h1>
+<p class="muted">Judge factual accuracy against the reference facts only. Model, condition and provenance are hidden. Do not rate how much you like the style here.</p>
+<form method="get" action="/review"><label for="reviewer">Your reviewer id</label><input type="text" id="reviewer" name="reviewer" value="{{ reviewer }}" required> <button type="submit">Load next</button></form>
+{% if reviewer and not cand %}<p class="banner" role="status">No pending candidates for you right now.</p>{% endif %}
+{% if cand %}
+<p class="small muted">{{ remaining }} pending for you.</p>
+<div class="card"><h2>Question ({{ concept.audience_level }} audience)</h2><p>{{ concept.prompt }}</p>
+<h3>Reference facts</h3><ul>{% for f in concept.reference_facts %}<li>{{ f }}</li>{% endfor %}</ul></div>
+<h2>Explanation under review</h2><div class="explain">{{ cand.text }}</div>
+<form method="post" action="/review">
+<input type="hidden" name="candidate_id" value="{{ cand.id }}"><input type="hidden" name="reviewer_id" value="{{ reviewer }}">
+<label for="factual_errors">Factual errors (one per line; leave empty if none)</label><textarea id="factual_errors" name="factual_errors"></textarea>
+<label for="accuracy_score">Accuracy score (0–100)</label><input type="number" id="accuracy_score" name="accuracy_score" min="0" max="100" required>
+<fieldset><legend>Decision</legend>
+<label class="opt"><input type="radio" name="approval_status" value="approved" required> Approved (no factual errors; usable)</label>
+<label class="opt"><input type="radio" name="approval_status" value="needs_changes"> Needs changes</label>
+<label class="opt"><input type="radio" name="approval_status" value="rejected"> Rejected</label></fieldset>
+<label for="notes">Notes</label><textarea id="notes" name="notes"></textarea>
+<button type="submit">Submit review</button></form>
+{% endif %}{% endblock %}

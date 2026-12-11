@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Preference pairs{% endblock %}
+{% block body %}<h1>Chosen / rejected pairs (for DPO)</h1>
+{% if msg %}<div class="banner" role="status">{{ msg }}</div>{% endif %}
+<p class="muted">Pairs are judged by a human reviewer and are never derived automatically from quiz scores: comprehension and preference are different constructs. Both candidates must be approved; the pair reviewer must not be a contributor of either text.</p>
+<form method="post" action="/pairs" class="card">
+<label for="chosen">Chosen</label><select id="chosen" name="chosen" required>{% for c in approved %}<option value="{{ c.id }}">{{ c.id }}</option>{% endfor %}</select>
+<label for="rejected">Rejected (same concept)</label><select id="rejected" name="rejected" required>{% for c in approved %}<option value="{{ c.id }}">{{ c.id }}</option>{% endfor %}</select>
+<label for="reviewer_id">Reviewer id</label><input type="text" id="reviewer_id" name="reviewer_id" required>
+<label for="basis">Basis for the judgment</label><select id="basis" name="basis">{% for b in bases %}<option>{{ b }}</option>{% endfor %}</select>
+<label for="rationale">Rationale</label><textarea id="rationale" name="rationale"></textarea>
+<button type="submit">Save pair</button></form>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Concept</th><th>Chosen</th><th>Rejected</th><th>Reviewer</th><th>Basis</th></tr></thead><tbody>
+{% for p in pairs %}<tr><td>{{ p.id }}</td><td>{{ p.concept_id }}</td><td>{{ p.chosen_candidate_id }}</td><td>{{ p.rejected_candidate_id }}</td><td>{{ p.reviewer_id }}</td><td>{{ p.basis }}</td></tr>{% else %}<tr><td colspan="6" class="muted">None.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

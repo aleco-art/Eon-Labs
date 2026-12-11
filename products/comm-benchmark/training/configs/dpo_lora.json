@@ -1,0 +1,6 @@
+{
+  "base_model": "REPLACE_WITH_OPEN_WEIGHT_MODEL",
+  "_comment": "Normally start from the SFT result (--init-from). Keep inference settings identical when evaluating.",
+  "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05,
+  "epochs": 1, "learning_rate": 0.00005, "batch_size": 1, "grad_accum": 16, "beta": 0.1, "seed": 1234
+}

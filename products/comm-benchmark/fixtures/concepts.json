@@ -1,0 +1,649 @@
+[
+  {
+    "id": "math-add-fractions",
+    "family_id": "fractions",
+    "source_id": null,
+    "locale": "en",
+    "domain": "mathematics",
+    "audience_level": "beginner",
+    "title": "Adding fractions",
+    "prompt": "Explain why we need a common denominator to add fractions like 1/2 + 1/3.",
+    "reference_facts": [
+      "The denominator says how many equal parts make one whole.",
+      "Fractions can be added only when the parts are the same size.",
+      "1/2 + 1/3 = 3/6 + 2/6 = 5/6.",
+      "Any common multiple works as a common denominator; the least common multiple keeps numbers small."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "What does the denominator of a fraction tell you?",
+        "options": [
+          "How many parts are counted",
+          "How many equal parts make one whole",
+          "The size of the answer",
+          "Whether the fraction is proper"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "What is 1/2 + 1/3? (a fraction like 5/6 or a decimal is fine)",
+        "answer": 0.833333,
+        "tolerance": 0.001,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "numeric",
+        "question": "What is the smallest common denominator for 1/4 and 1/6?",
+        "answer": 12,
+        "tolerance": 0,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "math-divide-fractions",
+    "family_id": "fractions",
+    "source_id": null,
+    "locale": "en",
+    "domain": "mathematics",
+    "audience_level": "intermediate",
+    "title": "Dividing by a fraction",
+    "prompt": "Explain why dividing by a fraction is the same as multiplying by its reciprocal.",
+    "reference_facts": [
+      "Dividing a by b asks how many groups of size b fit into a.",
+      "One whole contains q/p groups of size p/q.",
+      "So a divided by p/q equals a times q/p.",
+      "Example: 3 divided by 1/4 asks how many quarters fit into 3, which is 12."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "numeric",
+        "question": "What is 3 ÷ (1/4)?",
+        "answer": 12,
+        "tolerance": 0,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "What is (2/3) ÷ (4/9)? (fraction or decimal)",
+        "answer": 1.5,
+        "tolerance": 0.001,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "question": "Dividing by 1/5 gives the same result as multiplying by:",
+        "options": [
+          "1/5",
+          "5",
+          "0.5",
+          "-5"
+        ],
+        "answer": 1,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "math-derivative",
+    "family_id": "calculus",
+    "source_id": null,
+    "locale": "en",
+    "domain": "mathematics",
+    "audience_level": "intermediate",
+    "title": "What a derivative measures",
+    "prompt": "Explain what a derivative measures, using f(x) = x^2 at x = 3 as an example.",
+    "reference_facts": [
+      "The derivative is the instantaneous rate of change of a function.",
+      "It is the limit of secant-line slopes as the second point approaches the first.",
+      "For f(x) = x^2 the derivative is 2x, so the slope at x = 3 is 6.",
+      "Geometrically it is the slope of the tangent line."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "numeric",
+        "question": "What is the derivative of f(x) = x^2 at x = 3?",
+        "answer": 6,
+        "tolerance": 0,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "mcq",
+        "question": "Geometrically, the derivative at a point is the slope of the:",
+        "options": [
+          "secant line through the origin",
+          "tangent line at that point",
+          "area under the curve",
+          "line joining the endpoints"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "numeric",
+        "question": "For f(x) = x^2, what is the average slope between x = 3 and x = 4?",
+        "answer": 7,
+        "tolerance": 0,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "phys-newton-second",
+    "family_id": "mechanics",
+    "source_id": null,
+    "locale": "en",
+    "domain": "physics",
+    "audience_level": "beginner",
+    "title": "Newton's second law",
+    "prompt": "Explain Newton's second law, F = ma, to someone new to physics.",
+    "reference_facts": [
+      "Net force on an object equals its mass times its acceleration.",
+      "For the same force, a larger mass accelerates less.",
+      "One newton accelerates one kilogram at one metre per second squared.",
+      "Acceleration points in the direction of the net force."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "numeric",
+        "question": "A 2 kg cart is pushed with a net force of 10 N. What is its acceleration in m/s²?",
+        "answer": 5,
+        "tolerance": 0,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "mcq",
+        "question": "If the same net force acts on a heavier object, its acceleration is:",
+        "options": [
+          "larger",
+          "smaller",
+          "unchanged",
+          "zero"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "numeric",
+        "question": "What net force (in newtons) gives a 4 kg object an acceleration of 3 m/s²?",
+        "answer": 12,
+        "tolerance": 0,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "phys-conservation-of-energy",
+    "family_id": "mechanics",
+    "source_id": null,
+    "locale": "en",
+    "domain": "physics",
+    "audience_level": "intermediate",
+    "title": "Conservation of energy",
+    "prompt": "Explain conservation of energy using a ball dropped from a height, ignoring air resistance.",
+    "reference_facts": [
+      "Energy is not created or destroyed, only converted between forms.",
+      "Gravitational potential energy is mgh; kinetic energy is (1/2)mv^2.",
+      "Without air resistance, potential energy lost equals kinetic energy gained.",
+      "Speed after falling height h from rest is sqrt(2gh), independent of mass."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "Ignoring air resistance, as a falling ball loses height its total mechanical energy:",
+        "options": [
+          "increases",
+          "decreases",
+          "stays constant",
+          "becomes zero"
+        ],
+        "answer": 2,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "A ball is dropped from 5 m. Using g = 10 m/s², what is its speed in m/s just before landing?",
+        "answer": 10,
+        "tolerance": 0.01,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "question": "Ignoring air, which has the larger speed after falling 5 m?",
+        "options": [
+          "a 1 kg ball",
+          "a 2 kg ball",
+          "they have the same speed",
+          "depends on colour"
+        ],
+        "answer": 2,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "econ-opportunity-cost",
+    "family_id": "scarcity",
+    "source_id": null,
+    "locale": "en",
+    "domain": "economics",
+    "audience_level": "beginner",
+    "title": "Opportunity cost",
+    "prompt": "Explain opportunity cost with an everyday example.",
+    "reference_facts": [
+      "Opportunity cost is the value of the next-best alternative given up when making a choice.",
+      "Time and money are scarce, so choosing one option means forgoing others.",
+      "Only the best forgone alternative counts, not all alternatives combined.",
+      "Opportunity cost can include non-monetary costs such as time."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "Maya ranks her Saturday options: hiking first, visiting friends second, working third. She goes hiking. Her opportunity cost is:",
+        "options": [
+          "the pay she would have earned working",
+          "visiting friends",
+          "the price of hiking boots",
+          "everything she did not choose combined"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "A student gives up a job paying 12 per hour to study for 3 hours. What is the monetary opportunity cost of those 3 hours?",
+        "answer": 36,
+        "tolerance": 0,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "short_text",
+        "question": "What one-word term names the limited supply of resources that forces us to choose?",
+        "accepted": [
+          "scarcity"
+        ],
+        "match": "exact",
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "econ-supply-demand",
+    "family_id": "markets",
+    "source_id": null,
+    "locale": "en",
+    "domain": "economics",
+    "audience_level": "intermediate",
+    "title": "Supply, demand and equilibrium",
+    "prompt": "Explain how supply and demand determine a market price, and what happens when the price is above equilibrium.",
+    "reference_facts": [
+      "Demand slopes downward: higher prices reduce quantity demanded.",
+      "Supply slopes upward: higher prices raise quantity supplied.",
+      "Equilibrium is the price where quantity demanded equals quantity supplied.",
+      "Above equilibrium, quantity supplied exceeds quantity demanded (a surplus), which pushes prices down."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "If the price is above equilibrium, the market has a:",
+        "options": [
+          "shortage",
+          "surplus",
+          "balanced market",
+          "price floor"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "Demand is Qd = 100 − 2P and supply is Qs = 20 + 2P. What is the equilibrium price?",
+        "answer": 20,
+        "tolerance": 0,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "numeric",
+        "question": "With Qd = 100 − 2P and Qs = 20 + 2P, what quantity is traded at equilibrium?",
+        "answer": 60,
+        "tolerance": 0,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "cs-binary-search",
+    "family_id": "algorithms",
+    "source_id": null,
+    "locale": "en",
+    "domain": "computer_science",
+    "audience_level": "intermediate",
+    "title": "Binary search",
+    "prompt": "Explain how binary search works and why it is fast on a sorted list.",
+    "reference_facts": [
+      "Binary search requires a sorted list.",
+      "Each step compares the target to the middle element and discards half of the remaining range.",
+      "The number of steps grows like log base 2 of n.",
+      "About 20 comparisons suffice for a list of 1,000,000 items."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "What must be true of the list before binary search is applied?",
+        "options": [
+          "It has no duplicates",
+          "It is sorted",
+          "It has an even length",
+          "It contains only integers"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "How many times can you halve 1,024 items before one item remains?",
+        "answer": 10,
+        "tolerance": 0,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "short_text",
+        "question": "If the middle element is smaller than the target, which half is discarded: left or right?",
+        "accepted": [
+          "left",
+          "left half"
+        ],
+        "match": "exact",
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "cs-big-o",
+    "family_id": "complexity",
+    "source_id": null,
+    "locale": "en",
+    "domain": "computer_science",
+    "audience_level": "beginner",
+    "title": "Big-O notation",
+    "prompt": "Explain what Big-O notation tells you about an algorithm.",
+    "reference_facts": [
+      "Big-O describes how running time or work grows as the input size n grows.",
+      "It ignores constant factors and lower-order terms.",
+      "Linear search is O(n), binary search is O(log n), and comparing all pairs is O(n^2).",
+      "Big-O describes growth, not exact speed on a particular machine."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "Which growth rate doubles the work when n doubles?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n^2)"
+        ],
+        "answer": 2,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "An O(n^2) algorithm takes 1 second for n = 1,000. About how many seconds for n = 3,000?",
+        "answer": 9,
+        "tolerance": 0.01,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "question": "Does Big-O tell you the exact running time on your computer?",
+        "options": [
+          "Yes, in seconds",
+          "No, it describes how cost grows with input size",
+          "Only for sorted input",
+          "Only for small n"
+        ],
+        "answer": 1,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "cs-hash-table",
+    "family_id": "data-structures",
+    "source_id": null,
+    "locale": "en",
+    "domain": "computer_science",
+    "audience_level": "advanced",
+    "title": "Hash tables",
+    "prompt": "Explain how a hash table achieves average O(1) lookups and how collisions are handled.",
+    "reference_facts": [
+      "A hash function maps a key to an integer index into an array of buckets.",
+      "Different keys can map to the same index; this is a collision.",
+      "Separate chaining stores colliding entries in a per-bucket list; open addressing probes for another free slot.",
+      "Average O(1) needs a good hash function and a bounded load factor, with resizing as the table fills; the worst case is O(n)."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "What is a hash collision?",
+        "options": [
+          "Two keys with equal values",
+          "Two different keys mapping to the same bucket index",
+          "A completely full table",
+          "A failed hash computation"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "short_text",
+        "question": "Name one common collision-resolution strategy.",
+        "accepted": [
+          "chaining",
+          "separate chaining",
+          "open addressing",
+          "linear probing",
+          "quadratic probing",
+          "double hashing",
+          "probing"
+        ],
+        "match": "exact",
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "question": "If every key lands in one chained bucket, lookup time is:",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 2,
+        "points": 1
+      },
+      {
+        "id": "q4",
+        "type": "open",
+        "question": "In your own words, why does the load factor matter for lookup speed?",
+        "rubric": "Full credit (2): says that as the table fills, buckets hold more entries or probes get longer, so lookups slow down, and that resizing keeps it low. Partial (1): states only one of these. 0: neither.",
+        "points": 2
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "sci-photosynthesis",
+    "family_id": "biology-energy",
+    "source_id": null,
+    "locale": "en",
+    "domain": "general_science",
+    "audience_level": "beginner",
+    "title": "Photosynthesis",
+    "prompt": "Explain photosynthesis for a beginner.",
+    "reference_facts": [
+      "Photosynthesis converts light energy into chemical energy stored in sugar (glucose).",
+      "Plants take in carbon dioxide and water and release oxygen.",
+      "It happens mainly in chloroplasts, where chlorophyll absorbs light.",
+      "Most of a plant's dry mass comes from carbon taken from carbon dioxide in the air, not from soil."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "Which gas is released as a by-product of photosynthesis?",
+        "options": [
+          "Carbon dioxide",
+          "Nitrogen",
+          "Oxygen",
+          "Hydrogen"
+        ],
+        "answer": 2,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "short_text",
+        "question": "What green pigment absorbs light for photosynthesis?",
+        "accepted": [
+          "chlorophyll"
+        ],
+        "match": "exact",
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "question": "Where does most of a plant's dry mass come from?",
+        "options": [
+          "The soil",
+          "Water alone",
+          "Carbon dioxide from the air",
+          "Sunlight itself"
+        ],
+        "answer": 2,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  },
+  {
+    "id": "sci-seasons",
+    "family_id": "earth-science",
+    "source_id": null,
+    "locale": "en",
+    "domain": "general_science",
+    "audience_level": "beginner",
+    "title": "Why Earth has seasons",
+    "prompt": "Explain why Earth has seasons.",
+    "reference_facts": [
+      "Seasons are caused by the tilt of Earth's rotation axis (about 23.5 degrees) relative to its orbit.",
+      "The hemisphere tilted toward the Sun gets more direct sunlight and longer days, so it is summer there.",
+      "Earth is closest to the Sun in early January, not in northern summer.",
+      "When it is summer in the northern hemisphere it is winter in the southern hemisphere."
+    ],
+    "quiz_items": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "question": "What mainly causes the seasons?",
+        "options": [
+          "Earth's changing distance from the Sun",
+          "Earth's axial tilt",
+          "The Moon's gravity",
+          "Solar flares"
+        ],
+        "answer": 1,
+        "points": 1
+      },
+      {
+        "id": "q2",
+        "type": "numeric",
+        "question": "About how many degrees is Earth's axial tilt?",
+        "answer": 23.5,
+        "tolerance": 1,
+        "points": 1
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "question": "When it is summer in Australia, what season is it in Canada?",
+        "options": [
+          "Summer",
+          "Autumn",
+          "Winter",
+          "Spring"
+        ],
+        "answer": 2,
+        "points": 1
+      }
+    ],
+    "rubric_version": "rubric-v1",
+    "source_license": "CC0-1.0 (synthetic fixture authored for this repository)",
+    "is_synthetic": true
+  }
+]

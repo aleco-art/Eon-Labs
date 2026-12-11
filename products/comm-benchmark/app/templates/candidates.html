@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Candidates{% endblock %}
+{% block body %}
+<h1>Candidate explanations</h1>
+{% if msg %}<div class="banner" role="status">{{ msg }}</div>{% endif %}
+<p class="muted">This page shows conditions (researcher view). Use <a href="/review">blinded review</a> for factual review.</p>
+<form method="post" action="/candidates/import" enctype="multipart/form-data" class="card">
+<label for="file">Import candidates (JSONL: id, concept_id, text, model_id, model_version, condition, author_type, generation_config, provenance)</label>
+<input type="file" id="file" name="file" accept=".jsonl,.json,.txt" required> <button type="submit">Import</button></form>
+<p>Filter: <a href="/candidates">all</a> · <a href="/candidates?status=pending">pending</a> · <a href="/candidates?status=approved">approved</a> · <a href="/candidates?status=rejected">rejected</a></p>
+<div class="tablewrap"><table><thead><tr><th>Id</th><th>Concept</th><th>Condition</th><th>Model</th><th>Author</th><th>Status</th></tr></thead><tbody>
+{% for c in cands %}<tr><td><a href="/candidates/{{ c.id }}">{{ c.id }}</a></td><td>{{ c.concept_id }}</td><td>{{ c.condition }}</td><td>{{ c.model_id }} {{ c.model_version }}</td><td>{{ c.author_type }}</td><td><span class="tag {% if c.review_status=='approved' %}ok{% elif c.review_status=='rejected' %}bad{% endif %}">{{ c.review_status }}</span></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No candidates.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

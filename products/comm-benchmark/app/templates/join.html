@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Join study{% endblock %}
+{% block body %}<h1>Reading and understanding study</h1>
+{% if e.status != "active" %}<div class="banner" role="alert">This study is not open right now.</div>{% else %}
+<p>You will read short explanations and answer questions about them. It helps us learn which explanations are easiest to understand. There are no trick questions and you can stop at any time.</p>
+<ul><li>We store an anonymous code, your answers, ratings and how long you took. We do not ask for your name or email.</li><li>You can withdraw at any time and your responses will be deleted.</li></ul>
+<div class="banner">Local pilot build: replace this text with your approved consent form before any real participant uses it.</div>
+<form method="post"><label class="opt"><input type="checkbox" name="consent" value="1" required> <span>I have read this and agree to take part.</span></label>
+<button type="submit">Start</button></form>{% endif %}{% endblock %}

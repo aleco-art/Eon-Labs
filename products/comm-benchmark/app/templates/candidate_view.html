@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ c.id }}{% endblock %}
+{% block body %}
+<h1>Candidate <code>{{ c.id }}</code></h1>
+<p>Concept <a href="/concepts/{{ concept.id }}">{{ concept.id }}</a> · condition <b>{{ c.condition }}</b> · {{ c.model_id }} {{ c.model_version }} · {{ c.author_type }} · status <span class="tag">{{ c.review_status }}</span></p>
+<div class="explain">{{ c.text }}</div>
+<h2>Provenance &amp; generation config</h2><pre class="card small">{{ {"provenance": c.provenance, "generation_config": c.generation_config}|tojson(indent=2) }}</pre>
+<h2>Reviews</h2>
+<div class="tablewrap"><table><thead><tr><th>Reviewer</th><th>Decision</th><th class="num">Accuracy</th><th>Factual errors</th><th>Notes</th></tr></thead><tbody>
+{% for r in reviews %}<tr><td>{{ r.reviewer_id }}</td><td>{{ r.approval_status }}</td><td class="num">{{ r.accuracy_score }}</td><td>{{ r.factual_errors|join("; ") or "none" }}</td><td>{{ r.notes }}</td></tr>{% else %}<tr><td colspan="5" class="muted">No reviews yet.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

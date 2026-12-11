@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Concepts{% endblock %}
+{% block body %}
+<h1>Concepts</h1><p><a class="btn" href="/concepts/new">New concept</a></p>
+{% if not rows %}<p class="muted">No concepts yet. Run <code>python -m app.cli seed</code> for synthetic fixtures or create one.</p>{% else %}
+<div class="tablewrap"><table><thead><tr><th>Id</th><th>Family</th><th>Domain</th><th>Audience</th><th>Locale</th><th class="num">Candidates</th><th>Split</th><th>Origin</th></tr></thead><tbody>
+{% for c,n,s in rows %}<tr><td><a href="/concepts/{{ c.id }}">{{ c.id }}</a></td><td>{{ c.family_id }}</td><td>{{ c.domain }}</td><td>{{ c.audience_level }}</td><td>{{ c.locale }}</td><td class="num">{{ n }}</td><td>{{ s or "unassigned" }}</td><td>{% if c.is_synthetic %}<span class="tag demo">synthetic</span>{% else %}real{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endblock %}

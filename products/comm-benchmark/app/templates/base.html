@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Communication Benchmark</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in">
+  <strong>{% if researcher %}Communication Benchmark{% else %}Reading &amp; understanding study{% endif %}</strong>
+  {% if researcher %}
+  <nav aria-label="Researcher navigation">
+    {% for href,label in [("/","Dashboard"),("/concepts","Concepts"),("/candidates","Candidates"),("/review","Blinded review"),("/experiments","Experiments"),("/subjective","Open answers"),("/pairs","Pairs"),("/exports","Exports")] %}
+    <a href="{{ href }}"{% if path==href or (href!="/" and path.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</div></header>
+<main id="main" class="{% if not researcher %}narrow{% endif %}">
+{% if researcher %}<p class="small muted">Local research tool · no production authentication · v{{ app_version }}</p>{% endif %}
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

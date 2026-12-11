@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ c.id }}{% endblock %}
+{% block body %}
+<h1>{{ c.title or c.id }} {% if c.is_synthetic %}<span class="tag demo">synthetic</span>{% endif %}</h1>
+<p class="muted">{{ c.domain }} · {{ c.audience_level }} · {{ c.locale }} · family <code>{{ c.family_id }}</code> · split: {{ split or "unassigned" }} · license: {{ c.source_license }} · <a href="/concepts/{{ c.id }}/edit">edit</a></p>
+<div class="card"><h2>Prompt</h2><p>{{ c.prompt }}</p><h2>Reference facts</h2><ul>{% for f in c.reference_facts %}<li>{{ f }}</li>{% endfor %}</ul></div>
+<h2>Quiz and answer key (researcher view)</h2>
+<div class="tablewrap"><table><thead><tr><th>Id</th><th>Type</th><th>Question</th><th>Key</th><th class="num">Points</th></tr></thead><tbody>
+{% for q in c.quiz_items %}<tr><td>{{ q.id }}</td><td>{{ q.type }}</td><td>{{ q.question }}{% if q.options %}<br><span class="small muted">{{ q.options|join(" | ") }}</span>{% endif %}</td>
+<td>{% if q.type=="mcq" %}{{ q.options[q.answer] }}{% elif q.type=="numeric" %}{{ q.answer }} ± {{ q.tolerance }}{% elif q.type=="short_text" %}{{ q.accepted|join(", ") }}{% else %}blinded human scoring: {{ q.rubric }}{% endif %}</td><td class="num">{{ q.points }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Candidates</h2>
+<div class="tablewrap"><table><thead><tr><th>Id</th><th>Condition</th><th>Author</th><th>Review</th></tr></thead><tbody>
+{% for k in cands %}<tr><td><a href="/candidates/{{ k.id }}">{{ k.id }}</a></td><td>{{ k.condition }}</td><td>{{ k.author_type }}</td><td>{{ k.review_status }}</td></tr>{% else %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

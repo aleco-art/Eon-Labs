@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}New experiment{% endblock %}
+{% block body %}<h1>Experiment setup</h1>
+<form method="post" action="/experiments">
+<label for="id">Id (slug)</label><input type="text" id="id" name="id" required>
+<label for="name">Name</label><input type="text" id="name" name="name" required>
+<label for="seed">Randomization seed</label><input type="number" id="seed" name="seed" value="20270101">
+<label for="reference_condition">Reference condition (e.g. the unchanged baseline)</label><input type="text" id="reference_condition" name="reference_condition">
+<label for="min_meaningful_effect">Minimum meaningful effect (quiz points, predeclare before data)</label><input type="number" step="any" id="min_meaningful_effect" name="min_meaningful_effect">
+<label for="retention_delay_hours">Delay before retention assessment (hours)</label><input type="number" id="retention_delay_hours" name="retention_delay_hours" value="24" min="0">
+<label for="analysis_plan">Predeclared analysis plan</label><textarea id="analysis_plan" name="analysis_plan" placeholder="Primary metric, contrasts, exclusion rules, clustering model, stopping rule…"></textarea>
+<label class="opt"><input type="checkbox" name="is_demo" value="1"> Demo experiment (results are labelled DEMO and never count as evidence)</label>
+<fieldset><legend>Concepts (activation needs ≥2 approved candidates from ≥2 conditions per concept)</legend>
+{% for c,n in eligible %}<label class="opt"><input type="checkbox" name="concept_ids" value="{{ c.id }}"> <span>{{ c.id }} <span class="muted small">({{ n }} approved candidates){% if c.is_synthetic %} <span class="tag demo">synthetic</span>{% endif %}</span></span></label>
+{% else %}<p class="muted">No concepts yet.</p>{% endfor %}</fieldset>
+<button type="submit">Create draft</button></form>{% endblock %}

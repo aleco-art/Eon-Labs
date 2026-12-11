@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Concept editor{% endblock %}
+{% macro v(name, default="") %}{% if values %}{{ values.get(name) if values.get(name) is not none else "" }}{% elif c %}{{ (c|attr(name)) if (c|attr(name)) is not none else "" }}{% else %}{{ default }}{% endif %}{% endmacro %}
+{% block body %}
+<h1>{% if c %}Edit concept <code>{{ c.id }}</code>{% else %}New concept{% endif %}</h1>
+{% if error %}<div class="banner err" role="alert">{{ error }}</div>{% endif %}
+<p class="muted">The quiz key is predeclared here and frozen once participants have assignments for this concept. No medical or legal content in the initial dataset.</p>
+<form method="post" action="/concepts/save">
+<label for="id">Id (slug)</label><input type="text" id="id" name="id" value="{{ v('id') }}" required {% if c %}readonly{% endif %}>
+<label for="family_id">Family id (all variants of one idea share it; splits are made per family)</label><input type="text" id="family_id" name="family_id" value="{{ v('family_id') }}" required>
+<label for="source_id">Source id (optional; concepts from the same source are kept in one split)</label><input type="text" id="source_id" name="source_id" value="{{ v('source_id') }}">
+<label for="title">Title</label><input type="text" id="title" name="title" value="{{ v('title') }}">
+<label for="locale">Locale</label><select id="locale" name="locale">{% for l in locales %}<option {% if v('locale','en')|trim==l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<label for="domain">Domain</label><select id="domain" name="domain">{% for d in domains %}<option {% if v('domain')|trim==d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+<label for="audience_level">Audience level</label><select id="audience_level" name="audience_level">{% for d in levels %}<option {% if v('audience_level')|trim==d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+<label for="prompt">Question / prompt given to the model</label><textarea id="prompt" name="prompt" required>{{ v('prompt') }}</textarea>
+<label for="reference_facts">Reference facts (one per line)</label><textarea id="reference_facts" name="reference_facts" required>{% if values %}{{ values.reference_facts }}{% elif c %}{{ c.reference_facts|join("\n") }}{% endif %}</textarea>
+<label for="quiz_items">Quiz items with answer key (JSON list: types mcq, numeric, short_text, open)</label>
+<textarea class="code" id="quiz_items" name="quiz_items" required>{% if values %}{{ values.quiz_items }}{% elif c %}{{ c.quiz_items|tojson(indent=2) }}{% else %}[
+  {"id":"q1","type":"mcq","question":"…","options":["A","B","C"],"answer":0,"points":1},
+  {"id":"q2","type":"numeric","question":"…","answer":5,"tolerance":0.01,"points":1}
+]{% endif %}</textarea>
+<label for="rubric_version">Rubric version</label><input type="text" id="rubric_version" name="rubric_version" value="{{ v('rubric_version','rubric-v1') }}">
+<label for="source_license">Source license / rights for this content</label><input type="text" id="source_license" name="source_license" value="{{ v('source_license') }}" required>
+<label class="opt"><input type="checkbox" name="is_synthetic" value="1" {% if (values and values.is_synthetic) or (c and c.is_synthetic) %}checked{% endif %}> This is a synthetic fixture (not real research content)</label>
+<p><button type="submit">Save concept</button> <a class="btn secondary" href="/concepts">Cancel</a></p>
+</form>{% endblock %}

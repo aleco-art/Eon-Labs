@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Open answers{% endblock %}
+{% block body %}<h1>Blinded scoring of open-ended answers</h1>
+<p class="muted">You see only the question, rubric and answer: no condition, candidate or participant. {{ total }} awaiting score.</p>
+<form method="get"><label for="reviewer">Reviewer id</label><input type="text" id="reviewer" name="reviewer" value="{{ reviewer }}" required> <button type="submit">Load</button></form>
+{% if reviewer %}{% for it,q in rows %}
+<form method="post" action="/subjective/{{ it.id }}" class="card"><input type="hidden" name="reviewer_id" value="{{ reviewer }}">
+<p><b>{{ q.question }}</b></p><p class="small muted">Rubric: {{ q.rubric }}</p><blockquote class="explain">{{ it.answer_text }}</blockquote>
+<label for="p{{ it.id }}">Points (0–{{ it.points_possible }})</label><input type="number" id="p{{ it.id }}" name="points" min="0" max="{{ it.points_possible }}" step="0.5" required>
+<p><button type="submit">Save score</button></p></form>
+{% else %}<p class="banner" role="status">Nothing to score.</p>{% endfor %}{% endif %}{% endblock %}

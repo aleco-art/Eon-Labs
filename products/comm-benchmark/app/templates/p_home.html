@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Your progress{% endblock %}
+{% block body %}<h1>Your progress</h1>
+<p>Completed <b>{{ done }}</b> of <b>{{ total }}</b> explanations. Save this page's address to come back: your anonymous code is <code>{{ p.id }}</code>.</p>
+{% if done < total %}<form method="post" action="/p/{{ p.id }}/next"><button type="submit">{{ "Continue" if done else "Begin" }}</button></form>
+{% else %}<div class="banner" role="status">All done. Thank you! You may be invited to a short follow-up later.</div>{% endif %}
+<p><a href="/p/{{ p.id }}/retention">Follow-up questions</a> · <a href="/p/{{ p.id }}/withdraw">Withdraw and delete my data</a></p>{% endblock %}

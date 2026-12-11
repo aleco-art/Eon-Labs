@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}Results{% endblock %}
+{% macro f(x, nd=1) %}{% if x is none %}–{% else %}{{ "%.*f"|format(nd, x) }}{% endif %}{% endmacro %}
+{% macro ci(d, nd=1) %}{% if d and d.ci95 %}[{{ "%.*f"|format(nd, d.ci95[0]) }}, {{ "%.*f"|format(nd, d.ci95[1]) }}]{% else %}–{% endif %}{% endmacro %}
+{% block body %}
+<h1>Results: {{ e.name }} {% if e.is_demo %}<span class="tag demo">DEMO</span>{% endif %}</h1>
+{% if r.is_demo %}<div class="banner"><strong>Demo / simulated data.</strong> A null-effect simulator produced these responses to exercise the pipeline. This is not experimental evidence.</div>{% endif %}
+{% if not r.analysis_locked %}<div class="banner">The analysis plan was not locked before data collection, so every result below is <strong>exploratory</strong>.</div>{% endif %}
+<p>{{ r.n_observations }} observations from {{ r.n_participants }} participants. Thresholds for any confirmatory label: ≥{{ r.min_thresholds.n_per_condition }} observations per condition, ≥{{ r.min_thresholds.participants }} participants, ≥{{ r.min_thresholds.concepts }} concepts, locked plan. <a href="/experiments/{{ e.id }}/results.json">JSON</a> · <a href="/exports/report.md?experiment_id={{ e.id }}">Markdown report</a></p>
+{% if r.n_observations == 0 %}<div class="card"><p>No observations yet. Nothing can be estimated.</p></div>{% else %}
+<h2>Primary: objective quiz score (0–100)</h2>
+<div class="tablewrap"><table><thead><tr><th>Condition</th><th class="num">n obs</th><th class="num">Participants</th><th class="num">Concepts</th><th class="num">Mean</th><th class="num">SD</th><th class="num">95% CI (t, ignores clustering)</th></tr></thead><tbody>
+{% for cond,c in r.conditions.items() %}<tr><td>{{ cond }}</td><td class="num">{{ c.n_observations }}</td><td class="num">{{ c.n_participants }}</td><td class="num">{{ c.n_concepts }}</td><td class="num">{{ f(c.quiz_score.mean) }}</td><td class="num">{{ f(c.quiz_score.sd) }}</td><td class="num">{{ ci(c.quiz_score) }}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Contrasts vs reference ({{ r.reference_condition or "none set" }})</h2>
+{% for c in r.contrasts %}<div class="card"><b>{{ c.condition }} − {{ c.reference }}</b>: mean difference {{ f(c.mean_diff) }} quiz points (n = {{ c.n_condition }} vs {{ c.n_reference }}); Hedges' g {{ f(c.hedges_g, 2) }};
+{% if c.cluster_bootstrap %}cluster-bootstrap 95% CI {{ ci(c.cluster_bootstrap) }} ({{ c.cluster_bootstrap.n_participants }} participants × {{ c.cluster_bootstrap.n_concepts }} concepts){% else %}no cluster CI (too little data){% endif %}.
+<br><span class="tag {% if c.evidence.status != 'meets_confirmatory_thresholds' %}demo{% endif %}">{{ c.evidence.status|replace("_"," ") }}</span> <span class="small muted">{{ c.evidence.reasons|join("; ") }}</span></div>
+{% else %}<p class="muted">No contrast available: set a reference condition that has data, and collect data in at least one other condition.</p>{% endfor %}
+<h2>Secondary (participant perceptions: descriptive only)</h2>
+<div class="tablewrap"><table><thead><tr><th>Condition</th><th class="num">Naturalness 1–5</th><th class="num">Clarity 1–5</th><th class="num">Reading s</th><th class="num">Words</th><th class="num">Retention (n)</th><th class="num">Overconfidence</th></tr></thead><tbody>
+{% for cond,c in r.conditions.items() %}<tr><td>{{ cond }}</td><td class="num">{{ f(c.naturalness_1_5.mean,2) }} {{ ci(c.naturalness_1_5,2) }}</td><td class="num">{{ f(c.clarity_1_5.mean,2) }} {{ ci(c.clarity_1_5,2) }}</td><td class="num">{{ f(c.reading_seconds.mean) }}</td><td class="num">{{ f(c.response_words.mean,0) }}</td><td class="num">{{ f(c.retention_score.mean) }} ({{ c.retention_score.n }})</td><td class="num">{{ f(c.calibration.overconfidence) if c.calibration else "–" }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="small muted">Overconfidence = mean confidence − mean quiz score (points). Ratings are not a basis for causal claims.</p>
+<h2>Factual accuracy (reviewer-judged, separate from preference)</h2>
+<div class="tablewrap"><table><thead><tr><th>Condition</th><th class="num">Candidates reviewed</th><th class="num">Mean factual errors</th><th class="num">Share with ≥1 error</th><th class="num">Mean accuracy</th></tr></thead><tbody>
+{% for cond,x in r.factual_accuracy.items() %}<tr><td>{{ cond }}</td><td class="num">{{ x.n_candidates_reviewed }}/{{ x.n_candidates_in_use }}</td><td class="num">{{ f(x.mean_factual_errors_per_candidate,2) }}</td><td class="num">{{ f(x.share_with_any_error,2) }}</td><td class="num">{{ f(x.mean_accuracy_score) }}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Regressions vs reference</h2>
+<p>Factual-error regressions: <b>{{ r.regressions.factual|length }}</b>. Quiz-score regressions (descriptive; tiny n per concept): <b>{{ r.regressions.quiz|length }}</b>.</p>
+<ul>{% for x in r.regressions.factual %}<li>{{ x.concept_id }} / {{ x.condition }}: {{ f(x.errors,2) }} errors vs {{ f(x.reference_errors,2) }}</li>{% endfor %}
+{% for x in r.regressions.quiz %}<li>{{ x.concept_id }} / {{ x.condition }}: quiz {{ f(x.mean) }} vs {{ f(x.reference_mean) }} (n={{ x.n }}/{{ x.n_reference }})</li>{% endfor %}</ul>
+<h2>Planning</h2>
+<p>Pooled quiz SD: {{ f(r.pooled_sd_quiz) }}.
+{% if r.sample_size_estimate %}Suggested ≈{{ r.sample_size_estimate.n_per_condition }} observations per condition for the predeclared minimum effect ({{ r.sample_size_estimate.note }}).{% else %}No sample-size estimate yet (needs ≥2 conditions with data and a minimum meaningful effect).{% endif %}
+Open answers awaiting blinded scoring: {{ r.subjective_pending }}.</p>
+{% endif %}{% endblock %}

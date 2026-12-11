@@ -1,0 +1,6 @@
+{
+  "base_model": "REPLACE_WITH_OPEN_WEIGHT_MODEL",
+  "_comment": "Pick a small, appropriately licensed open-weight model and record its exact revision in the run manifest.",
+  "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05,
+  "epochs": 2, "learning_rate": 0.0001, "batch_size": 2, "grad_accum": 8, "seed": 1234
+}

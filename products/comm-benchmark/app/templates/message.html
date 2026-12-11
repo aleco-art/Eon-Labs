@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block body %}<h1>{{ title }}</h1><div class="banner {% if title.startswith('Request') %}err{% endif %}" role="alert">{{ message }}</div>
+<p><a href="javascript:history.back()">Go back</a></p>{% endblock %}

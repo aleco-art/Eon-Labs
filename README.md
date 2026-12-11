@@ -6,6 +6,8 @@ Portfolio de proyectos, vibe-coded apps, agents y código de Eon Labs.
 
 - [`products/presupuesto-facil`](products/presupuesto-facil): aplicación de presupuestos para instaladores y pequeñas empresas de servicios.
 
+- [`products/comm-benchmark`](products/comm-benchmark): benchmark local de investigación para medir cuánto comprenden las personas las explicaciones de modelos de lenguaje (datos sintéticos de demostración; sin resultados reales).
+
 ## Landing V1
 
 La primera aplicación del repositorio es el sitio público de Eon Labs: landing comercial, showroom de cinco herramientas demostrativas y brief guiado para iniciar un proyecto.

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Exports{% endblock %}
+{% block body %}<h1>Exports</h1>
+{% if msg %}<div class="banner" role="status">{{ msg }}</div>{% endif %}
+<p class="muted">Dataset hash: <code>{{ dataset_hash }}</code></p>
+<h2>Leakage control: splits by concept family (and shared source)</h2>
+<form method="post" action="/exports/split"><label class="opt"><input type="checkbox" name="lock" value="1"> Lock the test split after assigning (cannot be undone here)</label><button type="submit">Assign unassigned families</button></form>
+<div class="tablewrap"><table><thead><tr><th>Family</th><th>Split</th><th>Locked</th></tr></thead><tbody>{% for f in fam %}<tr><td>{{ f.family_id }}</td><td>{{ f.split }}</td><td>{{ "yes" if f.locked else "no" }}</td></tr>{% else %}<tr><td colspan="3" class="muted">No splits yet: training exports are empty until families are assigned.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Training data</h2>
+<p class="muted">Only approved, rights-cleared records from the <b>train</b> split are exported. Held-out (test) and unassigned concepts are always excluded. Provenance is a separate file.</p>
+{% for syn,label in [(false,"Real data"),(true,"Including synthetic fixtures (smoke tests only; files are named *.SYNTHETIC.*)")] %}
+<div class="card"><h3>{{ label }}</h3>
+{% if info[syn].error %}<div class="banner err" role="alert">{{ info[syn].error }}</div>{% else %}
+<p>SFT: <b>{{ info[syn].sft.exported }}</b> records · excluded {{ info[syn].sft.excluded or "none" }}<br>DPO: <b>{{ info[syn].dpo.exported }}</b> records · excluded {{ info[syn].dpo.excluded or "none" }}</p>
+<p><a href="/exports/sft.jsonl?include_synthetic={{ 1 if syn else 0 }}">SFT jsonl</a> · <a href="/exports/sft.provenance.jsonl?include_synthetic={{ 1 if syn else 0 }}">SFT provenance</a> · <a href="/exports/dpo.jsonl?include_synthetic={{ 1 if syn else 0 }}">DPO jsonl</a> · <a href="/exports/dpo.provenance.jsonl?include_synthetic={{ 1 if syn else 0 }}">DPO provenance</a></p>{% endif %}</div>{% endfor %}
+<h2>Observations and report</h2>
+<ul>{% for e in exps %}<li>{{ e.id }}{% if e.is_demo %} <span class="tag demo">DEMO</span>{% endif %}: <a href="/exports/observations.csv?experiment_id={{ e.id }}">anonymized observations (CSV)</a> · <a href="/exports/report.md?experiment_id={{ e.id }}">report (Markdown)</a></li>{% else %}<li class="muted">No experiments.</li>{% endfor %}</ul>
+<p class="small muted">Observation exports use salted-hash pseudonyms and omit free-text feedback unless requested (<code>&amp;include_feedback=1</code>). Pseudonymized data can still be personal data under GDPR.</p>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Read{% endblock %}
+{% block body %}<h1>Read this explanation</h1>
+<p><b>Question:</b> {{ concept.prompt }}</p>
+<p class="muted">Read at your own pace. After you continue you will not be able to see it again.</p>
+<div class="explain" lang="{{ concept.locale }}">{{ text }}</div>
+<form method="post" action="/p/{{ p.id }}/a/{{ a.id }}/read"><button type="submit">I have finished reading — continue to the questions</button></form>{% endblock %}
