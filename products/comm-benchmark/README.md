@@ -1,4 +1,4 @@
-# Human Communication Benchmark (milestone A: local benchmark)
+# Human Communication Benchmark (milestone A: local benchmark · milestone B tooling: pilot)
 
 A local research tool for measuring **how well model explanations communicate knowledge to people**:
 create explanation tasks, compare candidate explanations, run blinded human comprehension
@@ -15,7 +15,7 @@ Requires Python 3.11+. From the repository root:
 cd products/comm-benchmark
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                   # 65 tests
+pytest                                   # 82 tests
 python -m app.cli demo --participants 24 # SYNTHETIC fixtures + simulated null-effect demo experiment
 python -m app.cli serve                  # http://127.0.0.1:8000
 ```
@@ -46,6 +46,23 @@ of the demo experiment). Config: copy `.env.example`; nothing is required.
 
 CLI: `python -m app.cli --help` (seed, import-concepts, import-candidates, generate, split, check-leakage, export-sft,
 export-dpo, export-observations, report, sample-size, serve).
+
+## Pilot (milestone B): is the measurement good enough?
+
+Protocol: `research/pilot_protocol.md` (thresholds to fix beforehand, reviewer calibration, cognitive interviews, run, decision),
+`research/consent_form_template.md`, `research/reviewer_calibration.md`.
+
+```bash
+export COMM_BENCH_TARGET_REVIEWS=2            # queue each candidate for 2 different blinded reviewers
+python -m app.cli pilot-report <experiment-id> --min-effect 10     # or open /experiments/<id>/pilot
+```
+It reports, per concept, quiz reliability (Cronbach α = KR-20, bootstrap CI) and item analysis (difficulty, corrected item-total
+correlation, floor/ceiling and negative-discrimination flags); reviewer agreement (Cohen's κ per reviewer pair, Fleiss κ,
+percent agreement, accuracy-score spread, disagreement list); feasibility (completion, withdrawals, fast reads); pooled SD,
+ICC by participant and concept with the implied design effect; and a sample-size table at the **predeclared** minimum
+meaningful effect. Gates give pass / fail / insufficient and a verdict. This is a decision aid: coefficients on pilot-sized
+data are imprecise (CIs are shown), κ is reported as *not estimable* when raters never disagree or never vary, and the
+observed condition effect is deliberately not used for powering. Revised items go in as new concept ids (`<id>-v2`, same family).
 
 ## Randomization, scoring, leakage (what is guaranteed)
 
@@ -86,7 +103,8 @@ export-dpo, export-observations, report, sample-size, serve).
   the pipeline, not any finding. `fixture-baseline` / `fixture-scaffolded` differ only in writing style and make no claim.
 * Statistics are deliberately simple (numpy only): bootstrap with few participants/concepts is unreliable; a confirmatory
   analysis should add a mixed-effects model with crossed random effects, reviewed by a statistician.
-* Quiz reliability (KR-20) and reviewer agreement (kappa) are not computed yet: milestone B work.
+* Pilot metrics are implemented and tested on simulated data only; **no real pilot has been run**. The default gate thresholds are conventions to be fixed in your pilot plan, not validated standards. Design effects use one-way ICCs, not a crossed mixed model.
+* The join page has one consent checkbox; add a separate optional-sharing consent before using data for anything beyond the study.
 * Training scripts: pre-flight tested; the training loop has not been run (no GPU here). No compute cost has been recorded.
 
 ## Layout
@@ -102,5 +120,5 @@ tests/      pytest suite (unit + end-to-end HTTP)
 
 ## Next steps
 
-Milestone B pilot (consent form, ≥2 reviewers/candidate, item analysis, kappa, pilot SD → sample size); add auth/CSRF before any
+Run the milestone B pilot following `research/pilot_protocol.md` (needs real concepts, ≥2 expert reviewers, consenting participants); add auth/CSRF before any
 external use; Spanish locale content; then C (training on real approved data) and D (reproducible report, dataset card, buyer interviews).

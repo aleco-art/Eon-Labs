@@ -11,7 +11,7 @@
 <button formaction="/experiments/{{ e.id }}/lock" {% if e.analysis_locked_at %}disabled{% endif %} class="secondary">Lock analysis plan</button>
 <button formaction="/experiments/{{ e.id }}/activate">Activate (freezes quiz keys and arms)</button>
 {% elif e.status=="active" %}<button formaction="/experiments/{{ e.id }}/close" class="secondary">Close</button>{% endif %}
-<a class="btn secondary" href="/experiments/{{ e.id }}/results">Results</a></form></div>
+<a class="btn secondary" href="/experiments/{{ e.id }}/results">Results</a> <a class="btn secondary" href="/experiments/{{ e.id }}/pilot">Pilot gates</a></form></div>
 <h2>Concepts</h2>
 <div class="tablewrap"><table><thead><tr><th>Concept</th><th>Frozen arms (candidate ids)</th><th>Quiz hash</th></tr></thead><tbody>
 {% for ec in e.concepts %}<tr><td>{{ ec.concept_id }}</td><td>{{ ec.candidate_ids|join(", ") or "not frozen yet" }}</td><td><code class="small">{{ (ec.quiz_hash or "")[:12] }}</code></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

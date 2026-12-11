@@ -23,6 +23,7 @@ from .models import (
     Review, SubjectiveItem,
 )
 from .randomization import shuffled
+from .pilot import build_pilot, render_pilot_markdown
 from .report import render_report
 from .schemas import (
     CandidateIn, ConceptIn, ExperimentIn, ObservationIn, PairIn, ReviewIn,
@@ -187,9 +188,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
         """Blinded factual review: no model, condition or provenance is shown."""
         cand = None
         if reviewer:
-            pend = db.scalars(select(Candidate).where(Candidate.review_status == "pending")).all()
+            target = get_settings().target_reviews
+            counts = dict(db.execute(select(Review.candidate_id, func.count()).group_by(Review.candidate_id)).all())
+            open_ = db.scalars(select(Candidate).where(Candidate.review_status != "rejected")).all()
             mine = set(db.scalars(select(Review.candidate_id).where(Review.reviewer_id == reviewer)))
-            pool = [c for c in pend if c.id not in mine and (c.provenance or {}).get("contributor_id") != reviewer]
+            pool = [c for c in open_ if counts.get(c.id, 0) < target and c.id not in mine
+                    and (c.provenance or {}).get("contributor_id") != reviewer]
             order = shuffled(sorted(c.id for c in pool), f"review|{reviewer}")
             cand = db.get(Candidate, order[0]) if order else None
         return render(request, "review.html", reviewer=reviewer, cand=cand,
@@ -264,6 +268,16 @@ def create_app(database_url: str | None = None) -> FastAPI:
     def results(request: Request, eid: str, db: Session = Depends(get_db)):
         e = _exp(db, eid)
         return render(request, "results.html", e=e, r=build_results(db, e), researcher=True)
+
+    @R.get("/experiments/{eid}/pilot", response_class=HTMLResponse)
+    def pilot(request: Request, eid: str, db: Session = Depends(get_db)):
+        e = _exp(db, eid)
+        return render(request, "pilot.html", e=e, r=build_pilot(db, e), researcher=True)
+
+    @R.get("/experiments/{eid}/pilot.md")
+    def pilot_md(eid: str, db: Session = Depends(get_db)):
+        e = _exp(db, eid)
+        return _download(render_pilot_markdown(build_pilot(db, e)), f"pilot-{e.id}.md", "text/markdown")
 
     @R.get("/experiments/{eid}/results.json")
     def results_json(eid: str, db: Session = Depends(get_db)):

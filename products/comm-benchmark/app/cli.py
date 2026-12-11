@@ -12,6 +12,7 @@ from . import exports, seed, service, splits
 from .adapters import MockAdapter, OpenAICompatibleAdapter
 from .db import init_db, make_engine, make_session_factory
 from .models import Candidate, Concept, Experiment
+from .pilot import PilotGates, build_pilot, render_pilot_markdown
 from .report import render_report
 from .schemas import CandidateIn
 from .stats import estimate_sample_size
@@ -126,6 +127,20 @@ def cmd_report(args, s):
     print(out)
 
 
+def cmd_pilot_report(args, s):
+    e = s.get(Experiment, args.experiment)
+    gates = PilotGates(min_participants=args.min_participants, min_respondents_per_concept=args.min_respondents,
+                       alpha_min=args.alpha_min, kappa_min=args.kappa_min, min_reviews_per_candidate=args.min_reviews)
+    r = build_pilot(s, e, gates, args.min_effect)
+    out = Path(args.out) / f"pilot-{e.id}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_pilot_markdown(r))
+    print(out)
+    print("verdict:", r["verdict"])
+    for g in r["gate_results"]:
+        print(f"  [{g['status']:^12}] {g['gate']}: {g['detail']}")
+
+
 def cmd_sample_size(args, s):
     print(json.dumps(estimate_sample_size(args.sd, args.min_effect, args.alpha, args.power, args.design_effect), indent=2))
 
@@ -169,6 +184,12 @@ def main(argv=None) -> int:
     p.add_argument("experiment"); p.add_argument("--out", default="exports"); p.add_argument("--include-feedback", action="store_true")
     p = add("report", cmd_report, "reproducible Markdown report")
     p.add_argument("experiment"); p.add_argument("--out", default="exports")
+    p = add("pilot-report", cmd_pilot_report, "pilot gates: quiz reliability, reviewer agreement, variance, sample size")
+    p.add_argument("experiment"); p.add_argument("--out", default="exports")
+    p.add_argument("--min-effect", type=float, help="minimum meaningful effect (quiz points); default: the experiment's")
+    p.add_argument("--min-participants", type=int, default=30); p.add_argument("--min-respondents", type=int, default=20)
+    p.add_argument("--alpha-min", type=float, default=0.6); p.add_argument("--kappa-min", type=float, default=0.6)
+    p.add_argument("--min-reviews", type=int, default=2)
     p = add("sample-size", cmd_sample_size, "per-condition n from pilot SD and minimum meaningful effect")
     p.add_argument("--sd", type=float, required=True); p.add_argument("--min-effect", type=float, required=True)
     p.add_argument("--alpha", type=float, default=0.05); p.add_argument("--power", type=float, default=0.8)

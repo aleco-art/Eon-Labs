@@ -29,6 +29,7 @@ class Settings:
     database_url: str
     researcher_token: str | None
     required_approvals: int
+    target_reviews: int  # independent reviews to collect per candidate (>=2 for agreement metrics)
     min_n_per_condition: int
     min_concepts: int
     min_participants: int
@@ -39,6 +40,7 @@ def get_settings() -> Settings:
         database_url=os.environ.get("COMM_BENCH_DATABASE_URL", "sqlite:///./data/benchmark.db"),
         researcher_token=os.environ.get("COMM_BENCH_RESEARCHER_TOKEN") or None,
         required_approvals=int(os.environ.get("COMM_BENCH_REQUIRED_APPROVALS", "1")),
+        target_reviews=int(os.environ.get("COMM_BENCH_TARGET_REVIEWS", os.environ.get("COMM_BENCH_REQUIRED_APPROVALS", "1"))),
         # Below these thresholds results are always labelled exploratory.
         min_n_per_condition=int(os.environ.get("COMM_BENCH_MIN_N", "30")),
         min_concepts=int(os.environ.get("COMM_BENCH_MIN_CONCEPTS", "6")),

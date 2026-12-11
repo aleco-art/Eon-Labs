@@ -36,7 +36,7 @@ or without a locked plan, is labelled **exploratory**. No causal claims from unc
 Sample size is estimated from pilot variance and a predeclared minimum meaningful effect.
 
 ## Stages
-1. **Pilot** (milestone B): consenting participants; check quiz reliability (item analysis,
+1. **Pilot** (milestone B, see `pilot_protocol.md`): consenting participants; check quiz reliability (item analysis,
    Cronbach's alpha / KR-20), reviewer agreement (≥2 reviewers per candidate; Cohen's kappa on
    approve/reject), estimate SD and effect sizes, then size the confirmatory study.
 2. **Confirmatory** on locked held-out concepts and unseen participants, with the plan locked.

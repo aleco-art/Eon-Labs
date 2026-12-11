@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Pilot gates{% endblock %}
+{% macro f(x, nd=2) %}{% if x is none %}–{% else %}{{ "%.*f"|format(nd, x) }}{% endif %}{% endmacro %}
+{% block body %}
+<h1>Pilot: measurement quality for {{ e.name }} {% if e.is_demo %}<span class="tag demo">DEMO</span>{% endif %}</h1>
+{% if r.is_demo %}<div class="banner"><strong>Demo / simulated data.</strong> These numbers only exercise the code and say nothing about real quizzes or reviewers.</div>{% endif %}
+<p class="muted">A decision aid, not a hypothesis test. Defaults are editable via <code>python -m app.cli pilot-report</code>; fix your thresholds in the pilot plan before collecting data. <a href="/experiments/{{ e.id }}/pilot.md">Markdown</a></p>
+<div class="card"><h2>Verdict: {{ r.verdict }}</h2>
+<div class="tablewrap"><table><thead><tr><th>Gate</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+{% for g in r.gate_results %}<tr><td>{{ g.gate }}</td><td><span class="tag {% if g.status=='pass' %}ok{% elif g.status=='fail' %}bad{% else %}demo{% endif %}">{{ g.status }}</span></td><td>{{ g.detail }}</td></tr>{% endfor %}</tbody></table></div></div>
+<h2>Quiz reliability per concept</h2>
+<div class="tablewrap"><table><thead><tr><th>Concept</th><th class="num">Respondents</th><th class="num">Items</th><th class="num">α</th><th>95% CI</th><th>Label</th></tr></thead><tbody>
+{% for c,x in r.reliability.items() %}<tr><td>{{ c }}</td><td class="num">{{ x.n_respondents }}</td><td class="num">{{ x.n_items }}</td><td class="num">{{ f(x.alpha) }}</td><td>{% if x.alpha_ci95 %}[{{ f(x.alpha_ci95[0]) }}, {{ f(x.alpha_ci95[1]) }}]{% else %}–{% endif %}</td><td>{{ x.alpha_label }}{% if x.reason %} <span class="small muted">({{ x.reason }})</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Item analysis</h2>
+<div class="tablewrap"><table><thead><tr><th>Concept / item</th><th class="num">Difficulty p</th><th class="num">Discrimination r</th><th>Flags</th></tr></thead><tbody>
+{% for c,x in r.reliability.items() %}{% for i in x["items"] %}<tr><td>{{ c }}/{{ i.item_id }}</td><td class="num">{{ f(i.difficulty_p) }}</td><td class="num">{{ f(i.discrimination_r) }}</td><td>{{ i.flags|join("; ") }}</td></tr>{% endfor %}{% endfor %}</tbody></table></div>
+<h2>Reviewer agreement</h2>
+{% set a = r.reviewer_agreement %}
+<p>Candidates with ≥2 reviews: {{ a.n_with_2plus_reviews }} of {{ a.n_candidates }}.{% if a.reason %} {{ a.reason }}.{% endif %}
+{% if a.fleiss %} Fleiss κ = <b>{{ f(a.fleiss.kappa) }}</b> ({{ a.fleiss.label }}).{% endif %}</p>
+<ul>{% for p in a.pairs %}<li>{{ p.reviewer_a }} vs {{ p.reviewer_b }}: κ = {{ f(p.kappa) }} ({{ p.label }}), agreement {{ f(p.percent_agreement) }}, n = {{ p.n }} {{ p.note }}</li>{% endfor %}</ul>
+<h2>Variance and sample-size inputs</h2>
+<p>Pooled SD {{ f(r.planning.pooled_sd, 1) }} · ICC participants {{ f(r.planning.icc_participant.icc, 3) if r.planning.icc_participant else "–" }} · ICC concepts {{ f(r.planning.icc_concept.icc, 3) if r.planning.icc_concept else "–" }} · design effect {{ f(r.planning.design_effect_used) }}</p>
+{% if r.sample_size %}<p><b>≈{{ r.sample_size.n_per_condition }} observations per condition</b> for a minimum meaningful effect of {{ r.sample_size.min_meaningful_effect }} points. {{ r.sample_size.note }}</p>
+<div class="tablewrap"><table><thead><tr><th class="num">Effect (points)</th><th class="num">n per condition</th></tr></thead><tbody>{% for x in r.sample_size.sensitivity %}<tr><td class="num">{{ f(x.effect,1) }}</td><td class="num">{{ x.n_per_condition }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">No estimate yet: needs ≥2 conditions with data and a predeclared minimum meaningful effect.</p>{% endif %}
+<h2>Recommended actions</h2><ul>{% for x in r.actions %}<li>{{ x }}</li>{% else %}<li class="muted">None triggered.</li>{% endfor %}</ul>
+{% endblock %}
