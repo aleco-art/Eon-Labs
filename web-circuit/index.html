@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Circuit — Páginas web y automatizaciones</title>
-<meta name="claude:search" content="Landing page en español de Web Circuit, estudio de páginas web y automatizaciones. Muestra servicios y precios (webs de 100 a 600, automatizaciones de 400 a 1.000). Estilo tecnológico minimalista en negro, blanco y violeta claro.">
+<meta name="claude:search" content="Landing page en español de Web Circuit, estudio de páginas web y automatizaciones. Muestra servicios y precios (webs de 100 a 600, automatizaciones de 400 a 1.000). Fondo espacial negro con estrellas y bruma gris-blanca; el titular se arma al cargar como piezas de puzzle de partículas que caen en su sitio.">
 <meta name="description" content="Web Circuit diseña páginas web (desde 100 €) y automatizaciones (desde 400 €). Entrega en 7 días como máximo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M8 16h6m4 0h6M14 16a2 2 0 1 0 4 0 2 2 0 0 0-4 0z' stroke='%23c4b5fd' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -27,15 +27,24 @@
   .mono{font-family:var(--mono)}
   .tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
 
-  /* background grid */
+  /* espacio: estrellas (canvas) + bruma gris-blanca */
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+  body::before,body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(40px)}
   body::before{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);
-    opacity:.7;
+    background:
+      radial-gradient(ellipse 38% 22% at 28% 22%,rgba(225,225,235,.10),transparent 70%),
+      radial-gradient(ellipse 30% 18% at 72% 30%,rgba(205,205,220,.08),transparent 70%),
+      radial-gradient(ellipse 55% 14% at 50% 12%,rgba(240,240,248,.06),transparent 70%);
+    animation:haze1 38s ease-in-out infinite alternate;
   }
+  body::after{
+    background:
+      radial-gradient(ellipse 34% 20% at 62% 60%,rgba(200,200,212,.06),transparent 70%),
+      radial-gradient(ellipse 26% 16% at 20% 75%,rgba(196,181,253,.05),transparent 70%);
+    animation:haze2 46s ease-in-out infinite alternate;
+  }
+  @keyframes haze1{to{transform:translate3d(4%,2%,0) scale(1.08)}}
+  @keyframes haze2{to{transform:translate3d(-5%,-3%,0) scale(1.1)}}
 
   /* nav */
   header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -57,6 +66,10 @@
   @keyframes pulse{50%{opacity:.35}}
   h1{font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:600;max-width:900px;margin:0 auto 26px}
   h1 em{font-style:normal;color:var(--violet)}
+  .hero h1{position:relative;transition:color .8s ease}
+  .hero h1 em{transition:color .8s ease}
+  .hero.assembling h1,.hero.assembling h1 em{color:transparent}
+  #puzzle{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
   .lead{max-width:600px;margin:0 auto 40px;color:var(--muted);font-size:clamp(16px,2vw,19px)}
   .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:84px;text-align:left}
@@ -151,6 +164,7 @@
 </style>
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 
 <header>
   <div class="wrap">
@@ -171,7 +185,7 @@
 </header>
 
 <main>
-<section class="hero">
+<section class="hero assembling">
   <div class="wrap">
     <div class="pill"><span class="dot"></span> Aceptando nuevos proyectos</div>
     <h1>Páginas web y <em>automatizaciones</em> para tu negocio.</h1>
@@ -416,6 +430,173 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+
+  // ---------- estrellas ----------
+  (() => {
+    const c = document.getElementById('stars'), x = c.getContext('2d');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, D, stars = [];
+    function size() {
+      D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      c.width = W * D; c.height = H * D; x.setTransform(D, 0, 0, D, 0, 0);
+      const n = Math.round(W * H / 3200);
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H * 1.6,
+        r: Math.random() < .93 ? Math.random() * .9 + .2 : Math.random() * 1.3 + .9,
+        a: Math.random() * .6 + .25, s: Math.random() * 2 + .4, p: Math.random() * 6.3,
+        z: Math.random() * .25 + .05,
+        v: Math.random() < .12
+      }));
+    }
+    function draw(t) {
+      x.clearRect(0, 0, W, H);
+      const sy = scrollY;
+      for (const st of stars) {
+        let y = (st.y - sy * st.z) % (H * 1.6); if (y < 0) y += H * 1.6;
+        if (y > H) continue;
+        const tw = reduce ? 1 : .65 + .35 * Math.sin(t / 1000 * st.s + st.p);
+        x.globalAlpha = st.a * tw;
+        x.fillStyle = st.v ? '#ddd6fe' : '#f2f2f7';
+        x.beginPath(); x.arc(st.x, y, st.r, 0, 6.283); x.fill();
+        if (st.r > 1.2) { x.globalAlpha *= .1; x.beginPath(); x.arc(st.x, y, st.r * 2.2, 0, 6.283); x.fill(); }
+      }
+      x.globalAlpha = 1;
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    size(); addEventListener('resize', size);
+    if (reduce) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
+    else requestAnimationFrame(draw);
+  })();
+
+  // ---------- titular: piezas de puzzle hechas de partículas ----------
+  (async () => {
+    const hero = document.querySelector('.hero'), h1 = hero.querySelector('h1');
+    const done = () => hero.classList.remove('assembling');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    try { await document.fonts.ready; } catch (e) {}
+
+    // medir palabras tal como las pinta el navegador
+    const words = [];
+    const walk = (node, color) => {
+      for (const n of [...node.childNodes]) {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            const sp = document.createElement('span'); sp.textContent = w; frag.appendChild(sp);
+            words.push({ el: sp, color });
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n, getComputedStyle(n).getPropertyValue('--c') || (n.tagName === 'EM' ? '#c4b5fd' : color));
+      }
+    };
+    walk(h1, '#ffffff');
+
+    const D = Math.min(devicePixelRatio || 1, 2);
+    const hr = hero.getBoundingClientRect(), tr = h1.getBoundingClientRect();
+    const pad = 24;
+    const bx = tr.left - hr.left - pad, by = tr.top - hr.top - pad;
+    const bw = tr.width + pad * 2, bh = tr.height + pad * 2;
+
+    // texto en un lienzo oculto
+    const off = document.createElement('canvas');
+    off.width = Math.ceil(bw * D); off.height = Math.ceil(bh * D);
+    const o = off.getContext('2d'); o.scale(D, D);
+    const cs = getComputedStyle(h1);
+    o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    o.textBaseline = 'alphabetic';
+    const ls = parseFloat(cs.letterSpacing) || 0;
+    if ('letterSpacing' in o) o.letterSpacing = ls + 'px';
+    for (const w of words) {
+      const r = w.el.getBoundingClientRect();
+      const m = o.measureText(w.el.textContent);
+      const asc = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, desc = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent;
+      const base = r.top - tr.top + pad + (r.height - (asc + desc)) / 2 + asc;
+      o.fillStyle = w.color.trim(); o.fillText(w.el.textContent, r.left - tr.left + pad, base);
+    }
+    const img = o.getImageData(0, 0, off.width, off.height).data;
+
+    // cuadrícula de puzzle con pestañas
+    const cols = Math.max(3, Math.round(bw / 150)), rows = Math.max(2, Math.round(bh / 110));
+    const cw = bw / cols, ch = bh / rows, tab = Math.min(cw, ch) * .2;
+    const hTabs = [], vTabs = [];  // +1 / -1: hacia qué lado sobresale
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols - 1; j++) vTabs[i * cols + j] = Math.random() < .5 ? 1 : -1;
+    for (let i = 0; i < rows - 1; i++) for (let j = 0; j < cols; j++) hTabs[i * cols + j] = Math.random() < .5 ? 1 : -1;
+    const owner = (px, py) => {
+      let j = Math.min(cols - 1, Math.floor(px / cw)), i = Math.min(rows - 1, Math.floor(py / ch));
+      // pestañas verticales (bordes izquierdo/derecho)
+      for (const jj of [j - 1, j]) {
+        if (jj < 0 || jj >= cols - 1) continue;
+        const ex = (jj + 1) * cw, ey = (i + .5) * ch, d = vTabs[i * cols + jj];
+        if (Math.hypot(px - (ex + d * tab * .7), py - ey) < tab) return [i, d > 0 ? jj + 1 : jj];
+      }
+      for (const ii of [i - 1, i]) {
+        if (ii < 0 || ii >= rows - 1) continue;
+        const ey = (ii + 1) * ch, ex = (j + .5) * cw, d = hTabs[ii * cols + j];
+        if (Math.hypot(px - ex, py - (ey + d * tab * .7)) < tab) return [d > 0 ? ii + 1 : ii, j];
+      }
+      return [i, j];
+    };
+
+    const pieces = Array.from({ length: rows * cols }, (_, k) => ({ pts: [], i: Math.floor(k / cols), j: k % cols }));
+    const step = bw > 700 ? 2 : 1.5;
+    for (let y = 0; y < bh; y += step) for (let x2 = 0; x2 < bw; x2 += step) {
+      const idx = (Math.floor(y * D) * off.width + Math.floor(x2 * D)) * 4;
+      const a = img[idx + 3];
+      const [i, j] = owner(x2, y);
+      const pc = pieces[i * cols + j];
+      if (a > 60) pc.pts.push({ x: x2, y, c: `rgb(${img[idx]},${img[idx + 1]},${img[idx + 2]})`, t: 1, j: Math.random() * 6.3 });
+      else if ((Math.round(x2 / step) % 4 === 0) && (Math.round(y / step) % 4 === 0)) pc.pts.push({ x: x2, y, c: '#c4b5fd', t: 0, j: Math.random() * 6.3 });
+    }
+    pieces.forEach((pc, k) => {
+      pc.cx = (pc.j + .5) * cw; pc.cy = (pc.i + .5) * ch;
+      pc.delay = 120 + (pc.i * cols + (pc.i % 2 ? cols - 1 - pc.j : pc.j)) * 90 + Math.random() * 120;
+      pc.from = -(by + bh + 120 + Math.random() * 260);
+      pc.rot = (Math.random() - .5) * 1.4; pc.dx = (Math.random() - .5) * 160;
+    });
+
+    const cv = document.createElement('canvas'); cv.id = 'puzzle'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.left = bx + 'px'; cv.style.top = (by - 600) + 'px';
+    cv.style.width = bw + 'px'; cv.style.height = (bh + 600) + 'px';
+    cv.width = Math.ceil(bw * D); cv.height = Math.ceil((bh + 600) * D);
+    hero.appendChild(cv);
+    const x = cv.getContext('2d'); x.scale(D, D);
+
+    const DUR = 1100, ease = t => { // caída con rebote
+      if (t < .72) { const u = t / .72; return u * u; }
+      const u = (t - .72) / .28; return 1 - Math.sin(u * Math.PI) * .06 * (1 - u);
+    };
+    const last = Math.max(...pieces.map(p => p.delay)) + DUR;
+    const t0 = performance.now();
+    function frame(now) {
+      const t = now - t0;
+      x.clearRect(0, 0, bw, bh + 600);
+      const fade = Math.max(0, Math.min(1, (t - last - 150) / 700));
+      for (const pc of pieces) {
+        const k = Math.max(0, Math.min(1, (t - pc.delay) / DUR));
+        if (k === 0) continue;
+        const e = ease(k), settle = Math.min(1, k * 1.15);
+        const oy = pc.from * (1 - e), ox = pc.dx * (1 - settle) * (1 - settle);
+        const rot = pc.rot * (1 - settle) * (1 - settle);
+        const cos = Math.cos(rot), sin = Math.sin(rot);
+        const spread = (1 - settle) * 10;
+        for (const p of pc.pts) {
+          if (!p.t && fade >= 1) continue;
+          const lx = p.x - pc.cx, ly = p.y - pc.cy;
+          const jx = Math.cos(p.j + t / 160) * spread, jy = Math.sin(p.j * 1.7 + t / 190) * spread;
+          const X = pc.cx + lx * cos - ly * sin + ox + jx, Y = pc.cy + lx * sin + ly * cos + oy + jy + 600;
+          x.globalAlpha = p.t ? (1 - fade) * (.35 + .65 * k) : (.22 * (1 - fade));
+          x.fillStyle = p.c;
+          x.fillRect(X, Y, p.t ? step * .9 : 1.2, p.t ? step * .9 : 1.2);
+        }
+      }
+      if (t > last + 150) hero.classList.remove('assembling');
+      if (fade < 1) requestAnimationFrame(frame); else cv.remove();
+    }
+    requestAnimationFrame(frame);
+    setTimeout(() => { if (cv.isConnected) { cv.remove(); done(); } }, last + 4000);
+  })();
   // envío por email (cambia la dirección por la tuya)
   const EMAIL = 'atiniacoscifo@gmail.com';
   document.getElementById('form').addEventListener('submit', e => {
