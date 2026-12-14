@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Circuit — Páginas web y automatizaciones</title>
-<meta name="claude:search" content="Landing page en español de Web Circuit, estudio de páginas web y automatizaciones. Muestra servicios y precios (webs de 100 a 600, automatizaciones de 400 a 1.000). Fondo espacial negro con estrellas y bruma gris-blanca; el titular se arma al cargar como piezas de puzzle de partículas que caen en su sitio.">
+<meta name="claude:search" content="Landing page en español de Web Circuit, estudio de páginas web y automatizaciones. Muestra servicios y precios (webs de 100 a 600, automatizaciones de 400 a 1.000). Fondo espacial negro con estrellas y bruma gris-blanca; el titular se genera al cargar como piezas de puzzle de partículas que aparecen en su sitio.">
 <meta name="description" content="Web Circuit diseña páginas web (desde 100 €) y automatizaciones (desde 400 €). Entrega en 7 días como máximo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M8 16h6m4 0h6M14 16a2 2 0 1 0 4 0 2 2 0 0 0-4 0z' stroke='%23c4b5fd' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -549,46 +549,43 @@
       if (a > 60) pc.pts.push({ x: x2, y, c: `rgb(${img[idx]},${img[idx + 1]},${img[idx + 2]})`, t: 1, j: Math.random() * 6.3 });
       else if ((Math.round(x2 / step) % 4 === 0) && (Math.round(y / step) % 4 === 0)) pc.pts.push({ x: x2, y, c: '#c4b5fd', t: 0, j: Math.random() * 6.3 });
     }
-    pieces.forEach((pc, k) => {
-      pc.cx = (pc.j + .5) * cw; pc.cy = (pc.i + .5) * ch;
-      pc.delay = 120 + (pc.i * cols + (pc.i % 2 ? cols - 1 - pc.j : pc.j)) * 90 + Math.random() * 120;
-      pc.from = -(by + bh + 120 + Math.random() * 260);
-      pc.rot = (Math.random() - .5) * 1.4; pc.dx = (Math.random() - .5) * 160;
-    });
+    // orden aleatorio: el puzzle se va completando pieza a pieza
+    const order = pieces.map((_, k) => k).sort(() => Math.random() - .5);
+    order.forEach((k, n) => { pieces[k].delay = 150 + n * 110 + Math.random() * 60; });
+    for (const pc of pieces) for (const p of pc.pts) {
+      const ang = Math.random() * 6.283, r = 6 + Math.random() * 22;
+      p.ox = Math.cos(ang) * r; p.oy = Math.sin(ang) * r;
+      p.d = p.t ? .25 + Math.random() * .45 : Math.random() * .35;  // primero el contorno, luego el texto
+    }
 
+    const M = 40;
     const cv = document.createElement('canvas'); cv.id = 'puzzle'; cv.setAttribute('aria-hidden', 'true');
-    cv.style.left = bx + 'px'; cv.style.top = (by - 600) + 'px';
-    cv.style.width = bw + 'px'; cv.style.height = (bh + 600) + 'px';
-    cv.width = Math.ceil(bw * D); cv.height = Math.ceil((bh + 600) * D);
+    cv.style.left = (bx - M) + 'px'; cv.style.top = (by - M) + 'px';
+    cv.style.width = (bw + M * 2) + 'px'; cv.style.height = (bh + M * 2) + 'px';
+    cv.width = Math.ceil((bw + M * 2) * D); cv.height = Math.ceil((bh + M * 2) * D);
     hero.appendChild(cv);
     const x = cv.getContext('2d'); x.scale(D, D);
 
-    const DUR = 1100, ease = t => { // caída con rebote
-      if (t < .72) { const u = t / .72; return u * u; }
-      const u = (t - .72) / .28; return 1 - Math.sin(u * Math.PI) * .06 * (1 - u);
-    };
+    const DUR = 1300, ease = u => 1 - Math.pow(1 - u, 3);
     const last = Math.max(...pieces.map(p => p.delay)) + DUR;
     const t0 = performance.now();
     function frame(now) {
       const t = now - t0;
-      x.clearRect(0, 0, bw, bh + 600);
+      x.clearRect(0, 0, bw + M * 2, bh + M * 2);
       const fade = Math.max(0, Math.min(1, (t - last - 150) / 700));
       for (const pc of pieces) {
-        const k = Math.max(0, Math.min(1, (t - pc.delay) / DUR));
-        if (k === 0) continue;
-        const e = ease(k), settle = Math.min(1, k * 1.15);
-        const oy = pc.from * (1 - e), ox = pc.dx * (1 - settle) * (1 - settle);
-        const rot = pc.rot * (1 - settle) * (1 - settle);
-        const cos = Math.cos(rot), sin = Math.sin(rot);
-        const spread = (1 - settle) * 10;
+        const k = (t - pc.delay) / DUR;
+        if (k <= 0) continue;
         for (const p of pc.pts) {
           if (!p.t && fade >= 1) continue;
-          const lx = p.x - pc.cx, ly = p.y - pc.cy;
-          const jx = Math.cos(p.j + t / 160) * spread, jy = Math.sin(p.j * 1.7 + t / 190) * spread;
-          const X = pc.cx + lx * cos - ly * sin + ox + jx, Y = pc.cy + lx * sin + ly * cos + oy + jy + 600;
-          x.globalAlpha = p.t ? (1 - fade) * (.35 + .65 * k) : (.22 * (1 - fade));
+          const u = Math.max(0, Math.min(1, (k - p.d) / (1 - p.d) * 1.6));
+          if (u === 0) continue;
+          const e = ease(u), q = (1 - e);
+          const X = p.x + p.ox * q + M, Y = p.y + p.oy * q + M;
+          x.globalAlpha = p.t ? e * (1 - fade) : (.25 * e * (1 - fade));
           x.fillStyle = p.c;
-          x.fillRect(X, Y, p.t ? step * .9 : 1.2, p.t ? step * .9 : 1.2);
+          const sz = p.t ? step * (.9 + q * .6) : 1.2;
+          x.fillRect(X, Y, sz, sz);
         }
       }
       if (t > last + 150) hero.classList.remove('assembling');
