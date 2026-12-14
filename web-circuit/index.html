@@ -72,6 +72,9 @@
 
   /* services */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card .from{font-family:var(--mono);font-size:13px;color:var(--violet)}
+  .grid3 .card p{margin-bottom:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;position:relative;overflow:hidden;transition:.25s}
   .card:hover{border-color:#3a3a50;transform:translateY(-3px)}
   .card .ico{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:26px;background:var(--violet-dim);color:var(--violet)}
@@ -135,7 +138,7 @@
 
   @media(max-width:900px){
     .links{display:none}
-    .grid2,.plans.on,.contact{grid-template-columns:1fr}
+    .grid2,.grid3,.plans.on,.contact{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .step:nth-child(2){border-right:0}
     .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -190,30 +193,44 @@
     <div class="head reveal">
       <span class="tag">/ 01 Servicios</span>
       <h2>Qué hacemos</h2>
-      <p>Hacemos dos cosas: páginas web y automatizaciones para pequeños negocios.</p>
+      <p>Páginas web para que te encuentren y automatizaciones para que dejes de hacer a mano las tareas de siempre.</p>
     </div>
-    <div class="grid2">
+    <div class="grid3">
       <article class="card reveal">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
-        <h3>Páginas web</h3>
-        <p>Tu web, diseñada y publicada. Se ve bien en móvil y carga rápido.</p>
-        <ul>
-          <li>Diseño a medida, adaptado a móvil</li>
-          <li>Optimizada para Google (SEO básico)</li>
-          <li>Formulario de contacto y WhatsApp</li>
-          <li>Dominio, hosting y puesta en marcha</li>
-        </ul>
+        <h3>Página de presentación</h3>
+        <p>Una sola página con quién eres, qué ofreces y cómo contactarte. Ideal para empezar a tener presencia en internet.</p>
+        <div class="from">desde 100 €</div>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+        <h3>Web completa</h3>
+        <p>Varias páginas (inicio, servicios, galería, contacto) y que tus clientes te encuentren en Google.</p>
+        <div class="from">desde 300 €</div>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+        <h3>Tienda online o reservas</h3>
+        <p>Vende tus productos por internet o deja que tus clientes reserven cita y paguen desde tu web.</p>
+        <div class="from">hasta 600 €</div>
       </article>
       <article class="card reveal">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l4-6h2M11 12l4 6h2"/></svg></div>
-        <h3>Automatizaciones</h3>
-        <p>Programamos las tareas que hoy haces a mano para que se hagan solas.</p>
-        <ul>
-          <li>Respuestas y seguimiento automático de clientes</li>
-          <li>Facturas, citas y recordatorios automáticos</li>
-          <li>Integración con email, Sheets, CRM y WhatsApp</li>
-          <li>Chatbots y asistentes con IA</li>
-        </ul>
+        <h3>Avisos y recordatorios</h3>
+        <p>Tus clientes reciben solos el recordatorio de su cita por WhatsApp o email. Menos olvidos y menos llamadas.</p>
+        <div class="from">desde 400 €</div>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l4-6h2M11 12l4 6h2"/></svg></div>
+        <h3>Facturas y papeleo</h3>
+        <p>Las facturas se crean y se envían solas, y cada nuevo cliente queda apuntado en tu Excel sin copiar nada a mano.</p>
+        <div class="from">desde 700 €</div>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l4-6h2M11 12l4 6h2"/></svg></div>
+        <h3>Asistente que responde</h3>
+        <p>Un asistente que contesta a tus clientes por WhatsApp o en tu web a cualquier hora: precios, horarios, citas.</p>
+        <div class="from">hasta 1.000 €</div>
       </article>
     </div>
   </div>
@@ -238,9 +255,9 @@
         <div class="price">100 <small>€</small></div>
         <div class="sub">Pago único</div>
         <ul>
-          <li>Página de una sola sección (landing)</li>
-          <li>Diseño responsive</li>
-          <li>Botón de WhatsApp y contacto</li>
+          <li>Una página con tu negocio: quién eres, qué ofreces y dónde estás</li>
+          <li>Se ve bien en el móvil</li>
+          <li>Botón para que te escriban por WhatsApp</li>
           <li>Entrega en 3 días</li>
         </ul>
         <a href="#contacto" class="btn ghost" data-pick="Web Esencial (100 €)">Empezar</a>
@@ -251,10 +268,10 @@
         <div class="price">300 <small>€</small></div>
         <div class="sub">Pago único</div>
         <ul>
-          <li>Hasta 5 páginas</li>
-          <li>SEO básico y analítica</li>
-          <li>Formulario con aviso por email</li>
-          <li>Dominio y hosting el primer año</li>
+          <li>Hasta 5 páginas (inicio, servicios, galería, contacto…)</li>
+          <li>Preparada para salir en Google</li>
+          <li>Formulario: los mensajes te llegan al email</li>
+          <li>Tu dirección web (tunegocio.com) incluida el primer año</li>
         </ul>
         <a href="#contacto" class="btn" data-pick="Web Profesional (300 €)">Empezar</a>
       </div>
@@ -263,10 +280,10 @@
         <div class="price">600 <small>€</small></div>
         <div class="sub">Pago único</div>
         <ul>
-          <li>Web completa o tienda online</li>
-          <li>Blog / catálogo autogestionable</li>
-          <li>Reservas, pagos o integraciones</li>
-          <li>Soporte prioritario 30 días</li>
+          <li>Tienda online para vender tus productos</li>
+          <li>Puedes subir productos o noticias tú mismo</li>
+          <li>Reserva de citas y cobro con tarjeta</li>
+          <li>30 días de ayuda tras la entrega</li>
         </ul>
         <a href="#contacto" class="btn ghost" data-pick="Web Avanzada (600 €)">Empezar</a>
       </div>
@@ -278,10 +295,10 @@
         <div class="price">400 <small>€</small></div>
         <div class="sub">Pago único</div>
         <ul>
-          <li>1 automatización a medida</li>
-          <li>Conecta hasta 3 herramientas</li>
-          <li>Avisos por email o WhatsApp</li>
-          <li>Documentación y formación</li>
+          <li>Automatizamos 1 tarea que hoy haces a mano</li>
+          <li>Ej.: recordatorios de cita a tus clientes por WhatsApp</li>
+          <li>Te llega un aviso cuando entra un pedido o un cliente nuevo</li>
+          <li>Te enseñamos cómo funciona</li>
         </ul>
         <a href="#contacto" class="btn ghost" data-pick="Automatización Starter (400 €)">Empezar</a>
       </div>
@@ -291,10 +308,10 @@
         <div class="price">700 <small>€</small></div>
         <div class="sub">Pago único</div>
         <ul>
-          <li>Hasta 3 flujos automatizados</li>
-          <li>CRM, facturación o agenda conectados</li>
-          <li>Gestión de errores y alertas</li>
-          <li>Soporte 30 días</li>
+          <li>Automatizamos hasta 3 tareas</li>
+          <li>Facturas que se crean y se envían solas</li>
+          <li>Clientes y citas apuntados solos en tu Excel o agenda</li>
+          <li>30 días de ayuda tras la entrega</li>
         </ul>
         <a href="#contacto" class="btn" data-pick="Automatización Pro (700 €)">Empezar</a>
       </div>
@@ -303,10 +320,10 @@
         <div class="price">1.000 <small>€</small></div>
         <div class="sub">Pago único</div>
         <ul>
-          <li>Sistema integral para tu negocio</li>
-          <li>Chatbot o asistente con IA</li>
-          <li>Integraciones ilimitadas*</li>
-          <li>Soporte prioritario 60 días</li>
+          <li>Automatizamos las tareas repetitivas de tu negocio*</li>
+          <li>Asistente que responde a tus clientes a cualquier hora</li>
+          <li>Todos tus programas conectados entre sí</li>
+          <li>60 días de ayuda tras la entrega</li>
         </ul>
         <a href="#contacto" class="btn ghost" data-pick="Automatización Completa (1.000 €)">Empezar</a>
       </div>
@@ -353,6 +370,7 @@
         <span class="tag">/ 05 Contacto</span>
         <h2>Pide presupuesto. Respondemos en 24 h.</h2>
         <p>Dinos qué necesitas y te enviamos precio y fecha de entrega.</p>
+        <p class="mono" style="margin-top:18px">atiniacoscifo@gmail.com</p>
       </div>
       <form id="form">
         <input name="nombre" placeholder="Tu nombre" required>
@@ -399,7 +417,7 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // envío por email (cambia la dirección por la tuya)
-  const EMAIL = 'hola@webcircuit.es';
+  const EMAIL = 'atiniacoscifo@gmail.com';
   document.getElementById('form').addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(e.target);
