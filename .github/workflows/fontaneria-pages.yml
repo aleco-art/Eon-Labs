@@ -3,7 +3,7 @@ name: Deploy Fontanería Álvarez + Toldos Fernando Nieto to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['fontaneria-alvarez/**', 'toldos-fernando-nieto/**', 'soluciones-victoria/**', '.github/workflows/fontaneria-pages.yml']
+    paths: ['fontaneria-alvarez/**', 'toldos-fernando-nieto/**', 'soluciones-victoria/**', 'toldos-benalsol/**', '.github/workflows/fontaneria-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -35,6 +35,12 @@ jobs:
           VITE_GOOGLE_MAPS_KEY: ${{ vars.GOOGLE_MAPS_KEY }}
           VITE_GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
         run: npm install --no-audit --no-fund && npm run build
+      - name: Build Toldos Benalsol
+        working-directory: toldos-benalsol
+        env:
+          VITE_GOOGLE_MAPS_KEY: ${{ vars.GOOGLE_MAPS_KEY }}
+          VITE_GOOGLE_PLACE_ID: ${{ vars.BENALSOL_PLACE_ID }}
+        run: npm install --no-audit --no-fund && npm run build
       - name: Assemble site
         run: |
           mkdir _site
@@ -43,6 +49,8 @@ jobs:
           cp -r toldos-fernando-nieto/dist/. _site/toldos/
           mkdir _site/victoria
           cp -r soluciones-victoria/dist/. _site/victoria/
+          mkdir _site/benalsol
+          cp -r toldos-benalsol/dist/. _site/benalsol/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
