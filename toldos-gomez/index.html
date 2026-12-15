@@ -487,40 +487,19 @@ calc();
       o.fillText(s.textContent, r.left - tr.left + pad, y + pad);
     });
 
-    // 2) Recortar en piezas de puzzle con pestañas
-    const size = Math.max(22, Math.min(40, W / 18));
+    // 2) Recortar en fragmentos (sin formas de puzzle)
+    const size = Math.max(14, Math.min(26, W / 28));
     const cols = Math.ceil(W / size), rows = Math.ceil(H / size);
-    const pw = W / cols, ph = H / rows;
-    const rnd = () => Math.random() < .5 ? -1 : 1;
-    const hEdge = [...Array(rows+1)].map((_, j) => [...Array(cols)].map(() => (j===0||j===rows) ? 0 : rnd()));
-    const vEdge = [...Array(rows)].map(() => [...Array(cols+1)].map((_, i) => (i===0||i===cols) ? 0 : rnd()));
-    // borde con pestaña: de (x0,y0) a (x1,y1), d = sentido hacia fuera de la pieza
-    const edge = (p, x0, y0, x1, y1, d) => {
-      if (!d) { p.lineTo(x1, y1); return; }
-      const dx = x1-x0, dy = y1-y0, len = Math.hypot(dx, dy), nx = -dy/len*d, ny = dx/len*d, t = len*.26;
-      const P = (a, b) => [x0 + dx*a + nx*b, y0 + dy*a + ny*b];
-      p.lineTo(...P(.36, 0));
-      p.bezierCurveTo(...P(.42, t*.15), ...P(.30, t), ...P(.5, t));
-      p.bezierCurveTo(...P(.70, t), ...P(.58, t*.15), ...P(.64, 0));
-      p.lineTo(x1, y1);
-    };
+    const pw = W / cols, ph = H / rows, ov = .6; // leve solape para que no queden rendijas
     const pieces = [];
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const x = i*pw, y = j*ph, p = new Path2D();
-      p.moveTo(x, y);
-      edge(p, x, y, x+pw, y, -hEdge[j][i]);           // arriba
-      edge(p, x+pw, y, x+pw, y+ph, -vEdge[j][i+1]);   // derecha
-      edge(p, x+pw, y+ph, x, y+ph, -hEdge[j+1][i]);   // abajo
-      edge(p, x, y+ph, x, y, -vEdge[j][i]);           // izquierda
-      p.closePath();
-      // ¿tiene tinta? (las piezas vacías no se animan)
-      const mx = pw*.3, my = ph*.3; // incluye la zona de las pestañas vecinas
-      const sample = o.getImageData((x+pad-mx)*dpr, (y+pad-my)*dpr, Math.max(1,(pw+mx*2)*dpr|0), Math.max(1,(ph+my*2)*dpr|0)).data;
+      const x = i*pw, y = j*ph;
+      const sample = o.getImageData((x+pad)*dpr, (y+pad)*dpr, Math.max(1,pw*dpr|0), Math.max(1,ph*dpr|0)).data;
       let ink = false; for (let k = 3; k < sample.length; k += 16) if (sample[k] > 20) { ink = true; break; }
       if (!ink) continue;
       const ang = Math.random() * Math.PI * 2, dist = 140 + Math.random() * 260;
       pieces.push({
-        p, cx: x + pw/2, cy: y + ph/2,
+        x, y, cx: x + pw/2, cy: y + ph/2,
         sx: Math.cos(ang) * dist, sy: Math.sin(ang) * dist * .7,
         rot: (Math.random() - .5) * Math.PI * 1.6,
         delay: Math.random() * 520 * (0.5 + (i / cols) * .5),
@@ -534,7 +513,6 @@ calc();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, hr.width, hr.height);
       ctx.translate(ox, oy);
-      const seam = Math.max(0, 1 - Math.max(0, el - 1150) / 300); // las juntas se desvanecen al final
       const lock = Math.min(1, Math.max(0, (el - 1180) / 220)); // "clic": el titular se sella
       if (lock > 0) { ctx.globalAlpha = lock; ctx.drawImage(off, 0, 0, off.width, off.height, -pad, -pad, W + pad*2, H + pad*2); ctx.globalAlpha = 1; }
       for (const q of pieces) {
@@ -550,17 +528,11 @@ calc();
         ctx.scale(s, s);
         ctx.translate(-q.cx, -q.cy);
         if (k < .35) { // fase partícula: un punto de color
-          ctx.fillStyle = '#8a3436';
+          ctx.fillStyle = 'rgba(31,29,26,.55)';
           ctx.beginPath(); ctx.arc(q.cx, q.cy, Math.min(pw, ph) * .22, 0, Math.PI*2); ctx.fill();
           ctx.globalAlpha *= (k / .35);
         }
-        ctx.save(); ctx.clip(q.p);
-        ctx.drawImage(off, 0, 0, off.width, off.height, -pad, -pad, W + pad*2, H + pad*2);
-        ctx.restore();
-        if (seam > 0) {
-          ctx.globalAlpha = seam * .28;
-          ctx.lineWidth = 1 / s; ctx.strokeStyle = '#8a3436'; ctx.stroke(q.p);
-        }
+        ctx.drawImage(off, (q.x+pad-ov)*dpr, (q.y+pad-ov)*dpr, (pw+ov*2)*dpr, (ph+ov*2)*dpr, q.x-ov, q.y-ov, pw+ov*2, ph+ov*2);
         ctx.restore();
       }
       if (el < DURATION) requestAnimationFrame(frame);
