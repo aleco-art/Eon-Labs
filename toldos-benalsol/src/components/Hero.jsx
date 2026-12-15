@@ -8,7 +8,7 @@ const tel = `tel:+34${BUSINESS.phone.replace(/\s/g, '')}`
 export default function Hero() {
   return (
     <section className="hero" id="top">
-      <img className="hero-bg" src="./img/p03.jpg" alt="Terraza frente al mar con toldo de rayas instalado por Toldos Benalsol" />
+      <img className="hero-bg" src="./img/p13.jpg" alt="Vivienda frente al mar con toldos cofre instalados" />
       <div className="wrap hero-in">
         <a className="badge" href={BUSINESS.reviewsUrl} target="_blank" rel="noopener">
           <Stars n={5} /> <b>{BUSINESS.rating.toString().replace('.', ',')}</b> en Google · {BUSINESS.reviewCount} reseñas
