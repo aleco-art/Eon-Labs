@@ -39,7 +39,7 @@ export default function App() {
       <main id="top">
         <section className="hero wrap">
           <div className="hero-copy">
-            <p className="eyebrow"><Icon name="MapPin" size={16} /> Estepona · Costa del Sol</p>
+            <p className="eyebrow"><Icon name="MapPin" size={16} /> Estepona · Desde {BUSINESS.since}</p>
             <h1>Mantenimiento de jardines, poda de palmeras y piscinas en Estepona.</h1>
             <p className="lead">Cuidamos casas, comunidades y fincas: siega, poda, tala, desbroce, riego, plagas y limpieza de piscinas. Calcula el precio aquí y escríbenos por WhatsApp.</p>
             <ul className="hero-list">
@@ -94,19 +94,19 @@ export default function App() {
         <section id="contacto" className="section wrap contact">
           <div>
             <h2>Hablamos</h2>
-            <p>Llámanos o escríbenos por WhatsApp. Respondemos lo antes posible, también con fotos de tu jardín.</p>
+            <p>Jardineros en Estepona desde {BUSINESS.since}. Llámanos o escríbenos por WhatsApp. Respondemos lo antes posible, también con fotos de tu jardín.</p>
           </div>
           <div className="contact-cards">
             <a className="ccard" href={waUrl()} target="_blank" rel="noopener"><WaIcon /><span><small>WhatsApp</small>{BUSINESS.phone}</span></a>
             <a className="ccard" href={`tel:${BUSINESS.tel}`}><PhoneIcon /><span><small>Teléfono</small>{BUSINESS.phone}</span></a>
-            <a className="ccard" href={BUSINESS.maps} target="_blank" rel="noopener"><Icon name="MapPin" /><span><small>Zona de trabajo</small>{BUSINESS.area}</span></a>
+            <a className="ccard" href={BUSINESS.maps} target="_blank" rel="noopener"><Icon name="MapPin" /><span><small>{BUSINESS.address}</small>{BUSINESS.area}</span></a>
           </div>
         </section>
       </main>
 
       <footer className="footer wrap">
         <Logo />
-        <p>© {new Date().getFullYear()} {BUSINESS.fullName} · Estepona (Málaga)</p>
+        <p>© {new Date().getFullYear()} {BUSINESS.fullName} · {BUSINESS.address}</p>
       </footer>
 
       <a className="wa-float" href={waUrl()} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><WaIcon /></a>

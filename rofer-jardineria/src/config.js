@@ -8,8 +8,10 @@ export const BUSINESS = {
   tel: '+34617088002',
   waNumber: '34617088002',
   city: 'Estepona',
-  area: 'Estepona, Casares, Manilva, Marbella y alrededores',
-  maps: 'https://www.google.com/maps/search/?api=1&query=Rofer+Jardineria+y+Multiservicios+Estepona',
+  address: 'Calle Pinzón, 5 · 29680 Estepona (Málaga)',
+  since: 2013,
+  area: 'Estepona, Manilva, Casares, Marbella y Ronda',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Rofer+Jardineria+y+Multiservicios+Calle+Pinzon+5+Estepona',
 }
 
 // Frecuencias para trabajos de mantenimiento (visitas al mes y descuento por recurrencia)
@@ -35,6 +37,11 @@ export const SERVICES = [
     id: 'limpieza', group: 'Jardín', icon: 'Trash2', name: 'Limpieza integral de jardín',
     desc: 'Puesta a punto de un jardín abandonado o antes de alquilar o vender.',
     kind: 'area', unit: 'm²', qty: 150, rate: [0.8, 1.5], min: 120, freq: 'once',
+  },
+  {
+    id: 'plantacion', group: 'Jardín', icon: 'Flower2', name: 'Plantación y resiembra',
+    desc: 'Árboles, arbustos, flor de temporada y recuperación de césped.',
+    kind: 'area', unit: 'm²', qty: 30, rate: [2, 4], min: 90, freq: 'once',
   },
   {
     id: 'setos', group: 'Poda', icon: 'Scissors', name: 'Poda de setos',
@@ -90,7 +97,7 @@ export const SERVICES = [
   },
   {
     id: 'comunidad', group: 'Piscinas', icon: 'Building2', name: 'Comunidades y fincas',
-    desc: 'Mantenimiento completo de zonas comunes: jardín, piscina y pequeñas reparaciones.',
+    desc: 'Contrato de mantenimiento de zonas comunes: jardín, piscina y pequeñas reparaciones.',
     kind: 'quote', freq: 'biweekly',
   },
 ]
@@ -99,6 +106,7 @@ export const ZONES = [
   { id: 'estepona', name: 'Estepona', factor: 1 },
   { id: 'casares', name: 'Casares · Manilva', factor: 1.08 },
   { id: 'marbella', name: 'Marbella · San Pedro · Benahavís', factor: 1.12 },
+  { id: 'ronda', name: 'Ronda', factor: 1.2 },
   { id: 'otra', name: 'Otra zona', factor: 1.15 },
 ]
 
