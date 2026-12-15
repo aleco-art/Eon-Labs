@@ -5,6 +5,6 @@ export const ClockIcon = ({ s = 18 }) => (<svg viewBox="0 0 24 24" width={s} hei
 export const Arrow = ({ s = 18, dir = 'right' }) => (<svg viewBox="0 0 24 24" width={s} height={s} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={dir === 'left' ? { transform: 'scaleX(-1)' } : undefined}><path d="M5 12h14M13 6l6 6-6 6"/></svg>)
 export const Close = ({ s = 22 }) => (<svg viewBox="0 0 24 24" width={s} height={s} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>)
 export const Logo = () => (
-  <span className="logo"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="19" r="6.5" fill="#e08a3c"/><path d="M3 14.5 16 6.5l13 8" fill="none" stroke="#1d4e6b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <span className="logo"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="19" r="6.5" fill="#e08a3c"/><path d="M3 14.5 16 6.5l13 8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
     <span>Toldos <b>Benalsol</b></span></span>)
 export const Stars = ({ n = 5 }) => <span className="stars" role="img" aria-label={`${n} de 5 estrellas`}>{'★'.repeat(Math.round(n))}<i>{'★'.repeat(5 - Math.round(n))}</i></span>

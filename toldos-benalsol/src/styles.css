@@ -43,27 +43,36 @@ h2{font-size:clamp(2rem,4vw,2.9rem)}
 .hdr{position:fixed;inset:0 0 auto;z-index:20;padding:16px 0;transition:background .3s,padding .3s,box-shadow .3s}
 .hdr.solid{background:rgba(247,243,236,.88);backdrop-filter:blur(12px);padding:10px 0;box-shadow:0 1px 0 var(--line)}
 .hdr a{text-decoration:none}
+.hdr:not(.solid) nav a,.hdr:not(.solid) .logo span{color:#fff}
+.hdr:not(.solid) .logo{color:#fff}
+.hdr:not(.solid) .logo b{color:#9fd0ec}
 .hdr nav{display:flex;gap:30px;font-size:.93rem;color:var(--mute)}
 .hdr nav a:hover{color:var(--ink)}
-.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.2rem;letter-spacing:-.01em}
+.logo{color:var(--sea);display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.2rem;letter-spacing:-.01em}
 .logo b{font-weight:600;color:var(--sea)}
 
 /* Hero */
-.hero{padding:130px 0 60px}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.86rem;color:var(--mute);text-decoration:none;margin-bottom:26px}
-.badge b{color:var(--ink)}
-.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:24px}
-.hero h1 em{font-style:italic;color:var(--sea)}
-.hero-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(28,42,49,.45)}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-img figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,253,249,.92);padding:7px 14px;border-radius:999px;font-size:.82rem}
+.hero{position:relative;padding:150px 0 0;color:#fff;overflow:hidden;background:#13232b}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,22,28,.86) 0%,rgba(12,22,28,.6) 45%,rgba(12,22,28,.15) 100%),linear-gradient(0deg,rgba(12,22,28,.85) 0%,transparent 40%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-in{max-width:1160px;padding-bottom:70px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);font-size:.88rem;color:#e8ecee;text-decoration:none;margin-bottom:24px}
+.badge b{color:#fff}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5rem);margin-bottom:20px;max-width:760px}
+.hero .lead{color:#dde3e6;max-width:560px}
+.types{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:640px}
+.types li{font-size:.84rem;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#eef1f2}
+.btn.sun{background:var(--sun);color:#fff}
+.btn.sun:hover{box-shadow:0 10px 24px -8px rgba(224,138,60,.8)}
+.btn.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px)}
+.btn.glass:hover{background:#fff;color:var(--ink)}
 .stars{color:#f2a93b;letter-spacing:1px}
 .stars i{font-style:normal;color:#d9cfbf}
-.trust{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
-.trust li{padding:24px 20px 0 0}
-.trust b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:500}
-.trust span{font-size:.9rem;color:var(--mute)}
+.trust{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.trust li{padding:22px 20px 26px 0}
+.trust b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:500}
+.trust span{font-size:.88rem;color:#c3ccd0}
 
 /* Servicios */
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -178,13 +187,14 @@ legend i{font-style:normal;width:26px;height:26px;border-radius:50%;background:v
 @media (max-width:980px){
   .hdr nav{display:none}
   .hero-grid,.contact,.calc{grid-template-columns:1fr}
-  .hero-img{aspect-ratio:4/3.6}
   .svc{grid-template-columns:repeat(2,1fr)}
   .trust{grid-template-columns:repeat(2,1fr)}
   .sum{position:static}
 }
 @media (max-width:560px){
-  .hero{padding-top:104px}
+  .hero{padding-top:110px}
+  .hero::before{background:linear-gradient(0deg,rgba(12,22,28,.92) 0%,rgba(12,22,28,.7) 55%,rgba(12,22,28,.45) 100%)}
+  .ctas .btn{flex:1 1 auto}
   .svc{grid-template-columns:1fr}
   .hdr .btn span{display:none}
   .calc-form{padding:6px 20px}
