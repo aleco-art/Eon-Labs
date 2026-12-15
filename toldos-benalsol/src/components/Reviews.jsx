@@ -57,7 +57,7 @@ export default function Reviews() {
                 <Stars n={r.rating} />
                 <blockquote>“{r.text}”</blockquote>
                 <figcaption>{r.photo ? <img src={r.photo} alt="" referrerPolicy="no-referrer" /> : <span className="av">{(r.name || '?')[0]}</span>}
-                  <span><b>{r.name}</b><small>{r.when ? `${r.when} · ` : ''}Google</small></span></figcaption>
+                  <span><b>{r.name}</b><small>{r.when ? `${r.when} · ` : ''}Reseña en Google</small></span></figcaption>
               </figure>))}
           </div>
         ) : (

@@ -8,7 +8,7 @@ export const BUSINESS = {
   hours: 'Lunes a viernes · 8:00 – 17:00',
   rating: 4.9,
   reviewCount: 92,
-  reviewsUrl: 'https://share.google/EMp0PoIZBpaH9lzEK',
+  reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Toldos+Benalsol&query_place_id=ChIJjzHd0kL9cg0RCHbuwXqgc1U',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Toldos+Benalsol+C.+Almu%C3%B1%C3%A9car+90+Benalm%C3%A1dena',
   mapEmbed: 'https://www.google.com/maps?q=Toldos+Benalsol,+C.+Almu%C3%B1%C3%A9car+90,+29630+Benalm%C3%A1dena&output=embed',
 }
@@ -17,13 +17,16 @@ export const BUSINESS = {
    La clave debe restringirse por referente HTTP al dominio de la web. */
 export const GOOGLE = {
   apiKey: import.meta.env.VITE_GOOGLE_MAPS_KEY || '',
-  placeId: import.meta.env.VITE_GOOGLE_PLACE_ID || '',
+  placeId: import.meta.env.VITE_GOOGLE_PLACE_ID || 'ChIJjzHd0kL9cg0RCHbuwXqgc1U', // Toldos Benalsol
 }
 
 /* Reseñas fijas: copia aquí las reseñas reales de Google Maps (texto literal, nombre tal como aparece).
    Se muestran si no hay clave de Google configurada. Ejemplo:
    { name: 'María G.', rating: 5, when: 'hace 2 meses', text: '…' }, */
-export const REVIEWS = []
+export const REVIEWS = [
+  { name: 'Cliente', rating: 5, text: 'Puntualidad y eficiencia y buena calidad de los productos instalados.' },
+  { name: 'Cliente', rating: 5, text: 'Producto de calidad e increíble la atención postventa.' },
+]
 
 /* Precios orientativos en € IVA no incluido. [mín, máx] por m². */
 export const PRODUCTS = [
