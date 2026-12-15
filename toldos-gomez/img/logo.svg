@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-label="Toldos Gómez">
+  <!-- cúpula del toldo -->
+  <path d="M18 80 C18 32 52 8 88 8 C124 8 152 32 152 80 Z" fill="#8a3436"/>
+  <!-- faldón festoneado -->
+  <g fill="#8a3436">
+    <path d="M14 118h28a14 14 0 0 1-28 0Z"/>
+    <path d="M44 118h28a14 14 0 0 1-28 0Z"/>
+    <path d="M74 118h28a14 14 0 0 1-28 0Z"/>
+    <path d="M104 118h28a14 14 0 0 1-28 0Z"/>
+    <path d="M134 118h28a14 14 0 0 1-28 0Z"/>
+    <path d="M164 118h28a14 14 0 0 1-28 0Z"/>
+  </g>
+  <text x="212" y="76" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="15" letter-spacing="2" fill="#2f4592">TOLDOS</text>
+  <text x="110" y="113" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="44" letter-spacing="1" fill="#2f4592" stroke="#fbf8f2" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GOMEZ</text>
+</svg>
