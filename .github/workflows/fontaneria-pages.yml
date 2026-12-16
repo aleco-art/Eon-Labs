@@ -1,9 +1,9 @@
-name: Deploy Fontanería Álvarez + Toldos Fernando Nieto to GitHub Pages
+name: Deploy client sites to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ['fontaneria-alvarez/**', 'toldos-fernando-nieto/**', 'soluciones-victoria/**', 'toldos-benalsol/**', 'salvador-bravo/**', '.github/workflows/fontaneria-pages.yml']
+    paths: ['fontaneria-alvarez/**', 'toldos-fernando-nieto/**', 'soluciones-victoria/**', 'toldos-benalsol/**', 'salvador-bravo/**', 'electricista-cea/**', '.github/workflows/fontaneria-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -53,6 +53,8 @@ jobs:
           cp -r toldos-benalsol/dist/. _site/benalsol/
           mkdir _site/salvador-bravo
           cp -r salvador-bravo/. _site/salvador-bravo/
+          mkdir _site/electricista-cea
+          cp -r electricista-cea/. _site/electricista-cea/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
