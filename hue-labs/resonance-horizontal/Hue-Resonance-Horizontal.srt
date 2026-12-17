@@ -35,147 +35,189 @@ to explain, not just what to say,
 understanding could arrive up to 50× faster.
 
 9
-00:00:30,444 --> 00:00:31,931
-Here's what that looks like.
+00:00:30,444 --> 00:00:33,229
+Today's assistants already offer analogies,
 
 10
-00:00:33,281 --> 00:00:34,811
-One: show the mechanism.
+00:00:33,079 --> 00:00:36,415
+and the occasional diagram.
+Here's what comes next.
 
 11
-00:00:35,161 --> 00:00:38,002
-As text, the Fourier
-transform is an integral.
+00:00:37,765 --> 00:00:40,097
+One: make the AI-isms disappear.
 
 12
-00:00:38,352 --> 00:00:40,149
-As a picture, it's simple:
+00:00:40,547 --> 00:00:44,041
+“Great question!” “Let's dive
+in!” “It's important to note…”
 
 13
-00:00:39,999 --> 00:00:44,014
-any complex signal is just a
-few pure waves, added together.
+00:00:44,391 --> 00:00:47,658
+Filler that tells you a machine
+wrote it, and buries the point.
 
 14
-00:00:46,564 --> 00:00:48,577
-Two: change the representation.
+00:00:48,108 --> 00:00:52,911
+Strip it away, and what's left sounds like
+a person who actually knows the subject.
 
 15
-00:00:48,927 --> 00:00:51,702
-A screening test is about 90% accurate.
+00:00:55,461 --> 00:00:57,155
+Two: make the math visible.
 
 16
-00:00:51,552 --> 00:00:54,528
-You test positive. Are you probably sick?
+00:00:57,505 --> 00:01:02,070
+Why does time slow down when you move
+fast? Most answers hand you this formula.
 
 17
-00:00:54,978 --> 00:00:59,534
-Picture a thousand people. Ten are
-sick, and nine of them test positive.
+00:01:02,520 --> 00:01:06,305
+Instead, watch a clock made of
+light, bouncing between two mirrors.
 
 18
-00:00:59,784 --> 00:01:02,643
-But eighty-nine healthy
-people test positive too.
+00:01:06,655 --> 00:01:10,829
+When the clock moves, the light has
+to travel a longer, diagonal path.
 
 19
-00:01:03,093 --> 00:01:05,610
-So your real chance is about one in ten.
+00:01:11,079 --> 00:01:14,322
+Light can't go any faster,
+so every tick takes longer.
 
 20
-00:01:06,160 --> 00:01:11,979
-When doctors learned to see it this way,
-correct answers jumped from 21% to 87%.
+00:01:14,872 --> 00:01:17,438
+And the formula falls
+right out of the triangle.
 
 21
-00:01:13,929 --> 00:01:16,581
-Three: build the bridge
-from what they already know.
+00:01:20,188 --> 00:01:22,414
+Three: explain code by running it.
 
 22
-00:01:16,931 --> 00:01:18,756
-How does a neural network learn?
+00:01:22,764 --> 00:01:26,723
+This single line is hard to read.
+So don't read it. Watch it work.
 
 23
-00:01:19,206 --> 00:01:23,588
-For a hiker, it's walking downhill
-in fog, one careful step at a time.
+00:01:26,973 --> 00:01:31,113
+Take the first number. Smaller
+ones go left. Bigger ones go right.
 
 24
-00:01:23,838 --> 00:01:26,467
-For a chef: taste, adjust, taste again.
+00:01:31,363 --> 00:01:34,439
+Repeat on each side, until
+every piece is in order.
 
 25
-00:01:26,817 --> 00:01:28,802
-Same truth. A different door in.
+00:01:34,889 --> 00:01:38,520
+That's quicksort, and every step
+stays linked to the code that does it.
 
 26
-00:01:30,552 --> 00:01:32,065
-Four: let them touch it.
+00:01:40,870 --> 00:01:43,014
+Four: deconstruct the phenomenon.
 
 27
-00:01:32,415 --> 00:01:37,221
-Why does a growth rate of 1.1
-matter so much more than 0.9?
+00:01:43,364 --> 00:01:44,729
+Why is the sky blue?
 
 28
-00:01:37,571 --> 00:01:40,695
-Words struggle. Drag a slider,
-and you feel the cliff.
+00:01:45,079 --> 00:01:46,857
+Sunlight carries every color.
 
 29
-00:01:43,045 --> 00:01:44,469
-Five: close the loop.
+00:01:47,107 --> 00:01:50,935
+Air molecules scatter blue light
+about five times more than red.
 
 30
-00:01:44,719 --> 00:01:46,644
-Great teachers check what landed.
+00:01:51,185 --> 00:01:55,538
+So blue bounces across the whole sky,
+and reaches you from every direction.
 
 31
-00:01:48,094 --> 00:01:51,341
-AI can ask one question,
-spot the misconception,
+00:01:56,088 --> 00:01:58,513
+At sunset, light crosses far more air.
 
 32
-00:01:51,191 --> 00:01:53,663
-and explain again from a new angle.
+00:01:58,363 --> 00:02:01,625
+The blue is scattered away,
+and red is what's left.
 
 33
-00:01:57,313 --> 00:02:01,491
-Structure. Representation.
-Analogy. Interaction. Feedback.
+00:02:04,175 --> 00:02:06,437
+Five: fit the mind, not the average.
 
 34
-00:02:01,841 --> 00:02:04,507
+00:02:06,787 --> 00:02:08,456
+One idea: entropy.
+
+35
+00:02:08,806 --> 00:02:12,737
+For a 10-year-old, it's a bedroom
+that gets messy on its own,
+
+36
+00:02:12,587 --> 00:02:14,286
+but never tidies itself.
+
+37
+00:02:14,536 --> 00:02:17,328
+For a physicist, it's
+a count of microstates.
+
+38
+00:02:17,578 --> 00:02:21,730
+For someone with ADHD, it's
+three short steps, one at a time.
+
+39
+00:02:22,180 --> 00:02:24,765
+Same truth, shaped to the
+person in front of it.
+
+40
+00:02:27,615 --> 00:02:30,717
+A human voice. Visible math. Living code.
+
+41
+00:02:30,567 --> 00:02:35,180
+Deconstructed phenomena. And
+explanations that fit each mind.
+
+42
+00:02:35,530 --> 00:02:38,196
 Together, they turn
 dissonance into resonance.
 
-35
-00:02:06,557 --> 00:02:09,650
+43
+00:02:40,246 --> 00:02:43,339
 A patient who truly
 understands their diagnosis.
 
-36
-00:02:09,850 --> 00:02:13,202
+44
+00:02:43,539 --> 00:02:46,890
 A student who sees calculus,
 instead of memorizing it.
 
-37
-00:02:13,402 --> 00:02:17,335
+45
+00:02:47,090 --> 00:02:51,024
 An engineer who grasps a million-line
 codebase in an afternoon.
 
-38
-00:02:17,535 --> 00:02:20,112
+46
+00:02:51,224 --> 00:02:53,800
 A team that sees the risk before it decides.
 
-39
-00:02:21,962 --> 00:02:25,264
+47
+00:02:55,650 --> 00:02:58,952
 At Hue Labs, we research
 how AI can communicate,
 
-40
-00:02:25,314 --> 00:02:28,801
+48
+00:02:59,002 --> 00:03:02,490
 not just correctly, but in
 ways people truly understand.
 

@@ -3,7 +3,7 @@
 - Places every narration clip at its timeline position.
 - Synthesizes a soft ambient pad (D major colours) with a little reverb,
   brighter once the video reaches "resonance", ducked under the voice.
-- Adds soft UI clicks where the on-screen cursor presses.
+- Adds soft UI ticks as each AI-ism tag pops in (example 01).
 - Writes mix.wav (48 kHz stereo) and subs.srt.
 
 Usage: python audio.py <vo_dir> <out_dir>
@@ -100,7 +100,7 @@ for m in [38, 50, 57, 61, 64, 69, 73]:
 
 # gentle plucks (thinking texture) through the examples
 pl = np.zeros(N)
-p0, p1 = scene["fourier"]["start"] + 0.5, scene["close"]["end"] - 1.0
+p0, p1 = scene["voice"]["start"] + 0.5, scene["close"]["end"] - 1.0
 step = 60 / 80 * 2  # every half bar at 80 bpm
 k = 0
 for s in np.arange(p0, p1, step):
@@ -136,17 +136,17 @@ for i in range(0, N, 32):  # control rate
     duck[i:i + 32] = g
 music *= (1 - 0.45 * duck)[:, None]
 
-# soft UI clicks where the cursor presses
+# soft UI ticks as each AI-ism tag pops in (times mirror SCENES.voice)
 def click(at, amp=0.35):
     a = int(at * SR); L = int(0.05 * SR)
     tt3 = np.arange(L) / SR
     c = (np.sin(2 * np.pi * 2300 * tt3) * np.exp(-tt3 / 0.006) + 0.6 * rng.standard_normal(L) * np.exp(-tt3 / 0.002))
     return a, c * amp
 clicks = np.zeros(N)
-lp, ex = scene["loop"], scene["explore"]
-for at in [lp["start"] + lp["cues"]["l2"]["start"] + 2.55,
-           ex["start"] + ex["cues"]["e3"]["start"] + 1.0]:
-    a, c = click(at)
+vs = scene["voice"]; ph2 = vs["cues"]["v2"]["ph"]; v3 = vs["cues"]["v3"]["start"]
+tag_times = [ph2[0], ph2[1], ph2[2], v3 + 0.25, v3 + 0.75, v3 + 1.25, v3 + 1.75]
+for at in tag_times:
+    a, c = click(vs["start"] + at, 0.2)
     clicks[a:a + len(c)] += c
 clicks = sosfilt(butter(2, [900, 7000], "band", fs=SR, output="sos"), clicks)
 

@@ -56,7 +56,7 @@
    "chapter": 1,
    "label": "THE CHANNEL",
    "start": 15.811,
-   "end": 32.781,
+   "end": 37.265,
    "cues": {
     "c1": {
      "start": 0.6,
@@ -91,214 +91,276 @@
     },
     "h3": {
      "start": 14.633,
-     "end": 15.97,
+     "end": 20.455,
      "ph": [
-      14.653
+      14.653,
+      17.373,
+      19.313
      ]
     }
    }
   },
   {
-   "id": "fourier",
+   "id": "voice",
    "chapter": 2,
-   "label": "EXAMPLE 01 \u00b7 STRUCTURE",
-   "start": 32.781,
-   "end": 46.064,
+   "label": "EXAMPLE 01 \u00b7 HUMAN VOICE",
+   "start": 37.265,
+   "end": 54.961,
    "cues": {
-    "f1": {
+    "v1": {
      "start": 0.5,
-     "end": 1.88,
+     "end": 2.681,
      "ph": [
-      0.52
+      0.52,
+      0.96
      ]
     },
-    "f2": {
-     "start": 2.38,
-     "end": 5.071,
+    "v2": {
+     "start": 3.281,
+     "end": 6.625,
      "ph": [
-      2.4,
-      3.14
+      3.301,
+      4.281,
+      5.401
      ]
     },
-    "f3": {
-     "start": 5.571,
-     "end": 11.083,
+    "v3": {
+     "start": 7.125,
+     "end": 10.242,
      "ph": [
-      5.591,
-      6.491,
-      7.491,
-      10.291
+      7.145,
+      9.205
+     ]
+    },
+    "v4": {
+     "start": 10.842,
+     "end": 15.495,
+     "ph": [
+      10.862,
+      12.002,
+      13.882
      ]
     }
    }
   },
   {
-   "id": "bayes",
+   "id": "physics",
    "chapter": 3,
-   "label": "EXAMPLE 02 \u00b7 REPRESENTATION",
-   "start": 46.064,
-   "end": 73.429,
+   "label": "EXAMPLE 02 \u00b7 VISIBLE MATH",
+   "start": 54.961,
+   "end": 79.688,
    "cues": {
-    "b1": {
+    "p1": {
      "start": 0.5,
-     "end": 2.363,
+     "end": 2.045,
      "ph": [
-      0.52,
-      1.02
+      0.52
      ]
     },
-    "b2": {
-     "start": 2.863,
-     "end": 8.314,
+    "p2": {
+     "start": 2.545,
+     "end": 6.96,
      "ph": [
-      2.883,
-      5.823,
-      7.223
+      2.565,
+      5.145
      ]
     },
-    "b3": {
-     "start": 8.914,
-     "end": 13.32,
+    "p3": {
+     "start": 7.56,
+     "end": 11.195,
      "ph": [
-      8.934,
-      10.714,
-      11.634
+      7.58,
+      9.74
      ]
     },
-    "b4": {
-     "start": 13.72,
-     "end": 16.429,
+    "p4": {
+     "start": 11.695,
+     "end": 15.719,
      "ph": [
-      13.74
+      11.715,
+      12.955
      ]
     },
-    "b5": {
-     "start": 17.029,
-     "end": 19.396,
+    "p5": {
+     "start": 16.119,
+     "end": 19.211,
      "ph": [
-      17.049,
-      18.229
+      16.139,
+      17.739
      ]
     },
-    "b6": {
-     "start": 20.096,
-     "end": 25.766,
+    "p6": {
+     "start": 19.911,
+     "end": 22.327,
      "ph": [
-      20.116,
-      22.336
+      19.931
      ]
     }
    }
   },
   {
-   "id": "analogy",
+   "id": "code",
    "chapter": 4,
-   "label": "EXAMPLE 03 \u00b7 ANALOGY",
-   "start": 73.429,
-   "end": 90.052,
+   "label": "EXAMPLE 03 \u00b7 LIVING CODE",
+   "start": 79.688,
+   "end": 100.37,
    "cues": {
-    "a1": {
+    "k1": {
      "start": 0.5,
-     "end": 3.002,
+     "end": 2.576,
      "ph": [
       0.52,
-      1.12
+      1.04
      ]
     },
-    "a2": {
-     "start": 3.502,
-     "end": 5.177,
+    "k2": {
+     "start": 3.076,
+     "end": 6.885,
      "ph": [
-      3.522
+      3.096,
+      5.096,
+      6.136
      ]
     },
-    "a3": {
-     "start": 5.777,
-     "end": 10.009,
+    "k3": {
+     "start": 7.285,
+     "end": 11.275,
      "ph": [
-      5.797,
-      6.717,
-      8.477
+      7.305,
+      8.445,
+      10.105
      ]
     },
-    "a4": {
-     "start": 10.409,
-     "end": 12.887,
+    "k4": {
+     "start": 11.675,
+     "end": 14.601,
      "ph": [
-      10.429,
-      11.269
+      11.695,
+      13.075
      ]
     },
-    "a5": {
-     "start": 13.387,
-     "end": 15.223,
+    "k5": {
+     "start": 15.201,
+     "end": 18.682,
      "ph": [
-      13.407,
-      14.307
+      15.221,
+      16.181
      ]
     }
    }
   },
   {
-   "id": "explore",
+   "id": "sky",
    "chapter": 5,
-   "label": "EXAMPLE 04 \u00b7 INTERACTION",
-   "start": 90.052,
-   "end": 102.545,
+   "label": "EXAMPLE 04 \u00b7 DECONSTRUCTION",
+   "start": 100.37,
+   "end": 123.675,
    "cues": {
-    "e1": {
+    "s1": {
      "start": 0.5,
-     "end": 1.863,
+     "end": 2.493,
      "ph": [
-      0.52
+      0.52,
+      1.14
      ]
     },
-    "e2": {
-     "start": 2.363,
-     "end": 7.019,
+    "s2": {
+     "start": 2.993,
+     "end": 4.208,
      "ph": [
-      2.383,
-      5.123
+      3.013
      ]
     },
-    "e3": {
-     "start": 7.519,
-     "end": 10.493,
+    "s3": {
+     "start": 4.708,
+     "end": 6.336,
      "ph": [
-      7.539,
-      8.679
+      4.728
+     ]
+    },
+    "s4": {
+     "start": 6.736,
+     "end": 10.415,
+     "ph": [
+      6.756,
+      8.716
+     ]
+    },
+    "s5": {
+     "start": 10.815,
+     "end": 15.018,
+     "ph": [
+      10.835,
+      13.335
+     ]
+    },
+    "s6": {
+     "start": 15.718,
+     "end": 21.104,
+     "ph": [
+      15.738,
+      16.518,
+      18.458,
+      19.818
      ]
     }
    }
   },
   {
-   "id": "loop",
+   "id": "minds",
    "chapter": 6,
-   "label": "EXAMPLE 05 \u00b7 FEEDBACK",
-   "start": 102.545,
-   "end": 116.713,
+   "label": "EXAMPLE 05 \u00b7 MIND-FIT",
+   "start": 123.675,
+   "end": 147.015,
    "cues": {
-    "l1": {
+    "n1": {
      "start": 0.5,
-     "end": 1.774,
+     "end": 2.612,
      "ph": [
-      0.52
+      0.52,
+      1.14
      ]
     },
-    "l2": {
-     "start": 2.174,
-     "end": 3.949,
+    "n2": {
+     "start": 3.112,
+     "end": 4.631,
      "ph": [
-      2.194
+      3.132,
+      4.092
      ]
     },
-    "l3": {
-     "start": 5.549,
-     "end": 10.968,
+    "n3": {
+     "start": 5.131,
+     "end": 10.461,
      "ph": [
-      5.569,
-      7.589,
-      9.189
+      5.151,
+      6.591,
+      9.011
+     ]
+    },
+    "n4": {
+     "start": 10.861,
+     "end": 13.503,
+     "ph": [
+      10.881,
+      12.041
+     ]
+    },
+    "n5": {
+     "start": 13.903,
+     "end": 17.905,
+     "ph": [
+      13.923,
+      15.523,
+      17.003
+     ]
+    },
+    "n6": {
+     "start": 18.505,
+     "end": 20.94,
+     "ph": [
+      18.525,
+      19.465
      ]
     }
    }
@@ -307,25 +369,26 @@
    "id": "resonance",
    "chapter": 7,
    "label": "CONCEPTUAL MODEL",
-   "start": 116.713,
-   "end": 125.957,
+   "start": 147.015,
+   "end": 159.646,
    "cues": {
     "r1": {
      "start": 0.6,
-     "end": 4.628,
+     "end": 8.015,
      "ph": [
       0.62,
-      2.48,
-      3.26,
-      4.06
+      1.76,
+      2.86,
+      4.08,
+      5.82
      ]
     },
     "r2": {
-     "start": 5.128,
-     "end": 7.644,
+     "start": 8.515,
+     "end": 11.031,
      "ph": [
-      5.148,
-      5.848
+      8.535,
+      9.235
      ]
     }
    }
@@ -334,8 +397,8 @@
    "id": "impact",
    "chapter": 7,
    "label": "POTENTIAL IMPACT",
-   "start": 125.957,
-   "end": 141.362,
+   "start": 159.646,
+   "end": 175.05,
    "cues": {
     "m1": {
      "start": 0.6,
@@ -374,8 +437,8 @@
    "id": "close",
    "chapter": 7,
    "label": "HUE LABS",
-   "start": 141.362,
-   "end": 150.051,
+   "start": 175.05,
+   "end": 183.74,
    "cues": {
     "x1": {
      "start": 0.6,
@@ -399,8 +462,8 @@
    "id": "logo",
    "chapter": 7,
    "label": "",
-   "start": 150.051,
-   "end": 154.651,
+   "start": 183.74,
+   "end": 188.34,
    "cues": {}
   }
  ],
@@ -473,234 +536,290 @@
    "id": "h3",
    "scene": "channel",
    "start": 30.444,
-   "end": 31.781,
-   "sub": "Here's what that looks like.",
+   "end": 36.265,
+   "sub": "Today's assistants already offer analogies, and the occasional diagram. Here's what comes next.",
    "wav": "h3.wav"
   },
   {
-   "id": "f1",
-   "scene": "fourier",
-   "start": 33.281,
-   "end": 34.661,
-   "sub": "One: show the mechanism.",
-   "wav": "f1.wav"
+   "id": "v1",
+   "scene": "voice",
+   "start": 37.765,
+   "end": 39.947,
+   "sub": "One: make the AI-isms disappear.",
+   "wav": "v1.wav"
   },
   {
-   "id": "f2",
-   "scene": "fourier",
-   "start": 35.161,
-   "end": 37.852,
-   "sub": "As text, the Fourier transform is an integral.",
-   "wav": "f2.wav"
+   "id": "v2",
+   "scene": "voice",
+   "start": 40.547,
+   "end": 43.891,
+   "sub": "\u201cGreat question!\u201d \u201cLet's dive in!\u201d \u201cIt's important to note\u2026\u201d",
+   "wav": "v2.wav"
   },
   {
-   "id": "f3",
-   "scene": "fourier",
-   "start": 38.352,
-   "end": 43.864,
-   "sub": "As a picture, it's simple: any complex signal is just a few pure waves, added together.",
-   "wav": "f3.wav"
+   "id": "v3",
+   "scene": "voice",
+   "start": 44.391,
+   "end": 47.508,
+   "sub": "Filler that tells you a machine wrote it, and buries the point.",
+   "wav": "v3.wav"
   },
   {
-   "id": "b1",
-   "scene": "bayes",
-   "start": 46.564,
-   "end": 48.427,
-   "sub": "Two: change the representation.",
-   "wav": "b1.wav"
+   "id": "v4",
+   "scene": "voice",
+   "start": 48.108,
+   "end": 52.761,
+   "sub": "Strip it away, and what's left sounds like a person who actually knows the subject.",
+   "wav": "v4.wav"
   },
   {
-   "id": "b2",
-   "scene": "bayes",
-   "start": 48.927,
-   "end": 54.378,
-   "sub": "A screening test is about 90% accurate. You test positive. Are you probably sick?",
-   "wav": "b2.wav"
+   "id": "p1",
+   "scene": "physics",
+   "start": 55.461,
+   "end": 57.005,
+   "sub": "Two: make the math visible.",
+   "wav": "p1.wav"
   },
   {
-   "id": "b3",
-   "scene": "bayes",
-   "start": 54.978,
-   "end": 59.384,
-   "sub": "Picture a thousand people. Ten are sick, and nine of them test positive.",
-   "wav": "b3.wav"
+   "id": "p2",
+   "scene": "physics",
+   "start": 57.505,
+   "end": 61.92,
+   "sub": "Why does time slow down when you move fast? Most answers hand you this formula.",
+   "wav": "p2.wav"
   },
   {
-   "id": "b4",
-   "scene": "bayes",
-   "start": 59.784,
-   "end": 62.493,
-   "sub": "But eighty-nine healthy people test positive too.",
-   "wav": "b4.wav"
+   "id": "p3",
+   "scene": "physics",
+   "start": 62.52,
+   "end": 66.155,
+   "sub": "Instead, watch a clock made of light, bouncing between two mirrors.",
+   "wav": "p3.wav"
   },
   {
-   "id": "b5",
-   "scene": "bayes",
-   "start": 63.093,
-   "end": 65.46,
-   "sub": "So your real chance is about one in ten.",
-   "wav": "b5.wav"
+   "id": "p4",
+   "scene": "physics",
+   "start": 66.655,
+   "end": 70.679,
+   "sub": "When the clock moves, the light has to travel a longer, diagonal path.",
+   "wav": "p4.wav"
   },
   {
-   "id": "b6",
-   "scene": "bayes",
-   "start": 66.16,
-   "end": 71.829,
-   "sub": "When doctors learned to see it this way, correct answers jumped from 21% to 87%.",
-   "wav": "b6.wav"
+   "id": "p5",
+   "scene": "physics",
+   "start": 71.079,
+   "end": 74.172,
+   "sub": "Light can't go any faster, so every tick takes longer.",
+   "wav": "p5.wav"
   },
   {
-   "id": "a1",
-   "scene": "analogy",
-   "start": 73.929,
-   "end": 76.431,
-   "sub": "Three: build the bridge from what they already know.",
-   "wav": "a1.wav"
+   "id": "p6",
+   "scene": "physics",
+   "start": 74.872,
+   "end": 77.288,
+   "sub": "And the formula falls right out of the triangle.",
+   "wav": "p6.wav"
   },
   {
-   "id": "a2",
-   "scene": "analogy",
-   "start": 76.931,
-   "end": 78.606,
-   "sub": "How does a neural network learn?",
-   "wav": "a2.wav"
+   "id": "k1",
+   "scene": "code",
+   "start": 80.188,
+   "end": 82.264,
+   "sub": "Three: explain code by running it.",
+   "wav": "k1.wav"
   },
   {
-   "id": "a3",
-   "scene": "analogy",
-   "start": 79.206,
-   "end": 83.438,
-   "sub": "For a hiker, it's walking downhill in fog, one careful step at a time.",
-   "wav": "a3.wav"
+   "id": "k2",
+   "scene": "code",
+   "start": 82.764,
+   "end": 86.573,
+   "sub": "This single line is hard to read. So don't read it. Watch it work.",
+   "wav": "k2.wav"
   },
   {
-   "id": "a4",
-   "scene": "analogy",
-   "start": 83.838,
-   "end": 86.317,
-   "sub": "For a chef: taste, adjust, taste again.",
-   "wav": "a4.wav"
+   "id": "k3",
+   "scene": "code",
+   "start": 86.973,
+   "end": 90.963,
+   "sub": "Take the first number. Smaller ones go left. Bigger ones go right.",
+   "wav": "k3.wav"
   },
   {
-   "id": "a5",
-   "scene": "analogy",
-   "start": 86.817,
-   "end": 88.652,
-   "sub": "Same truth. A different door in.",
-   "wav": "a5.wav"
+   "id": "k4",
+   "scene": "code",
+   "start": 91.363,
+   "end": 94.289,
+   "sub": "Repeat on each side, until every piece is in order.",
+   "wav": "k4.wav"
   },
   {
-   "id": "e1",
-   "scene": "explore",
-   "start": 90.552,
-   "end": 91.915,
-   "sub": "Four: let them touch it.",
-   "wav": "e1.wav"
+   "id": "k5",
+   "scene": "code",
+   "start": 94.889,
+   "end": 98.37,
+   "sub": "That's quicksort, and every step stays linked to the code that does it.",
+   "wav": "k5.wav"
   },
   {
-   "id": "e2",
-   "scene": "explore",
-   "start": 92.415,
-   "end": 97.071,
-   "sub": "Why does a growth rate of 1.1 matter so much more than 0.9?",
-   "wav": "e2.wav"
+   "id": "s1",
+   "scene": "sky",
+   "start": 100.87,
+   "end": 102.864,
+   "sub": "Four: deconstruct the phenomenon.",
+   "wav": "s1.wav"
   },
   {
-   "id": "e3",
-   "scene": "explore",
-   "start": 97.571,
-   "end": 100.545,
-   "sub": "Words struggle. Drag a slider, and you feel the cliff.",
-   "wav": "e3.wav"
+   "id": "s2",
+   "scene": "sky",
+   "start": 103.364,
+   "end": 104.579,
+   "sub": "Why is the sky blue?",
+   "wav": "s2.wav"
   },
   {
-   "id": "l1",
-   "scene": "loop",
-   "start": 103.045,
-   "end": 104.319,
-   "sub": "Five: close the loop.",
-   "wav": "l1.wav"
+   "id": "s3",
+   "scene": "sky",
+   "start": 105.079,
+   "end": 106.707,
+   "sub": "Sunlight carries every color.",
+   "wav": "s3.wav"
   },
   {
-   "id": "l2",
-   "scene": "loop",
-   "start": 104.719,
-   "end": 106.494,
-   "sub": "Great teachers check what landed.",
-   "wav": "l2.wav"
+   "id": "s4",
+   "scene": "sky",
+   "start": 107.107,
+   "end": 110.785,
+   "sub": "Air molecules scatter blue light about five times more than red.",
+   "wav": "s4.wav"
   },
   {
-   "id": "l3",
-   "scene": "loop",
-   "start": 108.094,
-   "end": 113.513,
-   "sub": "AI can ask one question, spot the misconception, and explain again from a new angle.",
-   "wav": "l3.wav"
+   "id": "s5",
+   "scene": "sky",
+   "start": 111.185,
+   "end": 115.388,
+   "sub": "So blue bounces across the whole sky, and reaches you from every direction.",
+   "wav": "s5.wav"
+  },
+  {
+   "id": "s6",
+   "scene": "sky",
+   "start": 116.088,
+   "end": 121.475,
+   "sub": "At sunset, light crosses far more air. The blue is scattered away, and red is what's left.",
+   "wav": "s6.wav"
+  },
+  {
+   "id": "n1",
+   "scene": "minds",
+   "start": 124.175,
+   "end": 126.287,
+   "sub": "Five: fit the mind, not the average.",
+   "wav": "n1.wav"
+  },
+  {
+   "id": "n2",
+   "scene": "minds",
+   "start": 126.787,
+   "end": 128.306,
+   "sub": "One idea: entropy.",
+   "wav": "n2.wav"
+  },
+  {
+   "id": "n3",
+   "scene": "minds",
+   "start": 128.806,
+   "end": 134.136,
+   "sub": "For a 10-year-old, it's a bedroom that gets messy on its own, but never tidies itself.",
+   "wav": "n3.wav"
+  },
+  {
+   "id": "n4",
+   "scene": "minds",
+   "start": 134.536,
+   "end": 137.178,
+   "sub": "For a physicist, it's a count of microstates.",
+   "wav": "n4.wav"
+  },
+  {
+   "id": "n5",
+   "scene": "minds",
+   "start": 137.578,
+   "end": 141.58,
+   "sub": "For someone with ADHD, it's three short steps, one at a time.",
+   "wav": "n5.wav"
+  },
+  {
+   "id": "n6",
+   "scene": "minds",
+   "start": 142.18,
+   "end": 144.615,
+   "sub": "Same truth, shaped to the person in front of it.",
+   "wav": "n6.wav"
   },
   {
    "id": "r1",
    "scene": "resonance",
-   "start": 117.313,
-   "end": 121.341,
-   "sub": "Structure. Representation. Analogy. Interaction. Feedback.",
+   "start": 147.615,
+   "end": 155.03,
+   "sub": "A human voice. Visible math. Living code. Deconstructed phenomena. And explanations that fit each mind.",
    "wav": "r1.wav"
   },
   {
    "id": "r2",
    "scene": "resonance",
-   "start": 121.841,
-   "end": 124.357,
+   "start": 155.53,
+   "end": 158.046,
    "sub": "Together, they turn dissonance into resonance.",
    "wav": "r2.wav"
   },
   {
    "id": "m1",
    "scene": "impact",
-   "start": 126.557,
-   "end": 129.5,
+   "start": 160.246,
+   "end": 163.189,
    "sub": "A patient who truly understands their diagnosis.",
    "wav": "m1.wav"
   },
   {
    "id": "m2",
    "scene": "impact",
-   "start": 129.85,
-   "end": 133.052,
+   "start": 163.539,
+   "end": 166.74,
    "sub": "A student who sees calculus, instead of memorizing it.",
    "wav": "m2.wav"
   },
   {
    "id": "m3",
    "scene": "impact",
-   "start": 133.402,
-   "end": 137.185,
+   "start": 167.09,
+   "end": 170.874,
    "sub": "An engineer who grasps a million-line codebase in an afternoon.",
    "wav": "m3.wav"
   },
   {
    "id": "m4",
    "scene": "impact",
-   "start": 137.535,
-   "end": 139.962,
+   "start": 171.224,
+   "end": 173.65,
    "sub": "A team that sees the risk before it decides.",
    "wav": "m4.wav"
   },
   {
    "id": "x1",
    "scene": "close",
-   "start": 141.962,
-   "end": 145.114,
+   "start": 175.65,
+   "end": 178.802,
    "sub": "At Hue Labs, we research how AI can communicate,",
    "wav": "x1.wav"
   },
   {
    "id": "x2",
    "scene": "close",
-   "start": 145.314,
-   "end": 148.651,
+   "start": 179.002,
+   "end": 182.34,
    "sub": "not just correctly, but in ways people truly understand.",
    "wav": "x2.wav"
   }
  ],
- "duration": 154.651
+ "duration": 188.34
 }

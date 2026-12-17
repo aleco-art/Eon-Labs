@@ -75,168 +75,210 @@
     },
     {
      "id": "h3",
-     "say": "Here's what that looks like.",
-     "sub": "Here's what that looks like."
+     "say": "Today's assistants already offer analogies, and the occasional diagram. Here's what comes next.",
+     "sub": "Today's assistants already offer analogies, and the occasional diagram. Here's what comes next."
     }
    ]
   },
   {
-   "id": "fourier",
+   "id": "voice",
    "chapter": 2,
-   "label": "EXAMPLE 01 · STRUCTURE",
+   "label": "EXAMPLE 01 · HUMAN VOICE",
    "lead": 0.5,
    "tail": 2.2,
    "lines": [
     {
-     "id": "f1",
-     "say": "One. Show the mechanism.",
-     "sub": "One: show the mechanism.",
+     "id": "v1",
+     "say": "One. Make the AI-isms disappear.",
+     "sub": "One: make the AI-isms disappear.",
+     "gap": 0.6
+    },
+    {
+     "id": "v2",
+     "say": "Great question! ... Let's dive in! ... It's important to note...",
+     "sub": "“Great question!” “Let's dive in!” “It's important to note…”",
      "gap": 0.5
     },
     {
-     "id": "f2",
-     "say": "As text, the Fourier transform is an integral.",
-     "sub": "As text, the Fourier transform is an integral.",
-     "gap": 0.5
+     "id": "v3",
+     "say": "Filler that tells you a machine wrote it, and buries the point.",
+     "sub": "Filler that tells you a machine wrote it, and buries the point.",
+     "gap": 0.6
     },
     {
-     "id": "f3",
-     "say": "As a picture, it's simple. Any complex signal is just a few pure waves, added together.",
-     "sub": "As a picture, it's simple: any complex signal is just a few pure waves, added together."
+     "id": "v4",
+     "say": "Strip it away, and what's left sounds like a person who actually knows the subject.",
+     "sub": "Strip it away, and what's left sounds like a person who actually knows the subject."
     }
    ]
   },
   {
-   "id": "bayes",
+   "id": "physics",
    "chapter": 3,
-   "label": "EXAMPLE 02 · REPRESENTATION",
+   "label": "EXAMPLE 02 · VISIBLE MATH",
    "lead": 0.5,
-   "tail": 1.6,
+   "tail": 2.4,
    "lines": [
     {
-     "id": "b1",
-     "say": "Two. Change the representation.",
-     "sub": "Two: change the representation.",
+     "id": "p1",
+     "say": "Two. Make the math visible.",
+     "sub": "Two: make the math visible.",
      "gap": 0.5
     },
     {
-     "id": "b2",
-     "say": "A screening test is about ninety percent accurate. You test positive. Are you probably sick?",
-     "sub": "A screening test is about 90% accurate. You test positive. Are you probably sick?",
+     "id": "p2",
+     "say": "Why does time slow down when you move fast? Most answers hand you this formula.",
+     "sub": "Why does time slow down when you move fast? Most answers hand you this formula.",
      "gap": 0.6
     },
     {
-     "id": "b3",
-     "say": "Picture a thousand people. Ten are sick, and nine of them test positive.",
-     "sub": "Picture a thousand people. Ten are sick, and nine of them test positive.",
+     "id": "p3",
+     "say": "Instead, watch a clock made of light, bouncing between two mirrors.",
+     "sub": "Instead, watch a clock made of light, bouncing between two mirrors.",
+     "gap": 0.5
+    },
+    {
+     "id": "p4",
+     "say": "When the clock moves, the light has to travel a longer, diagonal path.",
+     "sub": "When the clock moves, the light has to travel a longer, diagonal path.",
      "gap": 0.4
     },
     {
-     "id": "b4",
-     "say": "But eighty-nine healthy people test positive too.",
-     "sub": "But eighty-nine healthy people test positive too.",
-     "gap": 0.6
-    },
-    {
-     "id": "b5",
-     "say": "So your real chance is about one in ten.",
-     "sub": "So your real chance is about one in ten.",
+     "id": "p5",
+     "say": "Light can't go any faster, so every tick takes longer.",
+     "sub": "Light can't go any faster, so every tick takes longer.",
      "gap": 0.7
     },
     {
-     "id": "b6",
-     "say": "When doctors learned to see it this way, correct answers jumped from twenty-one to eighty-seven percent.",
-     "sub": "When doctors learned to see it this way, correct answers jumped from 21% to 87%."
+     "id": "p6",
+     "say": "And the formula falls right out of the triangle.",
+     "sub": "And the formula falls right out of the triangle."
     }
    ]
   },
   {
-   "id": "analogy",
+   "id": "code",
    "chapter": 4,
-   "label": "EXAMPLE 03 · ANALOGY",
-   "lead": 0.5,
-   "tail": 1.4,
-   "lines": [
-    {
-     "id": "a1",
-     "say": "Three. Build the bridge from what they already know.",
-     "sub": "Three: build the bridge from what they already know.",
-     "gap": 0.5
-    },
-    {
-     "id": "a2",
-     "say": "How does a neural network learn?",
-     "sub": "How does a neural network learn?",
-     "gap": 0.6
-    },
-    {
-     "id": "a3",
-     "say": "For a hiker, it's walking downhill in fog, one careful step at a time.",
-     "sub": "For a hiker, it's walking downhill in fog, one careful step at a time.",
-     "gap": 0.4
-    },
-    {
-     "id": "a4",
-     "say": "For a chef: taste, adjust, taste again.",
-     "sub": "For a chef: taste, adjust, taste again.",
-     "gap": 0.5
-    },
-    {
-     "id": "a5",
-     "say": "Same truth. A different door in.",
-     "sub": "Same truth. A different door in."
-    }
-   ]
-  },
-  {
-   "id": "explore",
-   "chapter": 5,
-   "label": "EXAMPLE 04 · INTERACTION",
+   "label": "EXAMPLE 03 · LIVING CODE",
    "lead": 0.5,
    "tail": 2.0,
    "lines": [
     {
-     "id": "e1",
-     "say": "Four. Let them touch it.",
-     "sub": "Four: let them touch it.",
+     "id": "k1",
+     "say": "Three. Explain code by running it.",
+     "sub": "Three: explain code by running it.",
      "gap": 0.5
     },
     {
-     "id": "e2",
-     "say": "Why does a growth rate of one point one matter so much more than zero point nine?",
-     "sub": "Why does a growth rate of 1.1 matter so much more than 0.9?",
-     "gap": 0.5
+     "id": "k2",
+     "say": "This single line is hard to read. So don't read it. Watch it work.",
+     "sub": "This single line is hard to read. So don't read it. Watch it work.",
+     "gap": 0.4
     },
     {
-     "id": "e3",
-     "say": "Words struggle. Drag a slider, and you feel the cliff.",
-     "sub": "Words struggle. Drag a slider, and you feel the cliff."
+     "id": "k3",
+     "say": "Take the first number. Smaller ones go left. Bigger ones go right.",
+     "sub": "Take the first number. Smaller ones go left. Bigger ones go right.",
+     "gap": 0.4
+    },
+    {
+     "id": "k4",
+     "say": "Repeat on each side, until every piece is in order.",
+     "sub": "Repeat on each side, until every piece is in order.",
+     "gap": 0.6
+    },
+    {
+     "id": "k5",
+     "say": "That's quicksort, and every step stays linked to the code that does it.",
+     "sub": "That's quicksort, and every step stays linked to the code that does it."
     }
    ]
   },
   {
-   "id": "loop",
-   "chapter": 6,
-   "label": "EXAMPLE 05 · FEEDBACK",
+   "id": "sky",
+   "chapter": 5,
+   "label": "EXAMPLE 04 · DECONSTRUCTION",
    "lead": 0.5,
-   "tail": 3.2,
+   "tail": 2.2,
    "lines": [
     {
-     "id": "l1",
-     "say": "Five. Close the loop.",
-     "sub": "Five: close the loop.",
+     "id": "s1",
+     "say": "Four. Deconstruct the phenomenon.",
+     "sub": "Four: deconstruct the phenomenon.",
+     "gap": 0.5
+    },
+    {
+     "id": "s2",
+     "say": "Why is the sky blue?",
+     "sub": "Why is the sky blue?",
+     "gap": 0.5
+    },
+    {
+     "id": "s3",
+     "say": "Sunlight carries every color.",
+     "sub": "Sunlight carries every color.",
      "gap": 0.4
     },
     {
-     "id": "l2",
-     "say": "Great teachers check what landed.",
-     "sub": "Great teachers check what landed.",
-     "gap": 1.6
+     "id": "s4",
+     "say": "Air molecules scatter blue light about five times more than red.",
+     "sub": "Air molecules scatter blue light about five times more than red.",
+     "gap": 0.4
     },
     {
-     "id": "l3",
-     "say": "AI can ask one question, spot the misconception, and explain again from a new angle.",
-     "sub": "AI can ask one question, spot the misconception, and explain again from a new angle."
+     "id": "s5",
+     "say": "So blue bounces across the whole sky, and reaches you from every direction.",
+     "sub": "So blue bounces across the whole sky, and reaches you from every direction.",
+     "gap": 0.7
+    },
+    {
+     "id": "s6",
+     "say": "At sunset, light crosses far more air. The blue is scattered away, and red is what's left.",
+     "sub": "At sunset, light crosses far more air. The blue is scattered away, and red is what's left."
+    }
+   ]
+  },
+  {
+   "id": "minds",
+   "chapter": 6,
+   "label": "EXAMPLE 05 · MIND-FIT",
+   "lead": 0.5,
+   "tail": 2.4,
+   "lines": [
+    {
+     "id": "n1",
+     "say": "Five. Fit the mind, not the average.",
+     "sub": "Five: fit the mind, not the average.",
+     "gap": 0.5
+    },
+    {
+     "id": "n2",
+     "say": "One idea: entropy.",
+     "sub": "One idea: entropy.",
+     "gap": 0.5
+    },
+    {
+     "id": "n3",
+     "say": "For a ten-year-old, it's a bedroom that gets messy on its own, but never tidies itself.",
+     "sub": "For a 10-year-old, it's a bedroom that gets messy on its own, but never tidies itself.",
+     "gap": 0.4
+    },
+    {
+     "id": "n4",
+     "say": "For a physicist, it's a count of microstates.",
+     "sub": "For a physicist, it's a count of microstates.",
+     "gap": 0.4
+    },
+    {
+     "id": "n5",
+     "say": "For someone with ADHD, it's three short steps, one at a time.",
+     "sub": "For someone with ADHD, it's three short steps, one at a time.",
+     "gap": 0.6
+    },
+    {
+     "id": "n6",
+     "say": "Same truth, shaped to the person in front of it.",
+     "sub": "Same truth, shaped to the person in front of it."
     }
    ]
   },
@@ -249,8 +291,8 @@
    "lines": [
     {
      "id": "r1",
-     "say": "Structure. Representation. Analogy. Interaction. Feedback.",
-     "sub": "Structure. Representation. Analogy. Interaction. Feedback.",
+     "say": "A human voice. Visible math. Living code. Deconstructed phenomena. And explanations that fit each mind.",
+     "sub": "A human voice. Visible math. Living code. Deconstructed phenomena. And explanations that fit each mind.",
      "gap": 0.5
     },
     {

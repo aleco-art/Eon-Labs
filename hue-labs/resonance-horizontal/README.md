@@ -1,9 +1,9 @@
 # Hue Labs: Human × AI Resonance (horizontal, 16:9)
 
-A 2:35 explainer that extends the original vertical "Hue Resonance" teaser. It keeps
+A 3:08 explainer that extends the original vertical "Hue Resonance" teaser. It keeps
 the same look (white field, purple human network, blue AI lattice, waves, Inter + mono)
-and adds depth: five worked examples of how AI could explain complex ideas so they are
-understood much faster than with a wall of text.
+and adds depth: five worked examples of where AI explanation could go *beyond* what
+today's assistants already do (analogies, bullet points, the occasional diagram).
 
 **Deliverable:** `Hue-Resonance-Horizontal.mp4`: 1920×1080, 30 fps, H.264 + AAC, -16 LUFS,
 English soft subtitles (mov_text).
@@ -15,12 +15,12 @@ English soft subtitles (mov_text).
 | 1 | Human × AI | AI can answer anything, but an answer ≠ understanding |
 | 2 | Wall of text | A real chat answer streams in: correct, complete, not understood (0 diagrams, 0 examples, 0 checks) |
 | 3 | The channel | The bottleneck is the text channel, not intelligence. Hypothesis: adapt *how* AI explains → up to 50× faster understanding (labelled as a research target to be tested) |
-| 4 | 01 Structure | Fourier transform: an integral vs. a signal splitting into pure waves and its spectrum |
-| 5 | 02 Representation | 90%-accurate test: Bayes formula vs. 1,000 people → ≈ 1 in 10. Evidence: doctors 21% → 87% correct after learning natural frequencies (Gigerenzer et al., 2007) |
-| 6 | 03 Analogy | Gradient descent: formula vs. a learner stepping downhill in fog, with hiker / chef / musician framings |
-| 7 | 04 Interaction | Growth rate r: dragging a slider from 0.9 to 1.1 turns 0.005× into 117× after 50 steps |
-| 8 | 05 Feedback | The teaching loop: quick check → misconception spotted (base-rate neglect) → re-explained → understood |
-| 9 | Resonance | The five levers turn dissonance into resonance |
+| 4 | 01 Human voice | Make the AI-isms disappear: a typical answer to "weather vs. climate?" gets its flattery, filler, clichés, list reflex, hedge and sign-off tagged (7 found) and struck out; what is left is a 23-word answer that sounds like a person who knows the subject |
+| 5 | 02 Visible math | Time dilation: instead of handing over γ = 1/√(1 − v²/c²), a light clock at rest and one moving at 0.6c tick side by side (10 vs. 8 ticks); the light's diagonal path forms a triangle and the formula falls out of Pythagoras |
+| 6 | 03 Living code | A one-line recursive quicksort is explained by running it on [5, 2, 8, 1, 9, 3, 7]: pivot, smaller-left, bigger-right, recurse, sorted; every step is labelled with, and highlighted in, the code that does it |
+| 7 | 04 Deconstruction | Why the sky is blue, as a causal chain: sunlight carries every colour → air scatters blue ≈ 5× more than red (λ⁻⁴) → blue reaches you from every direction → at sunset light crosses ≈ 38× more air, blue is scattered away, red is left |
+| 8 | 05 Mind-fit | One idea (entropy) shaped for different minds: a 10-year-old (the messy room), a physicist (S = k_B ln Ω), ADHD-friendly (three short steps, one at a time), dyslexia-friendly (cream background, wide spacing, read aloud). Adapts to prior knowledge and attention, not to "learning styles" |
+| 9 | Resonance | Human voice, visible math, living code, deconstruction and mind-fit turn dissonance into resonance |
 | 10 | Potential impact | Medicine, education, engineering, decisions |
 | 11 | Close + logo | "Not just correct. Understood." |
 
@@ -35,7 +35,7 @@ Everything is generated from code, so it can be edited and re-rendered.
   synced to the narration cues. Open `index.html?play` (served over http) to preview.
 - `render.mjs`: renders all frames with headless Chromium (parallel workers) → H.264.
 - `audio.py`: places the narration, synthesizes the ambient pad (ducked under the voice)
-  and UI clicks, and writes the subtitles.
+  and soft UI ticks, and writes the subtitles.
 
 ### Rebuild
 
