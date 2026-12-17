@@ -1,7 +1,10 @@
 // One draw function per scene. Each receives (ctx, t, S): t is seconds since the scene
 // started, S gives narration cue times (S.c start, S.e end, S.ph phrase onsets).
-// Story: humans × AI → dissonance (the hidden gap) → three risks → resonance →
-// learning → the Hue Labs mission.
+// Story: humans × AI → dissonance (the hidden gap) → three risks → what assistants
+// already show today → the next level (see, stop, steer, approve) → learning →
+// thinking like an engineer → a human voice instead of AI-isms → the Hue Labs mission.
+// On-screen captions stay plain (one colour, no highlighted words): the video should
+// not use the AI-isms it argues against.
 
 const HUMAN = makeHuman(7, 190, 150);
 const LAT = makeLattice(5, 8, 3, 3);
@@ -38,6 +41,10 @@ function dashed(ctx, pts, color, a, lw = 1.5, dash = [5, 6]) {
 function heading(ctx, kicker, title, t, at, color = COL.blue) {
   rise(ctx, kicker, 120, 190, { size: 20, fam: 'mono', color, ls: 3 }, P(t, at, 0.7, E.o), 10);
   rise(ctx, title, 120, 252, { size: 56, weight: 600, fam: 'disp', color: COL.ink, ls: -0.5 }, P(t, at + 0.12, 0.8, E.o), 18);
+}
+// one plain line under the scene: a single colour, no highlighted words
+function caption(ctx, s, t, at, y = 952) {
+  rise(ctx, s, 960, y, { size: 38, weight: 500, fam: 'disp', color: COL.gray, align: 'center' }, P(t, at, 0.6, E.o), 10);
 }
 function lockIcon(ctx, x, y, s, color, a = 1) {
   if (a <= 0) return;
@@ -231,9 +238,7 @@ const SCENES = {
         dot(ctx, sx, y - 15, 4.5, RED, c);
       }
     });
-    const pa = P(t, a3 - 0.05, 0.6, E.o), pb = P(t, (ph3[1] ?? a3 + 1) - 0.05, 0.6, E.o);
-    rise(ctx, 'If you can’t see it,', 940, 952, { size: 46, weight: 600, fam: 'disp', color: COL.ink, align: 'right' }, pa, 10);
-    rise(ctx, 'you can’t stop it.', 960, 952, { size: 46, weight: 700, fam: 'disp', color: RED }, pb, 10);
+    caption(ctx, 'And if nobody tells you, you can’t stop it.', t, a3 - 0.05);
   },
 
   // ------------------------------------------------------------------ risk 02: direction
@@ -288,9 +293,7 @@ const SCENES = {
       txt(ctx, 'Somewhere you never', end[0] + 30, end[1] + 24, { size: 21, weight: 600, color: COL.ink });
       txt(ctx, 'asked to go', end[0] + 30, end[1] + 51, { size: 21, weight: 600, color: COL.ink });
     });
-    const pa2 = P(t, (ph3[1] ?? b3 + 1.3) + 0.6, 0.6, E.o), pb2 = P(t, (ph3[1] ?? b3 + 1.3) + 1.3, 0.6, E.o);
-    rise(ctx, 'Each step: fine.', 940, 952, { size: 46, weight: 600, fam: 'disp', color: COL.ink, align: 'right' }, pa2, 10);
-    rise(ctx, 'The direction: lost.', 960, 952, { size: 46, weight: 700, fam: 'disp', color: RED }, pb2, 10);
+    caption(ctx, 'Every step looked fine, and it still ended up somewhere else.', t, (ph3[1] ?? b3 + 1.3) + 0.6);
   },
 
   // ------------------------------------------------------------------ risk 03: control
@@ -358,25 +361,25 @@ const SCENES = {
     const cb = P(t, c3 - 0.1, 0.6, E.o);
     rise(ctx, 'APPROVED BY A HUMAN', 120, 560, { size: 16, fam: 'mono', color: COL.gray, ls: 2.5 }, cb, 8);
     rise(ctx, '0', 120, 646, { size: 84, weight: 800, fam: 'disp', color: RED }, cb, 8);
-    const pa = P(t, c4 - 0.05, 0.6, E.o), pb = P(t, (ph4[1] ?? c4 + 1.6) - 0.05, 0.6, E.o);
-    rise(ctx, 'No one decided this.', 940, 962, { size: 44, weight: 600, fam: 'disp', color: COL.ink, align: 'right' }, pa, 10);
-    rise(ctx, 'It grows out of the gap.', 960, 962, { size: 44, weight: 700, fam: 'disp', color: RED }, pb, 10);
+    // "And nobody signed off on any of it": the zero pulses
+    const z = window01(t, c4, c4 + 1.6, 0.3);
+    if (z > 0) ring(ctx, 152, 620, 46 + 8 * Math.sin(t * 6), RED, 0.5 * z, 2);
   },
 
   // ------------------------------------------------------------------ resonance
   resonance(ctx, t, S) {
     const r1 = S.c('re1'), r2 = S.c('re2'), r3 = S.c('re3'), r4 = S.c('re4'), r5 = S.c('re5');
     const ph1 = S.ph('re1'), ph3 = S.ph('re3'), ph4 = S.ph('re4'), ph5 = S.ph('re5');
-    heading(ctx, 'RESONANCE', 'Close the gap', t, r1 - 0.1, COL.blue);
+    heading(ctx, 'NEXT LEVEL', 'What Hue Labs is working toward', t, r1 - 0.1, COL.blue);
     // two waves falling into step
     const ip = P(t, (ph1[1] ?? r1 + 1.3) - 0.3, 2.2, E.io), ra = P(t, r1, 0.8);
     ribbon(ctx, { x0: 1060, x1: 1800, y: 222 + 26 * (1 - ip), amp: 20, freq: 1.4, phase: 0, speed: 1.4, n: 7, spread: 2, alpha: ra, c0: COL.purple, c1: '#8B5CF6', width: 2.2 }, t);
     ribbon(ctx, { x0: 1060, x1: 1800, y: 222 - 26 * (1 - ip), amp: 20, freq: lerp(2.6, 1.4, ip), phase: lerp(2.4, 0, ip), speed: 1.4, n: 7, spread: 2, dis: 0.35 * (1 - ip), alpha: ra, c0: '#3B82F6', c1: COL.blue, width: 2.2 }, t);
     const Y = 330, Wc = 520, Hc = 540, xs = [120, 700, 1280], ats = [r2, r3, r4];
     const allOn = P(t, r5 - 0.1, 0.5);
-    const tClick2 = (ph3[1] ?? r3 + 1.3) + 1.0, tClick3 = (ph4[1] ?? r4 + 1.7) - 0.1;
+    const tClick3 = (ph4[1] ?? r4 + 1.7) - 0.1;
     const cards = [
-      ['SEE WHAT IT’S DOING', 'fixes risk 01'], ['STAY ON COURSE', 'fixes risk 02'], ['NOTHING RUNS WITHOUT YOUR YES', 'fixes risk 03'],
+      ['SEE EVERY STEP', 'fixes risk 01'], ['STOP AND REDIRECT', 'fixes risk 02'], ['NOTHING RUNS WITHOUT YOUR YES', 'fixes risk 03'],
     ];
     cards.forEach(([lab, fix], k) => {
       const at = ats[k], p = P(t, at - 0.15, 0.6, E.o); if (p <= 0) return;
@@ -387,28 +390,18 @@ const SCENES = {
         panelLabel(ctx, lab, x + 28, Y + 48, COL.blue, 1);
         txt(ctx, fix, x + Wc - 26, Y + 86, { size: 13, fam: 'mono', color: COL.mute, align: 'right', ls: 1 });
         if (k === 0) cardSee(ctx, x, Y, Wc, t, at);
-        if (k === 1) cardCourse(ctx, x, Y, Wc, t, at, tClick2);
+        if (k === 1) cardSteer(ctx, x, Y, Wc, t, at, ph3);
         if (k === 2) cardYes(ctx, x, Y, Wc, t, at, tClick3);
       });
     });
-    const pa = P(t, r5 - 0.05, 0.6, E.o), pb = P(t, (ph5[1] ?? r5 + 2.1) - 0.1, 0.6, E.o);
-    if (pa > 0) {
-      ctx.save(); ctx.globalAlpha *= pa; ctx.translate(0, (1 - pa) * 10);
-      rich(ctx, [
-        { t: 'You always know ', size: 40, weight: 500, fam: 'disp', color: COL.ink },
-        { t: 'what AI is doing', size: 40, weight: 700, fam: 'disp', color: COL.blue },
-        { t: ', and ', size: 40, weight: 500, fam: 'disp', color: COL.ink, alpha: pb },
-        { t: 'where you stand.', size: 40, weight: 700, fam: 'disp', color: COL.purple, alpha: pb },
-      ], 960, 950, 'center');
-      ctx.restore();
-    }
+    caption(ctx, 'You always know what the AI is doing, and where you stand.', t, r5 - 0.05);
   },
 
   // ------------------------------------------------------------------ learning
   learn(ctx, t, S) {
     const l1 = S.c('le1'), l2 = S.c('le2'), l3 = S.c('le3'), l4 = S.c('le4');
     const ph2 = S.ph('le2'), ph3 = S.ph('le3'), ph4 = S.ph('le4');
-    heading(ctx, 'LEARNING', 'Resonance helps us learn', t, l1 - 0.1, COL.blue);
+    heading(ctx, 'LEARNING', 'It changes how we learn', t, l1 - 0.1, COL.blue);
     question(ctx, 'A 10-year-old asks: “Why is the sky blue?”', t, ph2[0] ?? l2);
     const tAns = (ph2[2] ?? l2 + 2.7) - 0.1;
     answerCard(ctx, 120, 350, 680, 540, t, tAns, l3 + 0.3, {
@@ -431,30 +424,164 @@ const SCENES = {
         rise(ctx, s, RX + 76, RY + 432 + i * 58, { size: 29, weight: 600, color: COL.ink }, p, 8);
       });
     });
-    const pa = P(t, l4 - 0.05, 0.6, E.o), pb = P(t, (ph4[1] ?? l4 + 1.6) - 0.1, 0.6, E.o);
-    if (pa > 0) {
-      ctx.save(); ctx.globalAlpha *= pa; ctx.translate(0, (1 - pa) * 10);
-      rich(ctx, [
-        { t: 'Hard ideas, made clear: ', size: 40, weight: 500, fam: 'disp', color: COL.ink },
-        { t: 'in pictures', size: 40, weight: 700, fam: 'disp', color: COL.blue, alpha: pb },
-        { t: ' and ', size: 40, weight: 500, fam: 'disp', color: COL.ink, alpha: pb },
-        { t: 'in words.', size: 40, weight: 700, fam: 'disp', color: COL.purple, alpha: pb },
-      ], 960, 960, 'center');
+    const g1 = P(t, (ph4[0] ?? l4) + 0.3, 0.45, E.back), g2 = P(t, (ph4[1] ?? l4 + 1.8) + 0.1, 0.45, E.back);
+    pill(ctx, 'A 10-year-old can follow this', 1150, 946, { size: 22, h: 50, padX: 22, fill: '#fff', stroke: COL.blue, color: COL.blue, icon: 'check', alpha: clamp(g1), lw: 2 });
+    pill(ctx, 'So can most adults', 1566, 946, { size: 22, h: 50, padX: 22, fill: '#fff', stroke: COL.blue, color: COL.blue, icon: 'check', alpha: clamp(g2), lw: 2 });
+  },
+
+  // ------------------------------------------------------------------ already here: what assistants show today
+  today(ctx, t, S) {
+    const o1 = S.c('to1'), o2 = S.c('to2'), o3 = S.c('to3'), o4 = S.c('to4'), o5 = S.c('to5');
+    const ph4 = S.ph('to4'), ph5 = S.ph('to5');
+    heading(ctx, 'ALREADY HERE', 'Some of this is already happening', t, o1 - 0.1, COL.blue);
+    const tGem = ph4.length >= 3 ? ph4[2] : o4 + 2.9;
+    const ats = [o2, o3, o4, tGem];
+    const Y = 320, Wc = 396, Hc = 440, gap = 32;
+    TODAY.forEach((c, k) => {
+      const at = ats[k], p = P(t, at - 0.15, 0.6, E.o); if (p <= 0) return;
+      const x = 120 + k * (Wc + gap), lt = t - at;
+      const act = window01(t, at - 0.1, (ats[k + 1] ?? o5) - 0.05, 0.3);
+      withIn(ctx, p, 16, () => {
+        box(ctx, x, Y, Wc, Hc, { fill: '#fff', stroke: act > 0.2 ? rgba(COL.blue, 0.25 + 0.45 * act) : COL.cardB, lw: act > 0.2 ? 2 : 1.5 });
+        txt(ctx, c.name, x + 28, Y + 56, { size: 30, weight: 700, fam: 'disp', color: COL.ink });
+        txt(ctx, c.kicker, x + 28, Y + 90, { size: 13, fam: 'mono', color: COL.blue, ls: 1.5 });
+        box(ctx, x + 24, Y + 112, Wc - 48, 210, { r: 12, fill: '#F6F7FB' });
+        c.draw(ctx, x + 24, Y + 112, Wc - 48, 210, lt);
+        wrap(ctx, c.desc, Wc - 56, { size: 20 }).forEach((s, i) => txt(ctx, s, x + 28, Y + 362 + i * 28, { size: 20, color: COL.soft }));
+      });
+    });
+    // how far this goes today, and how far we want it to go
+    const mp = P(t, o5 - 0.1, 0.7, E.o), further = P(t, (ph5[1] ?? o5 + 1.6) - 0.1, 1.2, E.io);
+    const tx0 = 120, tx1 = 1800, ty = 872, f1 = 0.3;
+    withIn(ctx, mp, 8, () => {
+      txt(ctx, 'HOW MUCH OF THE AI’S WORK YOU CAN SEE AND STEER', tx0, ty - 28, { size: 15, fam: 'mono', color: COL.gray, ls: 2 });
+      rrect(ctx, tx0, ty - 4, tx1 - tx0, 8, 4); ctx.fillStyle = COL.track; ctx.fill();
+      rrect(ctx, tx0, ty - 4, (tx1 - tx0) * f1 * P(t, o5, 0.9, E.io), 8, 4); ctx.fillStyle = COL.blue; ctx.fill();
+      const mx = tx0 + (tx1 - tx0) * f1;
+      line(ctx, mx, ty - 14, mx, ty + 14, COL.blue, 1, 2);
+      txt(ctx, 'TODAY', mx, ty + 38, { size: 15, fam: 'mono', color: COL.blue, ls: 2, align: 'center' });
+      if (further > 0) {
+        const ex = lerp(mx, tx1, further);
+        line(ctx, mx + 4, ty, ex, ty, COL.purple, 1, 4, [10, 8]);
+        if (further > 0.95) { dot(ctx, tx1, ty, 9, COL.purple); ring(ctx, tx1, ty, 16, COL.purple, 0.4, 1.5); }
+        txt(ctx, 'WHERE WE WANT TO GO', tx1, ty + 38, { size: 15, fam: 'mono', color: COL.purple, ls: 2, align: 'right', alpha: clamp((further - 0.6) / 0.4) });
+      }
+    });
+    txt(ctx, 'Features as described publicly by each company, 2025–2026. Hue Labs is not affiliated with them.', 960, 972, { size: 14, color: COL.mute, align: 'center', alpha: P(t, o2, 0.6) });
+  },
+
+  // ------------------------------------------------------------------ thinking: the links between what you know
+  think(ctx, t, S) {
+    const h1 = S.c('th1'), h2 = S.c('th2'), h3 = S.c('th3'), h4 = S.c('th4');
+    const ph2 = S.ph('th2'), ph3 = S.ph('th3'), ph4 = S.ph('th4');
+    heading(ctx, 'THINKING', 'Learning to think like an engineer', t, h1 - 0.1, COL.purple);
+    question(ctx, 'Example: “Will this shelf hold my books?”', t, (ph2[1] ?? h2 + 2.3) + 0.2);
+    const tPieces = ph2[3] ?? h2 + 5.5;
+    const L = [1, 2, 3, 4].map((i, k) => (ph3[i] ?? h3 + [2.7, 4.2, 6.0, 7.3][k]) - 0.05);
+    const yours = P(t, (ph4[1] ?? h4 + 1.4) - 0.1, 1.0, E.io);
+    shelfPanel(ctx, 120, 350, 560, 540, t, L);
+    // column headers
+    const hp = P(t, tPieces - 0.3, 0.5, E.o);
+    txt(ctx, 'WHAT YOU KNOW', 740, 372, { size: 15, fam: 'mono', color: COL.purple, ls: 2, alpha: hp });
+    txt(ctx, 'THE LINK', 1240, 372, { size: 15, fam: 'mono', color: COL.blue, ls: 2, align: 'center', alpha: hp * (1 - yours) });
+    txt(ctx, 'NOW YOUR HABIT', 1240, 372, { size: 15, fam: 'mono', color: COL.purple, ls: 2, align: 'center', alpha: hp * yours });
+    txt(ctx, 'WHAT YOU GET', 1460, 372, { size: 15, fam: 'mono', color: COL.gray, ls: 2, alpha: hp });
+    THINK.forEach(([know, move, get], k) => {
+      const y = 440 + k * 112;
+      const pk = P(t, tPieces + k * 0.2, 0.45, E.o);
+      withIn(ctx, pk, 8, () => {
+        const w = measure(ctx, know, { size: 22, weight: 600 }) + 36;
+        box(ctx, 740, y - 25, w, 50, { r: 25, fill: '#fff', stroke: rgba(COL.purple, 0.6), lw: 1.6 });
+        txt(ctx, know, 758, y + 8, { size: 22, weight: 600, color: COL.purple });
+      });
+      const d = P(t, L[k], 0.6, E.io); if (d <= 0) return;
+      const lc = mixHex(COL.blue, COL.purple, yours), x0 = 1040, x1 = 1440;
+      line(ctx, x0, y, lerp(x0, x1, d), y, lc, 1, 3);
+      if (d > 0.97) arrowHead(ctx, x1, y, 0, 12, lc);
+      const lp = P(t, L[k] + 0.15, 0.4, E.back);
+      if (lp > 0) {
+        const lw = measure(ctx, move, { size: 20, weight: 600 }) + 74, cx = (x0 + x1) / 2;
+        ctx.save(); ctx.globalAlpha *= clamp(lp);
+        rrect(ctx, cx - lw / 2, y - 22, lw, 44, 22); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = lc; ctx.lineWidth = 2; ctx.stroke();
+        badge(ctx, k + 1, cx - lw / 2 + 24, y, lc, 1, 13);
+        txt(ctx, move, cx - lw / 2 + 46, y + 7, { size: 20, weight: 600, color: lc });
+        ctx.restore();
+      }
+      rise(ctx, get, 1460, y + 8, { size: 22, weight: 600, color: COL.ink }, P(t, L[k] + 0.5, 0.5, E.o), 6);
+    });
+    // other ways of thinking
+    const m = P(t, (ph4[2] ?? h4 + 3.7) - 0.05, 0.45, E.back), q = P(t, (ph4[3] ?? h4 + 5.9) - 0.05, 0.45, E.back);
+    pill(ctx, 'Mathematician: spot the pattern, then prove it', 640, 946, { size: 21, h: 50, padX: 24, fill: '#fff', stroke: COL.purple, color: COL.purple, alpha: clamp(m), lw: 1.8, weight: 600 });
+    pill(ctx, 'Physicist: simplify, then build a model', 1290, 946, { size: 21, h: 50, padX: 24, fill: '#fff', stroke: COL.purple, color: COL.purple, alpha: clamp(q), lw: 1.8, weight: 600 });
+  },
+
+  // ------------------------------------------------------------------ a human voice: AI-isms out
+  voice(ctx, t, S) {
+    const v1 = S.c('vo1'), v2 = S.c('vo2'), v3 = S.c('vo3'), v4 = S.c('vo4'), v5 = S.c('vo5');
+    const ph2 = S.ph('vo2'), ph3 = S.ph('vo3'), ph4 = S.ph('vo4'), ph5 = S.ph('vo5');
+    heading(ctx, 'HUMAN VOICE', 'AI that writes like a person', t, v1 - 0.1, COL.purple);
+    const BX = 120, BY = 330, BW = 1060, BH = 590;
+    const swap = P(t, (ph4[1] ?? v4 + 1.5) - 0.4, 0.9, E.io);
+    const tSlogan = (ph2[1] ?? v2 + 1.4) + 0.5;
+    const tagT = [tSlogan, tSlogan + 1.9, (ph2[2] ?? v2 + 4.8) - 0.05, (ph2[3] ?? v2 + 5.8) + 0.9, (ph3[0] ?? v3) + 1.1];
+    const targets = voiceTargets(ctx, BX, BY + 54, BW);
+    withIn(ctx, P(t, v2 - 0.3, 0.6, E.o), 14, () => {
+      box(ctx, BX, BY, BW, BH, { fill: '#fff', stroke: COL.cardB });
+      [0, 1, 2].forEach(i => dot(ctx, BX + 28 + i * 22, BY + 27, 6, '#D9D9E2'));
+      pill(ctx, "riversideyoga.example", BX + BW / 2, BY + 27, { size: 14, h: 28, padX: 16, fam: 'mono', fill: COL.card, color: COL.gray, weight: 500 });
+      line(ctx, BX + 1, BY + 54, BX + BW - 1, BY + 54, COL.cardB, 1, 1.5);
+      ctx.save(); rrect(ctx, BX, BY + 54, BW, BH - 54, [0, 0, 18, 18]); ctx.clip();
+      if (swap < 1) { ctx.save(); ctx.globalAlpha *= 1 - swap; aiPage(ctx, BX, BY + 54, BW, t); ctx.restore(); }
+      if (swap > 0) { ctx.save(); ctx.globalAlpha *= swap; ctx.translate(0, (1 - swap) * 12); humanPage(ctx, BX, BY + 54, BW); ctx.restore(); }
       ctx.restore();
-    }
+    });
+    // the AI-isms, tagged
+    const RX = 1240, tagsOut = P(t, (ph4[1] ?? v4 + 1.5) - 0.6, 0.5);
+    const found = tagT.filter(a => t >= a).length;
+    rise(ctx, 'AI-ISMS FOUND', RX, 372, { size: 16, fam: 'mono', color: RED, ls: 2.5, alpha: 1 - tagsOut }, P(t, tagT[0] - 0.2, 0.5), 6);
+    txt(ctx, `${found} / 5`, 1800, 372, { size: 16, fam: 'mono', color: RED, align: 'right', alpha: P(t, tagT[0] - 0.2, 0.5) * (1 - tagsOut) });
+    AI_ISMS.forEach((s, k) => {
+      const p = P(t, tagT[k], 0.45, E.o) * (1 - tagsOut); if (p <= 0) return;
+      const y = 436 + k * 74;
+      badge(ctx, k + 1, RX + 16, y - 8, RED, p, 15);
+      rise(ctx, s, RX + 44, y, { size: 23, weight: 600, color: COL.ink }, p, 6);
+      const [tx, ty, tw, th] = targets[k], c = P(t, tagT[k] + 0.1, 0.4) * (1 - tagsOut);
+      if (c > 0) {
+        ctx.save(); ctx.globalAlpha *= c; rrect(ctx, tx - 8, ty - 8, tw + 16, th + 16, 10); ctx.setLineDash([6, 5]); ctx.strokeStyle = RED; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+        badge(ctx, k + 1, tx - 8, ty - 8, RED, c, 14);
+      }
+    });
+    // what changed
+    const wc = (ph4[1] ?? v4 + 1.5) + 0.5;
+    rise(ctx, 'WHAT CHANGED', RX, 372, { size: 16, fam: 'mono', color: COL.blue, ls: 2.5 }, P(t, wc - 0.2, 0.5), 6);
+    ['It says what you can actually do', 'Real details: price, times, refunds', 'It sounds like the owner talking'].forEach((s, k) => {
+      const p = P(t, wc + k * 0.4, 0.45, E.o); if (p <= 0) return;
+      const y = 436 + k * 64;
+      check(ctx, RX + 14, y - 8, 18, COL.blue, p, 3);
+      rise(ctx, s, RX + 40, y, { size: 22, weight: 600, color: COL.ink }, p, 6);
+    });
+    // everywhere AI writes
+    const ft = ph5[1] ?? v5 + 3.0;
+    rise(ctx, 'THE SAME GOES FOR', RX, 700, { size: 16, fam: 'mono', color: COL.purple, ls: 2.5 }, P(t, v5, 0.5), 6);
+    let px = RX;
+    ['Decks', 'Websites', 'Products', 'Articles'].forEach((s, k) => {
+      const p = P(t, ft + k * 0.35, 0.45, E.back), pw = measure(ctx, s, { size: 22, weight: 600 }) + 40;
+      pill(ctx, s, px + pw / 2, 760, { size: 22, h: 52, padX: 20, fill: '#fff', stroke: COL.purple, color: COL.purple, alpha: clamp(p), lw: 2, weight: 600 });
+      px += pw + 12;
+    });
   },
 
   // ------------------------------------------------------------------ mission
   mission(ctx, t, S) {
     const m1 = S.c('mi1'), m2 = S.c('mi2'), ph1 = S.ph('mi1'), ph2 = S.ph('mi2');
-    const hx = 470, ax = 1450, cy = 590, x0 = hx + 150, x1 = ax - 120;
+    const hx = 470, ax = 1450, cy = 560, x0 = hx + 150, x1 = ax - 120;
     rise(ctx, 'HUE LABS', 960, 186, { size: 20, fam: 'mono', color: COL.blue, align: 'center', ls: 4 }, P(t, m1 - 0.2, 0.7, E.o), 8);
-    rise(ctx, 'Closing the gap between humans and AI.', 960, 262, { size: 58, weight: 600, fam: 'disp', align: 'center' }, P(t, (ph1[1] ?? m1 + 2.1) - 0.15, 0.8, E.o));
-    const close = P(t, (ph1[1] ?? m1 + 2.1), 2.6, E.io);
-    drawHuman(ctx, HUMAN, t, { cx: hx, cy, scale: 0.82, glow: close });
-    drawLattice(ctx, LAT, t, { cx: ax, cy, scale: 0.86, glow: 0.4 + 0.6 * close });
-    txt(ctx, 'Human', hx, 830, { size: 28, weight: 600, color: COL.purple, align: 'center' });
-    txt(ctx, 'AI', ax, 830, { size: 28, weight: 600, color: COL.blue, align: 'center' });
+    rise(ctx, 'Closing the gap between people and AI', 960, 262, { size: 58, weight: 600, fam: 'disp', align: 'center' }, P(t, (ph1[1] ?? m1 + 1.6) - 0.15, 0.8, E.o));
+    const close = P(t, (ph1[1] ?? m1 + 1.6), 2.6, E.io);
+    drawHuman(ctx, HUMAN, t, { cx: hx, cy, scale: 0.78, glow: close });
+    drawLattice(ctx, LAT, t, { cx: ax, cy, scale: 0.82, glow: 0.4 + 0.6 * close });
+    txt(ctx, 'People', hx, 790, { size: 28, weight: 600, color: COL.purple, align: 'center' });
+    txt(ctx, 'AI', ax, 790, { size: 28, weight: 600, color: COL.blue, align: 'center' });
     ribbon(ctx, { x0, x1, y: cy + 58 * (1 - close), amp: 22, freq: 1.3, phase: 0, speed: 1.2, n: 9, spread: 2.4, c0: COL.purple, c1: '#8B5CF6', width: 2.2 }, t);
     ribbon(ctx, { x0, x1, y: cy - 58 * (1 - close), amp: 22, freq: lerp(2.5, 1.3, close), phase: lerp(2.6, 0, close), speed: 1.2, n: 9, spread: 2.4, dis: 0.35 * (1 - close), c0: '#3B82F6', c1: COL.blue, width: 2.2 }, t);
     glow(ctx, 960, cy, 260, COL.blue, 0.12 * close);
@@ -462,10 +589,19 @@ const SCENES = {
       const g = 1 - close, yT = cy - 58 * g + 8, yB = cy + 58 * g - 8;
       if (yB - yT > 24) { line(ctx, 960, yT + 10, 960, yB - 10, RED, g, 2); arrowHead(ctx, 960, yT, -Math.PI / 2, 10, RED, g); arrowHead(ctx, 960, yB, Math.PI / 2, 10, RED, g); }
     }
-    ['In control', 'On course', 'Understood'].forEach((s, k) => {
-      const p = P(t, (ph2[k] ?? m2 + k * 1.3) - 0.05, 0.45, E.back);
-      pill(ctx, s, 640 + k * 320, 920, { size: 26, h: 62, padX: 24, fill: '#fff', stroke: COL.blue, color: COL.blue, icon: 'check', alpha: clamp(p), lw: 2 });
+    // the labs this research is meant to help (names only, no logos)
+    const tLabs = (ph2[1] ?? m2 + 2.4) - 0.1, tMake = ph2[4] ?? m2 + 6.6;
+    const out = P(t, tMake + 0.1, 0.5);
+    rise(ctx, 'FOR THE LABS BUILDING AI, LIKE', 960, 858, { size: 15, fam: 'mono', color: COL.gray, ls: 2.5, align: 'center', alpha: 1 - out }, P(t, tLabs, 0.5, E.o), 6);
+    ['Anthropic', 'OpenAI', 'Google', 'Perplexity'].forEach((s2, k) => {
+      const p = P(t, tLabs + 0.15 + k * 0.45, 0.5, E.o) * (1 - out);
+      rise(ctx, s2, 960 + (k - 1.5) * 280, 912, { size: 32, weight: 600, fam: 'disp', color: COL.gray, align: 'center' }, p, 8);
     });
+    ['Follow it', 'Steer it', 'Learn from it'].forEach((s2, k) => {
+      const p = P(t, tMake + 0.9 + k * 0.5, 0.45, E.back);
+      pill(ctx, s2, 640 + k * 320, 900, { size: 26, h: 62, padX: 24, fill: '#fff', stroke: COL.blue, color: COL.blue, icon: 'check', alpha: clamp(p), lw: 2 });
+    });
+    txt(ctx, 'Hue Labs is independent research and is not affiliated with the companies named.', 960, 972, { size: 14, color: COL.mute, align: 'center', alpha: P(t, tLabs, 0.5) });
   },
 
   // ------------------------------------------------------------------ logo
@@ -499,50 +635,93 @@ function cardSee(ctx, x, y, w, t, at) {
   });
   rise(ctx, 'files changed 4 · data sent 0 · spent $0', x + 28, y + 512, { size: 15, fam: 'mono', color: COL.gray }, p(6), 6);
 }
-function cardCourse(ctx, x, y, w, t, at, tClick) {
-  const st = [x + 60, y + 290], goal = [x + w - 70, y + 290];
-  const pa = P(t, at + 0.1, 0.5);
+function goalFlag(ctx, gx, gy, a) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a;
+  line(ctx, gx, gy, gx, gy - 52, COL.ink, 1, 2.6);
+  ctx.beginPath(); ctx.moveTo(gx + 1, gy - 52); ctx.lineTo(gx + 34, gy - 42); ctx.lineTo(gx + 1, gy - 32); ctx.closePath(); ctx.fillStyle = COL.purple; ctx.fill();
+  txt(ctx, 'YOUR GOAL', gx, gy + 34, { size: 13, fam: 'mono', color: COL.gray, ls: 2, align: 'center' });
+  ctx.restore();
+}
+// "Stop and redirect": the AI drifts into building a gift shop; you stop it, say what you
+// want instead, and it heads back to the goal.
+function cardSteer(ctx, x, y, w, t, at, ph) {
+  const tStop = at + 0.8, tType = (ph[1] ?? at + 1.9) - 0.05, tSend = tType + 1.45, tBack = tSend + 0.3;
+  const st = [x + 60, y + 236], goal = [x + w - 70, y + 236];
+  const pa = P(t, at + 0.05, 0.5);
   dashed(ctx, [st, goal], COL.purple, 0.45 * pa, 1.6, [6, 6]);
   dot(ctx, st[0], st[1], 8, COL.purple, pa);
-  if (pa > 0) {
-    ctx.save(); ctx.globalAlpha *= pa;
-    line(ctx, goal[0], goal[1], goal[0], goal[1] - 52, COL.ink, 1, 2.6);
-    ctx.beginPath(); ctx.moveTo(goal[0] + 1, goal[1] - 52); ctx.lineTo(goal[0] + 34, goal[1] - 42); ctx.lineTo(goal[0] + 1, goal[1] - 32); ctx.closePath(); ctx.fillStyle = COL.purple; ctx.fill();
-    txt(ctx, 'YOUR GOAL', goal[0], goal[1] + 34, { size: 13, fam: 'mono', color: COL.gray, ls: 2, align: 'center' });
-    ctx.restore();
-  }
-  // drifting steps, then the check-in, then back on course
-  const pts = [st]; for (let k = 0; k < 4; k++) { const a = -0.2 - 0.14 * k, q = pts[k]; pts.push([q[0] + 46 * Math.cos(a), q[1] + 46 * Math.sin(a)]); }
+  goalFlag(ctx, goal[0], goal[1], pa);
+  const stopped = P(t, tStop, 0.3), sent = P(t, tSend, 0.25);
+  // the drift: already heading off when the card appears
+  const pts = [st]; for (let k = 0; k < 4; k++) { const a = -0.25 - 0.17 * k, q = pts[k]; pts.push([q[0] + 48 * Math.cos(a), q[1] + 48 * Math.sin(a)]); }
   for (let k = 0; k < 4; k++) {
-    const d = P(t, at + 0.4 + k * 0.28, 0.28, E.lin); if (d <= 0) break;
+    const d = P(t, at + 0.1 + k * 0.15, 0.15, E.lin); if (d <= 0) break;
     line(ctx, ...pts[k], lerp(pts[k][0], pts[k + 1][0], d), lerp(pts[k][1], pts[k + 1][1], d), COL.blue, 1, 3);
     if (d >= 1) dot(ctx, ...pts[k + 1], 5, COL.blue);
   }
-  const cp = pts[4], tAsk = at + 1.6;
-  const ask = P(t, tAsk, 0.45, E.back);
-  if (ask > 0) { ring(ctx, cp[0], cp[1], 13 + 3 * Math.sin(t * 5), COL.purple, 0.8 * clamp(ask), 2); }
-  // callout
-  withIn(ctx, clamp(ask), 8, () => {
-    box(ctx, x + 24, y + 380, w - 48, 132, { r: 14, fill: '#F7F4FF', stroke: rgba(COL.purple, 0.45) });
-    txt(ctx, 'You’re drifting from your goal.', x + 46, y + 420, { size: 21, weight: 600, color: COL.ink });
-    const pr = P(t, tClick, 0.25);
-    pill(ctx, 'Back on course', x + 140, y + 468, { size: 19, h: 42, padX: 18, fill: pr > 0.5 ? '#2F6BFF' : COL.blue, color: '#FFFFFF', weight: 600 });
-    pill(ctx, 'Keep going', x + 330, y + 468, { size: 19, h: 42, padX: 18, fill: '#fff', stroke: COL.cardB, color: COL.gray, weight: 500 });
-  });
-  // the cursor
-  const cA = P(t, tAsk + 0.3, 0.4) * (1 - P(t, tClick + 0.8, 0.4));
-  if (cA > 0) {
-    const m = P(t, tAsk + 0.4, tClick - tAsk - 0.45, E.io);
-    cursor(ctx, lerp(x + w - 40, x + 150, m), lerp(y + 560, y + 474, m), cA, window01(t, tClick, tClick + 0.35, 0.12));
+  const cp = pts[4];
+  txt(ctx, 'gift shop?', cp[0] + 14, cp[1] - 10, { size: 15, fam: 'mono', color: RED, alpha: P(t, at + 0.7, 0.3) * (1 - P(t, tBack, 0.4)) });
+  if (stopped > 0 && sent < 1) ring(ctx, cp[0], cp[1], 12 + 3 * Math.sin(t * 5), COL.purple, 0.8 * stopped, 2);
+  // status line
+  txt(ctx, 'NOW', x + 28, y + 302, { size: 14, fam: 'mono', color: COL.gray, ls: 2, alpha: pa });
+  if (stopped < 1) {
+    ctx.save(); ctx.globalAlpha *= pa * (1 - stopped);
+    dot(ctx, x + 36, y + 330, 6, COL.blue); ring(ctx, x + 36, y + 330, 10 + 4 * Math.sin(t * 4), COL.blue, 0.35, 1.5);
+    txt(ctx, 'Adding a gift shop page', x + 56, y + 339, { size: 23, weight: 700, color: COL.ink });
+    ctx.restore();
   }
-  const back = P(t, tClick + 0.2, 1.0, E.io);
+  if (stopped > 0) {
+    ctx.save(); ctx.globalAlpha *= stopped * (1 - sent);
+    box(ctx, x + 29, y + 321, 5, 18, { r: 1.5, fill: COL.purple }); box(ctx, x + 38, y + 321, 5, 18, { r: 1.5, fill: COL.purple });
+    txt(ctx, 'Paused by you', x + 56, y + 339, { size: 23, weight: 700, color: COL.purple });
+    ctx.restore();
+    if (sent > 0) txt(ctx, 'Building the booking flow', x + 56, y + 339, { size: 23, weight: 700, color: COL.ink, alpha: sent });
+    if (sent > 0) { dot(ctx, x + 36, y + 330, 6, COL.blue, sent); }
+  }
+  // stop button
+  const sx = x + w - 82, sy = y + 330, pr = P(t, tStop, 0.15);
+  if (pa > 0) {
+    ctx.save(); ctx.globalAlpha *= pa * (1 - sent);
+    rrect(ctx, sx - 52, sy - 21, 104, 42, 21); ctx.fillStyle = pr > 0.5 ? COL.purple : '#fff'; ctx.fill();
+    ctx.strokeStyle = pr > 0.5 ? COL.purple : COL.ink; ctx.lineWidth = 1.6; ctx.stroke();
+    box(ctx, sx - 30, sy - 7, 14, 14, { r: 2.5, fill: pr > 0.5 ? '#FFFFFF' : COL.ink });
+    txt(ctx, 'Stop', sx - 8, sy + 7, { size: 19, weight: 600, color: pr > 0.5 ? '#FFFFFF' : COL.ink });
+    ctx.restore();
+  }
+  // redirect box
+  const ip = P(t, tStop + 0.3, 0.4, E.o);
+  const msg = 'No shop. Just bookings and deposits.';
+  const n = Math.floor(P(t, tType, 1.3, E.lin) * msg.length);
+  withIn(ctx, ip, 8, () => {
+    box(ctx, x + 24, y + 374, w - 48, 58, { r: 14, fill: '#fff', stroke: rgba(COL.purple, 0.55), lw: 1.6 });
+    if (n === 0) txt(ctx, 'Tell it what you want instead…', x + 44, y + 410, { size: 19, color: COL.mute });
+    else txt(ctx, msg.slice(0, n), x + 44, y + 410, { size: 19, weight: 500, color: COL.ink });
+    if (n > 0 && n < msg.length) { const cw = measure(ctx, msg.slice(0, n), { size: 19, weight: 500 }); line(ctx, x + 46 + cw, y + 392, x + 46 + cw, y + 416, COL.purple, 1, 2); }
+    dot(ctx, x + w - 52, y + 403, 17, COL.purple, n >= msg.length ? 1 : 0.25);
+    arrowHead(ctx, x + w - 52, y + 396, -Math.PI / 2, 9, '#FFFFFF', 1); line(ctx, x + w - 52, y + 397, x + w - 52, y + 412, '#FFFFFF', 1, 2.4);
+  });
+  // the reply
+  withIn(ctx, P(t, tSend + 0.45, 0.5, E.o), 6, () => {
+    check(ctx, x + 38, y + 476, 16, COL.blue, 1, 2.6);
+    txt(ctx, 'Got it. Back to bookings and deposits.', x + 60, y + 484, { size: 20, weight: 600, color: COL.blue });
+  });
+  // cursor: to Stop, then to Send
+  const cA = P(t, at + 0.05, 0.3) * (1 - P(t, tSend + 0.6, 0.4));
+  if (cA > 0) {
+    const m1 = P(t, at + 0.1, tStop - at - 0.15, E.io), m2 = P(t, tSend - 0.7, 0.6, E.io);
+    const cx = lerp(lerp(x + w - 30, sx + 6, m1), x + w - 50, m2), cy = lerp(lerp(y + 520, sy + 4, m1), y + 406, m2);
+    cursor(ctx, cx, cy, cA, Math.max(window01(t, tStop, tStop + 0.35, 0.12), window01(t, tSend, tSend + 0.35, 0.12)));
+  }
+  // back on course
+  const back = P(t, tBack, 1.0, E.io);
   if (back > 0) {
     ctx.save(); ctx.strokeStyle = COL.blue; ctx.lineWidth = 3; ctx.lineCap = 'round';
-    const c1 = [cp[0] + 60, cp[1] - 18], c2 = [goal[0] - 80, goal[1]];
+    const c1 = [cp[0] + 60, cp[1] - 10], c2 = [goal[0] - 90, goal[1]];
     ctx.beginPath(); ctx.moveTo(...cp);
     for (let i = 1; i <= 40 * back; i++) { const u = i / 40, v = 1 - u; ctx.lineTo(v * v * v * cp[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * goal[0], v * v * v * cp[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * goal[1]); }
     ctx.stroke(); ctx.restore();
-    const ok = P(t, tClick + 1.1, 0.4, E.back);
+    const ok = P(t, tBack + 0.9, 0.4, E.back);
     pill(ctx, 'on course', goal[0] - 64, goal[1] - 86, { size: 15, h: 30, padX: 12, fill: COL.sky, color: COL.blue, icon: 'check', alpha: clamp(ok), weight: 600 });
   }
 }
@@ -616,4 +795,187 @@ function skyPicture(ctx, x, y, w, h, t, t1, t2) {
   ctx.moveTo(kid[0] - 14, gy - 38); ctx.lineTo(kid[0] + 14, gy - 38); ctx.stroke();
   dot(ctx, kid[0], gy - 62, 12, COL.ink);
   ctx.restore();
+}
+
+// ---------- already here: what today's assistants show (names only, no logos) ----------
+// Each illustration is a neutral sketch of the publicly described feature, in Hue Labs style.
+function illTriangle(ctx, x, y, w, h, t) {
+  const u = 0.5 - 0.5 * Math.cos(t * 1.1), A = 3 + 2 * u, B = 3, C = Math.hypot(A, B), k = 30;
+  const ox = x + 64, oy = y + 150, bx = ox + A * k, cy = oy - B * k;
+  ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(bx, oy); ctx.lineTo(ox, cy); ctx.closePath();
+  ctx.fillStyle = rgba(COL.blue, 0.08); ctx.fill(); ctx.strokeStyle = COL.blue; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.strokeStyle = rgba(COL.blue, 0.7); ctx.lineWidth = 1.4; ctx.strokeRect(ox, oy - 12, 12, 12);
+  txt(ctx, 'a', (ox + bx) / 2, oy + 24, { size: 17, fam: 'mono', color: COL.gray, align: 'center' });
+  txt(ctx, 'b', ox - 16, (oy + cy) / 2 + 6, { size: 17, fam: 'mono', color: COL.gray, align: 'center' });
+  txt(ctx, `c = ${C.toFixed(1)}`, (ox + bx) / 2 + 16, (oy + cy) / 2 - 6, { size: 17, fam: 'mono', weight: 600, color: COL.blue });
+  txt(ctx, 'a² + b² = c²', x + w - 18, y + 34, { size: 17, fam: 'mono', color: COL.ink, align: 'right' });
+  const sx0 = x + 44, sx1 = x + w - 30, sy = y + h - 26, kx = lerp(sx0, sx1, u);
+  txt(ctx, 'a', x + 20, sy + 6, { size: 15, fam: 'mono', color: COL.gray });
+  line(ctx, sx0, sy, sx1, sy, COL.track, 1, 4); line(ctx, sx0, sy, kx, sy, COL.blue, 1, 4);
+  dot(ctx, kx, sy, 9, '#FFFFFF'); ring(ctx, kx, sy, 9, COL.blue, 1, 2.5);
+}
+function illTasks(ctx, x, y, w, h, t) {
+  box(ctx, x + 16, y + 14, 196, 94, { r: 12, fill: '#fff', stroke: COL.cardB });
+  [0.45, 0.72, 0.56, 0.9, 0.66].forEach((v, i) => {
+    const bh = 62 * v * P(t, 0.2 + i * 0.1, 0.5, E.o);
+    box(ctx, x + 34 + i * 34, y + 96 - bh, 22, bh, { r: 3, fill: rgba(COL.blue, 0.75) });
+  });
+  line(ctx, x + 28, y + 97, x + 200, y + 97, COL.cardB, 1, 1.5);
+  const step = Math.min(2, Math.floor(Math.max(0, t - 0.6) / 1.6));
+  ['Read the files', 'Write the tests', 'Run the checks'].forEach((s, i) => {
+    const yy = y + 142 + i * 26, st = i < step ? 2 : i === step ? 1 : 0;
+    if (st === 2) check(ctx, x + 30, yy - 5, 14, COL.blue, 1, 2.4);
+    else if (st === 1) { ctx.save(); ctx.strokeStyle = COL.blue; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x + 30, yy - 5, 6.5, t * 5, t * 5 + 4.2); ctx.stroke(); ctx.restore(); }
+    else ring(ctx, x + 30, yy - 5, 6, COL.mute, 1, 1.5);
+    txt(ctx, s, x + 48, yy, { size: 16, weight: st === 1 ? 600 : 400, color: st ? COL.ink : COL.mute });
+  });
+  box(ctx, x + w - 92, y + 150, 40, 26, { r: 6, fill: '#fff', stroke: '#C9C9D4' });
+  txt(ctx, 'esc', x + w - 72, y + 168, { size: 13, fam: 'mono', color: COL.gray, align: 'center' });
+  txt(ctx, 'stop', x + w - 44, y + 168, { size: 14, fam: 'mono', color: COL.gray });
+}
+function illSources(ctx, x, y, w, h, t) {
+  let tx = x + 20;
+  ['Answer', 'Sources', 'Steps'].forEach((s, i) => {
+    const on = i === (Math.floor(t / 2.2) % 2 ? 2 : 0), ww = measure(ctx, s, { size: 16, weight: 600 });
+    txt(ctx, s, tx, y + 34, { size: 16, weight: 600, color: on ? COL.ink : COL.mute });
+    if (on) line(ctx, tx, y + 46, tx + ww, y + 46, COL.ink, 1, 2.2);
+    tx += ww + 26;
+  });
+  line(ctx, x + 14, y + 47, x + w - 14, y + 47, COL.cardB, 1, 1);
+  if (Math.floor(t / 2.2) % 2) {
+    ['Searched for 3 queries', 'Read 6 sources', 'Wrote the answer'].forEach((s, i) => {
+      const yy = y + 82 + i * 30; check(ctx, x + 28, yy - 5, 13, COL.blue, 1, 2.2);
+      txt(ctx, s, x + 46, yy, { size: 16, color: COL.ink });
+    });
+  } else {
+    [[0.9, 1], [0.74, 2], [0.55, 3]].forEach(([f, n], i) => {
+      const yy = y + 78 + i * 28, bw = (w - 84) * f;
+      box(ctx, x + 20, yy - 6, bw, 10, { r: 5, fill: '#D9DBE6' });
+      dot(ctx, x + 34 + bw, yy - 1, 10, COL.sky); txt(ctx, String(n), x + 34 + bw, yy + 4, { size: 13, weight: 700, color: COL.blue, align: 'center' });
+    });
+  }
+  [1, 2, 3].forEach((n, i) => {
+    const cx = x + 20 + i * 102;
+    box(ctx, cx, y + h - 52, 92, 32, { r: 16, fill: '#fff', stroke: COL.cardB });
+    dot(ctx, cx + 18, y + h - 36, 9, COL.sky); txt(ctx, String(n), cx + 18, y + h - 31, { size: 12, weight: 700, color: COL.blue, align: 'center' });
+    txt(ctx, 'source', cx + 34, y + h - 31, { size: 14, color: COL.gray });
+  });
+}
+function illPlan(ctx, x, y, w, h, t) {
+  txt(ctx, 'Research plan', x + 20, y + 36, { size: 18, weight: 700, color: COL.ink });
+  ['Find recent studies', 'Compare their results', 'Write up the findings'].forEach((s, i) => {
+    const yy = y + 74 + i * 30;
+    txt(ctx, `${i + 1}.`, x + 22, yy, { size: 16, fam: 'mono', color: COL.mute });
+    txt(ctx, s, x + 48, yy, { size: 17, color: COL.ink });
+  });
+  pill(ctx, 'Edit plan', x + 78, y + h - 34, { size: 16, h: 38, padX: 16, fill: '#fff', stroke: COL.blue, color: COL.blue, weight: 600 });
+  pill(ctx, 'Start research', x + 226, y + h - 34, { size: 16, h: 38, padX: 16, fill: COL.blue, color: '#FFFFFF', weight: 600 });
+  const u = 0.5 - 0.5 * Math.cos(t * 1.4);
+  cursor(ctx, x + 96 + 4 * u, y + h - 30 + 2 * u, P(t, 0.4, 0.4));
+}
+const TODAY = [
+  { name: 'ChatGPT', kicker: 'VISUALS YOU CAN PLAY WITH', desc: 'Interactive visuals for over 70 math and science ideas', draw: illTriangle },
+  { name: 'Claude', kicker: 'CHARTS + A LIVE TASK LIST', desc: 'Charts in the chat, and a task list you can interrupt', draw: illTasks },
+  { name: 'Perplexity', kicker: 'SOURCES + STEPS', desc: 'Numbered sources, and the steps it took to answer', draw: illSources },
+  { name: 'Gemini', kicker: 'THE PLAN, BEFORE IT STARTS', desc: 'Deep Research shows its plan, and you can edit it first', draw: illPlan },
+];
+
+// ---------- thinking: the shelf ----------
+const THINK = [
+  ['The shelf', 'Break it down', 'books, board, screws, wall'],
+  ['30 books', 'Estimate first', 'about 30 kg'],
+  ['Every part', 'Find the weak point', 'the 4 screws'],
+  ['4 screws × 20 kg', 'Check your margin', '80 kg vs 30 kg: it holds'],
+];
+function shelfPanel(ctx, x, y, w, h, t, L) {
+  withIn(ctx, P(t, 0.3, 0.7, E.o), 12, () => {
+    box(ctx, x, y, w, h, { fill: '#F6F6FA', stroke: COL.cardB });
+    const by = y + 300, bx0 = x + 90, bx1 = x + 470, studs = [x + 170, x + 390];
+    studs.forEach(sx => line(ctx, sx, y + 24, sx, y + h - 24, '#DCDCE5', 1, 1.5, [6, 7]));
+    const r = rng(9), cols = ['#6622F2', '#004EFF', '#8B5CF6', '#3B82F6', '#A78BFA', '#60A5FA', '#7C3AED'];
+    for (let i = 0, bx = bx0 + 12; i < 14 && bx < bx1 - 34; i++) { const bw = 20 + r() * 10, bh = 78 + r() * 44; box(ctx, bx, by - bh, bw - 3, bh, { r: 3, fill: rgba(cols[i % cols.length], 0.75) }); bx += bw; }
+    box(ctx, bx0, by, bx1 - bx0, 18, { r: 4, fill: '#CDBB98' });
+    const scr = [];
+    studs.forEach(sx => {
+      box(ctx, sx - 7, by + 18, 14, 80, { r: 3, fill: '#A3A3B3' });
+      [by + 44, by + 78].forEach(sy => { dot(ctx, sx, sy, 4.5, '#4A4A58'); scr.push([sx, sy]); });
+    });
+    // 1. break it down
+    const lab = (s, lx, ly, k, color = COL.gray, align = 'left') => txt(ctx, s, lx, ly, { size: 16, fam: 'mono', color, align, alpha: P(t, L[0] + 0.2 + k * 0.15, 0.4) });
+    lab('wall', x + 30, y + 52, 0);
+    lab('books', x + 280, by - 140, 1, COL.gray, 'center');
+    lab('board', bx1 + 12, by + 15, 2);
+    const weak = P(t, L[2] + 0.1, 0.4), ok = P(t, L[3] + 0.2, 0.5);
+    lab('screws', x + 408, by + 66, 3, weak > 0.5 && ok < 0.5 ? RED : COL.gray);
+    // 2. estimate first
+    const e = P(t, L[1] + 0.1, 0.6, E.io);
+    if (e > 0) {
+      line(ctx, x + 280, by + 30, x + 280, by + 30 + 110 * e, COL.blue, 1, 3);
+      if (e > 0.95) arrowHead(ctx, x + 280, by + 140, Math.PI / 2, 12, COL.blue);
+      txt(ctx, '≈ 30 kg', x + 298, by + 140, { size: 28, weight: 700, fam: 'disp', color: COL.blue, alpha: P(t, L[1] + 0.5, 0.4) });
+    }
+    // 3. the weak point, 4. the margin
+    scr.forEach(([sx, sy]) => {
+      if (weak <= 0) return;
+      const c = mixHex(RED, COL.blue, ok);
+      ring(ctx, sx, sy, 11 + (ok < 1 ? 2 * Math.sin(t * 6) : 0), c, 0.9 * weak, 2.2);
+    });
+    txt(ctx, 'weak point', x + 408, by + 90, { size: 15, fam: 'mono', color: RED, alpha: weak * (1 - ok) });
+    txt(ctx, '20 kg each', x + 408, by + 90, { size: 15, fam: 'mono', color: COL.blue, alpha: ok });
+    withIn(ctx, P(t, L[3] + 0.8, 0.5, E.o), 6, () => {
+      check(ctx, x + w / 2 - 128, y + h - 56, 22, COL.blue, 1, 3.4);
+      txt(ctx, 'Holds 80 kg, needs 30', x + w / 2 - 104, y + h - 46, { size: 26, weight: 700, fam: 'disp', color: COL.ink });
+    });
+  });
+}
+
+// ---------- a human voice: the same studio page, before and after ----------
+const AI_ISMS = ['Slogan with a full stop', 'One word in a gradient', 'Buzzwords', 'Emoji bullets', 'No real information'];
+const VOICE = { hy: 146, sy: 218, cy: 318, fy: 382 };
+function voiceTargets(ctx, x, y, w) {
+  const cx = x + w / 2, ho = { size: 54, weight: 700, fam: 'disp' };
+  const w1 = measure(ctx, 'Find your flow. Book ', ho), w2 = measure(ctx, 'effortlessly.', ho), xs = cx - (w1 + w2) / 2;
+  const ws = measure(ctx, 'Unlock a seamless booking experience that', { size: 22 });
+  const wc = measure(ctx, 'Get started  →', { size: 21, weight: 600 }) + 52;
+  return [
+    [xs, y + VOICE.hy - 44, measure(ctx, 'Find your flow.', ho), 56],
+    [xs + w1, y + VOICE.hy - 44, w2, 56],
+    [cx - ws / 2, y + VOICE.sy - 22, ws, 62],
+    [x + 50, y + VOICE.fy, 960, 130],
+    [cx - wc / 2, y + VOICE.cy - 27, wc, 54],
+  ];
+}
+function aiPage(ctx, x, y, w, t) {
+  const cx = x + w / 2, ho = { size: 54, weight: 700, fam: 'disp' };
+  dot(ctx, x + 50, y + 38, 9, COL.purple); dot(ctx, x + 60, y + 38, 9, COL.blue, 0.8);
+  txt(ctx, 'Riverside Yoga', x + 78, y + 45, { size: 20, weight: 700, color: COL.ink });
+  txt(ctx, 'Features      Pricing      Log in', x + w - 40, y + 45, { size: 16, color: COL.gray, align: 'right' });
+  const w1 = measure(ctx, 'Find your flow. Book ', ho), w2 = measure(ctx, 'effortlessly.', ho), xs = cx - (w1 + w2) / 2;
+  txt(ctx, 'Find your flow. Book ', xs, y + VOICE.hy, { ...ho, color: COL.ink });
+  txt(ctx, 'effortlessly.', xs + w1, y + VOICE.hy, { ...ho, color: hgrad(ctx, xs + w1, xs + w1 + w2, '#8B5CF6', '#00A3FF') });
+  txt(ctx, 'Unlock a seamless booking experience that', cx, y + VOICE.sy, { size: 22, color: COL.soft, align: 'center' });
+  txt(ctx, 'empowers your wellness journey.', cx, y + VOICE.sy + 32, { size: 22, color: COL.soft, align: 'center' });
+  pill(ctx, 'Get started  →', cx, y + VOICE.cy, { size: 21, h: 54, padX: 26, fill: hgrad(ctx, cx - 110, cx + 110, '#8B5CF6', '#00A3FF'), color: '#FFFFFF', weight: 600 });
+  [['⚡', 'Lightning fast', 'Blazing-fast bookings.'], ['🔒', 'Secure by design', 'Your data, protected.'], ['✨', 'Seamless experience', 'Effortless from start to finish.']].forEach(([ic, a, b], k) => {
+    const fx = x + 50 + k * 330, fy = y + VOICE.fy;
+    box(ctx, fx, fy, 300, 130, { r: 14, fill: '#FAFAFD', stroke: COL.cardB });
+    txt(ctx, ic, fx + 24, fy + 50, { size: 26 });
+    txt(ctx, a, fx + 66, fy + 48, { size: 21, weight: 700, color: COL.ink });
+    txt(ctx, b, fx + 24, fy + 94, { size: 17, color: COL.soft });
+  });
+}
+function humanPage(ctx, x, y, w) {
+  const cx = x + w / 2;
+  txt(ctx, 'Riverside Yoga', x + 50, y + 45, { size: 20, weight: 700, color: COL.ink });
+  txt(ctx, 'Classes      Prices      Contact', x + w - 40, y + 45, { size: 16, color: COL.gray, align: 'right' });
+  txt(ctx, 'Book a yoga class in under a minute', cx, y + VOICE.hy, { size: 50, weight: 700, fam: 'disp', color: COL.ink, align: 'center' });
+  txt(ctx, 'Pick a class, pay a $10 deposit, and we’ll text you the day before.', cx, y + VOICE.sy, { size: 22, color: COL.soft, align: 'center' });
+  txt(ctx, 'Cancel up to 12 hours ahead and you get the deposit back.', cx, y + VOICE.sy + 32, { size: 22, color: COL.soft, align: 'center' });
+  pill(ctx, 'See this week’s classes', cx, y + VOICE.cy, { size: 21, h: 54, padX: 26, fill: COL.ink, color: '#FFFFFF', weight: 600 });
+  [['Open six days', 'Mon to Sat, 7 am to 8 pm'], ['New to yoga?', 'Start with our Basics class'], ['Bring nothing', 'Mats and towels are here']].forEach(([a, b], k) => {
+    const fx = x + 50 + k * 330, fy = y + VOICE.fy;
+    box(ctx, fx, fy, 300, 130, { r: 14, fill: '#FAFAFD', stroke: COL.cardB });
+    txt(ctx, a, fx + 24, fy + 52, { size: 21, weight: 700, color: COL.ink });
+    txt(ctx, b, fx + 24, fy + 92, { size: 18, color: COL.soft });
+  });
 }

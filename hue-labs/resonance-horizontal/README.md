@@ -1,10 +1,11 @@
 # Hue Labs: Human × AI Resonance (horizontal, 16:9)
 
-A 1:56 explainer that extends the original vertical "Hue Resonance" teaser. It keeps
+A 3:27 explainer that extends the original vertical "Hue Resonance" teaser. It keeps
 the same look (white field, purple human network, blue AI lattice, waves, Inter + mono)
-and tells one clear story: the gap between what AI does and what people understand
-(**dissonance**) creates real risks; closing that gap (**resonance**) keeps people in
-control and helps them learn. Closing that gap is Hue Labs' mission.
+and argues one thing: the gap between what AI does and what people understand
+(**dissonance**) creates real risks. Today's assistants have started to close it, and
+Hue Labs wants to go further: let people follow every step, stop and steer the AI, learn
+from it, and read what it writes as if a person wrote it.
 
 **Deliverable:** `Hue-Resonance-Horizontal.mp4`: 1920×1080, 30 fps, H.264 + AAC, -16 LUFS,
 English soft subtitles (mov_text). Same subtitles as a sidecar: `Hue-Resonance-Horizontal.srt`.
@@ -13,17 +14,28 @@ English soft subtitles (mov_text). Same subtitles as a sidecar: `Hue-Resonance-H
 
 | # | Scene | Point |
 |---|-------|-------|
-| 1 | Humans × AI | More and more people build with AI (apps, research, businesses, homework), and a gap opens between what AI does and what we understand |
-| 2 | Dissonance | You ask for "a booking website for my yoga studio". On the left, all you see is "Done! Your site is live." On the right, the AI's real log streams by and then gets hidden: 47 steps you never saw. Dissonance brings three risks |
-| 3 | Risk 01 · What's running | Which files changed? What data left? What did it just pay for? Each question points at a line in the hidden log (deleted backups, customer list sent out, $49/month plan bought). If you can't see it, you can't stop it |
-| 4 | Risk 02 · Direction | Every step gets a check and "looks fine", but the path bends a little each time and ends far from your goal. Each step: fine. The direction: lost |
-| 5 | Risk 03 · Control | Agents start other agents: 1 → 121, reaching the bank, email, online store, cloud storage, social media and a news site, while your link to them breaks. Approved by a human: 0. No one decided this; it grows out of the gap |
-| 6 | Resonance | Three answers to the three risks. **See what it's doing:** what it's doing now and why, with "you are here" in the plan and a running tally of files changed, data sent and money spent. **Stay on course:** it flags drift ("You're drifting from your goal") and the user steers back. **Nothing runs without your yes:** spending, sending data, deleting files and starting agents always ask first |
-| 7 | Learning | "Why is the sky blue?" asked by a 10-year-old: the typical answer (Rayleigh, λ⁻⁴) loses them at line one; the resonant answer shows it (sunlight holds every color, and the air scatters the blue all across the sky) in a picture plus two plain sentences |
-| 8 | Mission | Hue Labs: closing the gap between humans and AI, so we stay in control, stay on course, and understand what we build |
-| 9 | Logo | HUE LABS: Researching Human–AI Communication |
+| 1 | Humans × AI | Millions of people build with AI, and most couldn't say what it actually did |
+| 2 | Dissonance | "Build me a booking website for my yoga studio." All you see is "Done! Your site is live." The AI's real log streams by and then is hidden: 47 steps you never saw |
+| 3 | Risk 01 · What's running | Which files changed? What data left? What did it just pay for? Each question points at a line in the hidden log |
+| 4 | Risk 02 · Direction | Every step gets a check, but the path bends a little each time and ends far from the goal |
+| 5 | Risk 03 · Control | Agents start other agents (1 → 121) and reach the bank, email, cloud storage and more, while your link to them breaks. Approved by a human: 0 |
+| 6 | Already here | What today's assistants already show: ChatGPT's interactive math and science visuals, Claude's in-chat charts and live task list you can interrupt, Perplexity's numbered sources and steps, Gemini Deep Research's editable plan. A meter shows how far this goes today and how far Hue Labs wants to take it |
+| 7 | Next level | **See every step** (what it's doing now, why, where you are in the plan, files changed, data sent, money spent). **Stop and redirect** (the AI drifts into a gift shop page; you press Stop, type "No shop. Just bookings and deposits.", and it heads back to the goal). **Nothing runs without your yes** (spending, sending data, deleting files and starting agents always ask first) |
+| 8 | Learning | A 10-year-old asks why the sky is blue. The typical answer (Rayleigh, λ⁻⁴) loses them at line one; the resonant answer shows it in a picture and two plain sentences |
+| 9 | Thinking | Learning to think like an engineer with "Will this shelf hold my books?". You know the pieces; the AI shows the links one at a time (break it down, estimate first, find the weak point, check your margin) until they become your habit. Same idea for a mathematician or a physicist |
+| 10 | Human voice | A typical AI-made landing page gets its AI-isms tagged (slogan with a full stop, one word in a gradient, buzzwords, emoji bullets, no real information), then is rewritten the way the studio owner would explain it. The same goes for decks, websites, products and articles |
+| 11 | Mission | Closing the gap between people and AI, as research meant to help the labs building these models (Anthropic, OpenAI, Google, Perplexity), so people can follow, steer and learn from AI |
+| 12 | Logo | HUE LABS: Researching Human–AI Communication |
 
-The log entries, agent counts and services shown are illustrative, not data from a real incident.
+Notes:
+- The video avoids the AI-isms it argues against: captions are plain, one colour, with no
+  highlighted words or slogan-style full stops.
+- The log entries, agent counts, services, studio page and shelf numbers are illustrative.
+- Product features in "Already here" are as each company described them publicly in
+  2025–2026 (ChatGPT interactive visuals, March 2026; Claude inline charts, March 2026;
+  Claude Code task list and interrupt; Perplexity sources and steps; Gemini Deep Research
+  editable plan). Names are shown as text only, without logos. Hue Labs is not affiliated
+  with these companies, and the video says so on screen.
 
 ## How it is built
 
@@ -36,8 +48,8 @@ Everything is generated from code, so it can be edited and re-rendered.
   synced to the narration cues. Open `index.html?play` (served over http) to preview.
 - `render.mjs`: renders all frames with headless Chromium (parallel workers) → H.264.
 - `audio.py`: places the narration, synthesizes the ambient pad (ducked under the voice),
-  a low "dissonance" drone under the risks that dissolves at resonance, and soft UI ticks
-  on on-screen events; writes the subtitles.
+  a low "dissonance" drone under the risks that dissolves once they are over, and soft UI
+  ticks on on-screen events; writes the subtitles.
 
 ### Rebuild
 

@@ -6,32 +6,30 @@
    "chapter": 0,
    "label": "HUMANS \u00d7 AI",
    "start": 0.0,
-   "end": 11.434,
+   "end": 11.431,
    "cues": {
     "in1": {
      "start": 0.9,
-     "end": 3.234,
+     "end": 3.823,
      "ph": [
       0.92,
-      1.74
+      3.24
      ]
     },
     "in2": {
-     "start": 3.534,
-     "end": 6.098,
+     "start": 4.123,
+     "end": 6.7,
      "ph": [
-      3.554,
-      4.594,
-      5.274
+      4.143,
+      5.923
      ]
     },
     "in3": {
-     "start": 6.598,
-     "end": 10.434,
+     "start": 7.2,
+     "end": 10.431,
      "ph": [
-      6.618,
-      7.758,
-      9.358
+      7.22,
+      8.86
      ]
     }
    }
@@ -40,46 +38,45 @@
    "id": "gap",
    "chapter": 1,
    "label": "DISSONANCE",
-   "start": 11.434,
-   "end": 25.947,
+   "start": 11.431,
+   "end": 26.594,
    "cues": {
     "ga1": {
      "start": 0.6,
-     "end": 2.286,
+     "end": 2.886,
      "ph": [
       0.62,
-      1.66
+      1.58
      ]
     },
     "ga2": {
-     "start": 2.886,
-     "end": 4.342,
+     "start": 3.486,
+     "end": 4.939,
      "ph": [
-      2.906
+      3.506
      ]
     },
     "ga3": {
-     "start": 4.842,
-     "end": 8.532,
+     "start": 5.439,
+     "end": 9.024,
      "ph": [
-      4.862,
-      6.122
+      5.459,
+      6.699
      ]
     },
     "ga4": {
-     "start": 8.932,
-     "end": 10.713,
+     "start": 9.424,
+     "end": 11.114,
      "ph": [
-      8.952,
-      10.332
+      9.444,
+      10.724
      ]
     },
     "ga5": {
-     "start": 11.613,
-     "end": 13.314,
+     "start": 12.014,
+     "end": 13.963,
      "ph": [
-      11.633,
-      12.613
+      12.034
      ]
     }
    }
@@ -88,32 +85,32 @@
    "id": "risk1",
    "chapter": 2,
    "label": "RISK 01 \u00b7 WHAT'S RUNNING",
-   "start": 25.947,
-   "end": 37.363,
+   "start": 26.594,
+   "end": 38.35,
    "cues": {
     "ra1": {
      "start": 0.6,
-     "end": 3.046,
+     "end": 3.097,
      "ph": [
       0.62,
-      1.08
+      1.16
      ]
     },
     "ra2": {
-     "start": 3.546,
-     "end": 7.481,
+     "start": 3.597,
+     "end": 7.478,
      "ph": [
-      3.566,
-      4.946,
-      6.246
+      3.617,
+      4.977,
+      6.237
      ]
     },
     "ra3": {
-     "start": 8.081,
-     "end": 10.016,
+     "start": 8.078,
+     "end": 10.456,
      "ph": [
-      8.101,
-      9.061
+      8.098,
+      9.518
      ]
     }
    }
@@ -122,30 +119,30 @@
    "id": "risk2",
    "chapter": 3,
    "label": "RISK 02 \u00b7 DIRECTION",
-   "start": 37.363,
-   "end": 48.028,
+   "start": 38.35,
+   "end": 49.151,
    "cues": {
     "rb1": {
      "start": 0.6,
-     "end": 2.925,
+     "end": 3.219,
      "ph": [
       0.62,
-      1.18
+      1.32
      ]
     },
     "rb2": {
-     "start": 3.425,
-     "end": 5.157,
+     "start": 3.719,
+     "end": 5.444,
      "ph": [
-      3.445
+      3.739
      ]
     },
     "rb3": {
-     "start": 5.557,
-     "end": 9.064,
+     "start": 5.844,
+     "end": 9.301,
      "ph": [
-      5.577,
-      6.857
+      5.864,
+      7.124
      ]
     }
    }
@@ -154,166 +151,324 @@
    "id": "risk3",
    "chapter": 4,
    "label": "RISK 03 \u00b7 CONTROL",
-   "start": 48.028,
-   "end": 62.298,
+   "start": 49.151,
+   "end": 62.079,
    "cues": {
     "rc1": {
      "start": 0.6,
-     "end": 3.018,
+     "end": 2.954,
      "ph": [
       0.62,
-      1.14
+      1.08
      ]
     },
     "rc2": {
-     "start": 3.518,
-     "end": 5.017,
+     "start": 3.454,
+     "end": 4.934,
      "ph": [
-      3.538
+      3.474
      ]
     },
     "rc3": {
-     "start": 5.517,
-     "end": 9.353,
+     "start": 5.434,
+     "end": 9.071,
      "ph": [
-      5.537,
-      7.597
+      5.454,
+      7.454
      ]
     },
     "rc4": {
-     "start": 9.953,
-     "end": 12.67,
+     "start": 9.671,
+     "end": 11.428,
      "ph": [
-      9.973,
-      11.573
+      9.691
+     ]
+    }
+   }
+  },
+  {
+   "id": "today",
+   "chapter": 5,
+   "label": "ALREADY HERE",
+   "start": 62.079,
+   "end": 84.93,
+   "cues": {
+    "to1": {
+     "start": 0.6,
+     "end": 2.414,
+     "ph": [
+      0.62
+     ]
+    },
+    "to2": {
+     "start": 2.914,
+     "end": 7.253,
+     "ph": [
+      2.934,
+      4.394,
+      5.954
+     ]
+    },
+    "to3": {
+     "start": 7.653,
+     "end": 11.89,
+     "ph": [
+      7.673,
+      9.933
+     ]
+    },
+    "to4": {
+     "start": 12.29,
+     "end": 18.001,
+     "ph": [
+      12.31,
+      14.03,
+      15.19
+     ]
+    },
+    "to5": {
+     "start": 18.601,
+     "end": 21.45,
+     "ph": [
+      18.621,
+      20.301
      ]
     }
    }
   },
   {
    "id": "resonance",
-   "chapter": 5,
-   "label": "RESONANCE",
-   "start": 62.298,
-   "end": 80.696,
+   "chapter": 6,
+   "label": "NEXT LEVEL",
+   "start": 84.93,
+   "end": 105.413,
    "cues": {
     "re1": {
      "start": 0.6,
-     "end": 2.824,
+     "end": 2.983,
      "ph": [
-      0.62,
-      1.92
+      0.62
      ]
     },
     "re2": {
-     "start": 3.424,
-     "end": 6.824,
+     "start": 3.583,
+     "end": 7.751,
      "ph": [
-      3.444,
-      5.284
+      3.603,
+      5.703,
+      6.743
      ]
     },
     "re3": {
-     "start": 7.324,
-     "end": 10.136,
+     "start": 8.251,
+     "end": 12.104,
      "ph": [
-      7.344,
-      8.644
+      8.271,
+      10.111
      ]
     },
     "re4": {
-     "start": 10.636,
-     "end": 13.218,
+     "start": 12.704,
+     "end": 15.173,
      "ph": [
-      10.656,
-      12.316
+      12.724,
+      14.344
      ]
     },
     "re5": {
-     "start": 13.818,
-     "end": 16.798,
+     "start": 15.773,
+     "end": 18.983,
      "ph": [
-      13.838,
-      15.938
+      15.793,
+      18.113
      ]
     }
    }
   },
   {
    "id": "learn",
-   "chapter": 6,
+   "chapter": 7,
    "label": "LEARNING",
-   "start": 80.696,
-   "end": 100.072,
+   "start": 105.413,
+   "end": 124.633,
    "cues": {
     "le1": {
      "start": 0.6,
-     "end": 2.197,
+     "end": 2.07,
      "ph": [
       0.62
      ]
     },
     "le2": {
-     "start": 2.697,
-     "end": 7.14,
+     "start": 2.57,
+     "end": 6.911,
      "ph": [
-      2.717,
-      3.917,
-      5.397
+      2.59,
+      3.75,
+      5.21
      ]
     },
     "le3": {
-     "start": 7.74,
-     "end": 14.176,
+     "start": 7.511,
+     "end": 13.892,
      "ph": [
-      7.76,
-      9.68,
-      11.68
+      7.531,
+      9.451,
+      11.431
      ]
     },
     "le4": {
-     "start": 14.676,
-     "end": 17.777,
+     "start": 14.392,
+     "end": 17.92,
      "ph": [
-      14.696,
-      16.296
+      14.412,
+      16.272
+     ]
+    }
+   }
+  },
+  {
+   "id": "think",
+   "chapter": 8,
+   "label": "THINKING",
+   "start": 124.633,
+   "end": 154.28,
+   "cues": {
+    "th1": {
+     "start": 0.6,
+     "end": 2.234,
+     "ph": [
+      0.62
+     ]
+    },
+    "th2": {
+     "start": 2.734,
+     "end": 11.933,
+     "ph": [
+      2.754,
+      5.054,
+      6.494,
+      8.294,
+      10.034
+     ]
+    },
+    "th3": {
+     "start": 12.433,
+     "end": 20.679,
+     "ph": [
+      12.453,
+      15.153,
+      16.673,
+      18.473,
+      19.773
+     ]
+    },
+    "th4": {
+     "start": 21.279,
+     "end": 28.148,
+     "ph": [
+      21.299,
+      22.659,
+      24.999,
+      27.179
+     ]
+    }
+   }
+  },
+  {
+   "id": "voice",
+   "chapter": 9,
+   "label": "HUMAN VOICE",
+   "start": 154.28,
+   "end": 183.551,
+   "cues": {
+    "vo1": {
+     "start": 0.6,
+     "end": 3.273,
+     "ph": [
+      0.62
+     ]
+    },
+    "vo2": {
+     "start": 3.773,
+     "end": 11.304,
+     "ph": [
+      3.793,
+      5.173,
+      8.553,
+      9.573
+     ]
+    },
+    "vo3": {
+     "start": 11.804,
+     "end": 15.506,
+     "ph": [
+      11.824,
+      14.264
+     ]
+    },
+    "vo4": {
+     "start": 16.106,
+     "end": 19.9,
+     "ph": [
+      16.126,
+      17.646
+     ]
+    },
+    "vo5": {
+     "start": 20.5,
+     "end": 27.771,
+     "ph": [
+      20.52,
+      23.7,
+      24.5,
+      26.54
      ]
     }
    }
   },
   {
    "id": "mission",
-   "chapter": 7,
+   "chapter": 10,
    "label": "HUE LABS",
-   "start": 100.072,
-   "end": 111.0,
+   "start": 183.551,
+   "end": 202.4,
    "cues": {
     "mi1": {
      "start": 0.6,
-     "end": 5.069,
+     "end": 4.431,
      "ph": [
       0.62,
-      2.7,
-      3.54
+      2.26
      ]
     },
     "mi2": {
-     "start": 5.569,
-     "end": 9.728,
+     "start": 4.931,
+     "end": 14.742,
      "ph": [
-      5.589,
-      6.949,
-      8.009
+      4.951,
+      7.371,
+      8.671,
+      9.851,
+      11.511
+     ]
+    },
+    "mi3": {
+     "start": 15.342,
+     "end": 17.548,
+     "ph": [
+      15.362,
+      16.822
      ]
     }
    }
   },
   {
    "id": "logo",
-   "chapter": 7,
+   "chapter": 10,
    "label": "",
-   "start": 111.0,
-   "end": 115.6,
+   "start": 202.4,
+   "end": 207.0,
    "cues": {}
   }
  ],
@@ -322,234 +477,354 @@
    "id": "in1",
    "scene": "intro",
    "start": 0.9,
-   "end": 3.234,
-   "sub": "Every day, more people build with AI.",
+   "end": 3.823,
+   "sub": "Millions of people build things with AI every day.",
    "wav": "in1.wav"
   },
   {
    "id": "in2",
    "scene": "intro",
-   "start": 3.534,
-   "end": 6.098,
-   "sub": "Apps. Research. Businesses. Even homework.",
+   "start": 4.123,
+   "end": 6.7,
+   "sub": "Apps, research, whole businesses, even homework.",
    "wav": "in2.wav"
   },
   {
    "id": "in3",
    "scene": "intro",
-   "start": 6.598,
-   "end": 10.434,
-   "sub": "But there's a growing gap between what AI does and what we understand.",
+   "start": 7.2,
+   "end": 10.431,
+   "sub": "But most of them couldn't tell you what the AI actually did.",
    "wav": "in3.wav"
   },
   {
    "id": "ga1",
    "scene": "gap",
-   "start": 12.034,
-   "end": 13.72,
-   "sub": "We call this gap: dissonance.",
+   "start": 12.031,
+   "end": 14.317,
+   "sub": "At Hue Labs, we call that gap dissonance.",
    "wav": "ga1.wav"
   },
   {
    "id": "ga2",
    "scene": "gap",
-   "start": 14.32,
-   "end": 15.775,
+   "start": 14.917,
+   "end": 16.37,
    "sub": "You ask for something simple.",
    "wav": "ga2.wav"
   },
   {
    "id": "ga3",
    "scene": "gap",
-   "start": 16.275,
-   "end": 19.966,
+   "start": 16.87,
+   "end": 20.455,
    "sub": "Behind the scenes, the AI takes dozens of steps you never see.",
    "wav": "ga3.wav"
   },
   {
    "id": "ga4",
    "scene": "gap",
-   "start": 20.366,
-   "end": 22.146,
-   "sub": "And all you get back is: \u201cDone.\u201d",
+   "start": 20.855,
+   "end": 22.545,
+   "sub": "And all you get back is \u201cDone.\u201d",
    "wav": "ga4.wav"
   },
   {
    "id": "ga5",
    "scene": "gap",
-   "start": 23.046,
-   "end": 24.747,
-   "sub": "Dissonance comes with three risks.",
+   "start": 23.445,
+   "end": 25.394,
+   "sub": "That gap causes three kinds of trouble.",
    "wav": "ga5.wav"
   },
   {
    "id": "ra1",
    "scene": "risk1",
-   "start": 26.547,
-   "end": 28.994,
-   "sub": "One: you lose track of what is actually running.",
+   "start": 27.194,
+   "end": 29.691,
+   "sub": "First, you lose track of what's actually running.",
    "wav": "ra1.wav"
   },
   {
    "id": "ra2",
    "scene": "risk1",
-   "start": 29.494,
-   "end": 33.428,
+   "start": 30.191,
+   "end": 34.072,
    "sub": "Which files changed? What data left? What did it just pay for?",
    "wav": "ra2.wav"
   },
   {
    "id": "ra3",
    "scene": "risk1",
-   "start": 34.028,
-   "end": 35.963,
-   "sub": "If you can't see it, you can't stop it.",
+   "start": 34.672,
+   "end": 37.05,
+   "sub": "And if nobody tells you, you can't stop it.",
    "wav": "ra3.wav"
   },
   {
    "id": "rb1",
    "scene": "risk2",
-   "start": 37.963,
-   "end": 40.288,
-   "sub": "Two: you lose the direction of your project.",
+   "start": 38.95,
+   "end": 41.569,
+   "sub": "Second, you lose the direction of your project.",
    "wav": "rb1.wav"
   },
   {
    "id": "rb2",
    "scene": "risk2",
-   "start": 40.788,
-   "end": 42.52,
+   "start": 42.069,
+   "end": 43.794,
    "sub": "Every step looks fine on its own.",
    "wav": "rb2.wav"
   },
   {
    "id": "rb3",
    "scene": "risk2",
-   "start": 42.92,
-   "end": 46.428,
+   "start": 44.194,
+   "end": 47.651,
    "sub": "But step by step, the project drifts away from what you wanted.",
    "wav": "rb3.wav"
   },
   {
    "id": "rc1",
    "scene": "risk3",
-   "start": 48.628,
-   "end": 51.046,
-   "sub": "Three: you lose control of the AI itself.",
+   "start": 49.751,
+   "end": 52.105,
+   "sub": "Third, you lose control of the AI itself.",
    "wav": "rc1.wav"
   },
   {
    "id": "rc2",
    "scene": "risk3",
-   "start": 51.546,
-   "end": 53.044,
+   "start": 52.605,
+   "end": 54.086,
    "sub": "Agents start other agents.",
    "wav": "rc2.wav"
   },
   {
    "id": "rc3",
    "scene": "risk3",
-   "start": 53.544,
-   "end": 57.381,
+   "start": 54.586,
+   "end": 58.223,
    "sub": "Swarms of them roam the internet, acting without anyone's consent.",
    "wav": "rc3.wav"
   },
   {
    "id": "rc4",
    "scene": "risk3",
-   "start": 57.981,
-   "end": 60.698,
-   "sub": "No one decided this. It grows out of the gap.",
+   "start": 58.823,
+   "end": 60.579,
+   "sub": "And nobody signed off on any of it.",
    "wav": "rc4.wav"
+  },
+  {
+   "id": "to1",
+   "scene": "today",
+   "start": 62.679,
+   "end": 64.493,
+   "sub": "Some of this is already changing.",
+   "wav": "to1.wav"
+  },
+  {
+   "id": "to2",
+   "scene": "today",
+   "start": 64.993,
+   "end": 69.332,
+   "sub": "ChatGPT turns math and science into visuals you can play with.",
+   "wav": "to2.wav"
+  },
+  {
+   "id": "to3",
+   "scene": "today",
+   "start": 69.732,
+   "end": 73.969,
+   "sub": "Claude draws charts right in the chat, and shows a live task list you can stop.",
+   "wav": "to3.wav"
+  },
+  {
+   "id": "to4",
+   "scene": "today",
+   "start": 74.369,
+   "end": 80.08,
+   "sub": "Perplexity shows its sources and its steps. Gemini shows you its research plan before it starts.",
+   "wav": "to4.wav"
+  },
+  {
+   "id": "to5",
+   "scene": "today",
+   "start": 80.68,
+   "end": 83.53,
+   "sub": "These are good first steps. We want to go much further.",
+   "wav": "to5.wav"
   },
   {
    "id": "re1",
    "scene": "resonance",
-   "start": 62.898,
-   "end": 65.121,
-   "sub": "Now, close the gap. That's resonance.",
+   "start": 85.53,
+   "end": 87.912,
+   "sub": "Hue Labs wants to take this to the next level.",
    "wav": "re1.wav"
   },
   {
    "id": "re2",
    "scene": "resonance",
-   "start": 65.721,
-   "end": 69.122,
-   "sub": "The AI shows what it's doing, in plain words, while it works.",
+   "start": 88.512,
+   "end": 92.681,
+   "sub": "You see every step the AI takes, in plain words, and why it's taking it.",
    "wav": "re2.wav"
   },
   {
    "id": "re3",
    "scene": "resonance",
-   "start": 69.622,
-   "end": 72.433,
-   "sub": "It checks in the moment your project starts to drift.",
+   "start": 93.181,
+   "end": 97.034,
+   "sub": "You can stop it at any moment, and steer it where you actually want to go.",
    "wav": "re3.wav"
   },
   {
    "id": "re4",
    "scene": "resonance",
-   "start": 72.933,
-   "end": 75.515,
-   "sub": "And nothing important happens without your \u201cyes.\u201d",
+   "start": 97.634,
+   "end": 100.103,
+   "sub": "And nothing important happens without your yes.",
    "wav": "re4.wav"
   },
   {
    "id": "re5",
    "scene": "resonance",
-   "start": 76.115,
-   "end": 79.096,
-   "sub": "You always know what AI is doing, and where you stand.",
+   "start": 100.703,
+   "end": 103.913,
+   "sub": "So you always know what the AI is doing, and where you stand.",
    "wav": "re5.wav"
   },
   {
    "id": "le1",
    "scene": "learn",
-   "start": 81.296,
-   "end": 82.893,
-   "sub": "Resonance helps us learn, too.",
+   "start": 106.013,
+   "end": 107.483,
+   "sub": "It changes how we learn, too.",
    "wav": "le1.wav"
   },
   {
    "id": "le2",
    "scene": "learn",
-   "start": 83.393,
-   "end": 87.836,
+   "start": 107.983,
+   "end": 112.324,
    "sub": "A child asks: why is the sky blue? A typical answer looks like this.",
    "wav": "le2.wav"
   },
   {
    "id": "le3",
    "scene": "learn",
-   "start": 88.436,
-   "end": 94.871,
-   "sub": "A resonant answer shows it. Sunlight holds every color, and the air scatters the blue all across the sky.",
+   "start": 112.924,
+   "end": 119.304,
+   "sub": "A resonant answer shows it. Sunlight holds every color. And the air scatters the blue all across the sky.",
    "wav": "le3.wav"
   },
   {
    "id": "le4",
    "scene": "learn",
-   "start": 95.371,
-   "end": 98.472,
-   "sub": "Hard ideas, made clear, in pictures and in words.",
+   "start": 119.804,
+   "end": 123.333,
+   "sub": "Now a ten-year-old gets it. Honestly, so do most adults.",
    "wav": "le4.wav"
+  },
+  {
+   "id": "th1",
+   "scene": "think",
+   "start": 125.233,
+   "end": 126.866,
+   "sub": "It can also teach you how to think.",
+   "wav": "th1.wav"
+  },
+  {
+   "id": "th2",
+   "scene": "think",
+   "start": 127.366,
+   "end": 136.566,
+   "sub": "Say you want to think like an engineer. Take a simple question: will this shelf hold my books? You already know the pieces. What's missing are the links between them.",
+   "wav": "th2.wav"
+  },
+  {
+   "id": "th3",
+   "scene": "think",
+   "start": 137.066,
+   "end": 145.311,
+   "sub": "So the AI shows you one link at a time. Break the problem down. Estimate before you calculate. Find the weak point. Check your margin.",
+   "wav": "th3.wav"
+  },
+  {
+   "id": "th4",
+   "scene": "think",
+   "start": 145.911,
+   "end": 152.78,
+   "sub": "Do that a few times, and the way of thinking becomes yours. It works the same for a mathematician, or a physicist.",
+   "wav": "th4.wav"
+  },
+  {
+   "id": "vo1",
+   "scene": "voice",
+   "start": 154.88,
+   "end": 157.553,
+   "sub": "We also want AI to stop sounding like AI.",
+   "wav": "vo1.wav"
+  },
+  {
+   "id": "vo2",
+   "scene": "voice",
+   "start": 158.053,
+   "end": 165.584,
+   "sub": "You've seen this page. A short slogan, a full stop, and one word in a gradient. \u201cSeamless. Effortless. Unlock your journey.\u201d",
+   "wav": "vo2.wav"
+  },
+  {
+   "id": "vo3",
+   "scene": "voice",
+   "start": 166.084,
+   "end": 169.786,
+   "sub": "It looks finished, but it barely says anything. People don't talk like that.",
+   "wav": "vo3.wav"
+  },
+  {
+   "id": "vo4",
+   "scene": "voice",
+   "start": 170.386,
+   "end": 174.18,
+   "sub": "Here's the same page, written the way the studio owner would explain it.",
+   "wav": "vo4.wav"
+  },
+  {
+   "id": "vo5",
+   "scene": "voice",
+   "start": 174.78,
+   "end": 182.051,
+   "sub": "We want AI that explains things the way people do, in decks, websites, products and articles, so everyone can follow.",
+   "wav": "vo5.wav"
   },
   {
    "id": "mi1",
    "scene": "mission",
-   "start": 100.672,
-   "end": 105.141,
-   "sub": "That's what Hue Labs is working on: closing the gap between humans and AI.",
+   "start": 184.151,
+   "end": 187.983,
+   "sub": "That's the work at Hue Labs: closing the gap between people and AI.",
    "wav": "mi1.wav"
   },
   {
    "id": "mi2",
    "scene": "mission",
-   "start": 105.641,
-   "end": 109.8,
-   "sub": "So we stay in control, stay on course, and truly understand what we build.",
+   "start": 188.483,
+   "end": 198.293,
+   "sub": "We want it to help the labs building these models, like Anthropic, OpenAI, Google and Perplexity, make AI that people can follow, steer, and learn from.",
    "wav": "mi2.wav"
+  },
+  {
+   "id": "mi3",
+   "scene": "mission",
+   "start": 198.893,
+   "end": 201.1,
+   "sub": "If that matters to you too, follow along.",
+   "wav": "mi3.wav"
   }
  ],
- "duration": 115.6
+ "duration": 207.0
 }

@@ -59,9 +59,9 @@ CHORDS = [  # D major colours: Dmaj9, Bm9, Gmaj9, A6sus
 CH_LEN = 7.5  # seconds per chord
 XF = 3.0      # crossfade
 
-res_start = scene["resonance"]["start"]
+res_start = scene["today"]["start"]  # the mood lifts once the risks are over
 logo_start = scene["logo"]["start"]
-bright = np.clip((t - res_start + 2) / 6, 0, 1) * 0.6 + 0.4  # brighter from "resonance" on
+bright = np.clip((t - res_start + 2) / 6, 0, 1) * 0.6 + 0.4  # brighter from "already here" on
 
 def env_for(k, n_chords):
     """Raised-cosine window for chord k with crossfades."""
@@ -114,7 +114,7 @@ for m in [38, 50, 57, 61, 64, 69, 73]:
 
 # gentle plucks (thinking texture) through the examples
 pl = np.zeros(N)
-p0, p1 = at("resonance", 0.5), scene["mission"]["end"] - 1.0
+p0, p1 = at("today", 0.5), scene["mission"]["end"] - 1.0
 step = 60 / 80 * 2  # every half bar at 80 bpm
 k = 0
 for s in np.arange(p0, p1, step):
@@ -130,7 +130,7 @@ pad_l += pl * 0.18; pad_r += pl * 0.18
 # dissonance drone: a beating minor second over a low A, from the moment the
 # hidden work appears until resonance begins (mirrors the story's "gap")
 d0 = at("gap", cue("gap", "ga3")["start"] - 1.0)
-d1 = scene["resonance"]["start"]
+d1 = scene["today"]["start"]
 grow = np.interp(t, [d0, d0 + 3, scene["risk1"]["start"], scene["risk3"]["start"], d1 - 0.6, d1 + 1.6],
                  [0, 0.55, 0.7, 1.0, 1.0, 0.0])
 idx = np.nonzero(grow > 0)[0]; tt = t[idx]
@@ -192,9 +192,24 @@ tg = [c1 + 0.3, c2 + 0.25, c2 + 0.95, c3 + 0.2, c3 + 1.2]
 for g, n in enumerate([1, 3, 9, 27, 81]):
     for k in range(n):
         tick(at("risk3", tg[g] + k * (0.018 if g >= 3 else 0.06)), 0.16 if g < 3 else (0.06 if g == 3 else 0.04), 1200 + 900 * rng.random())
-# resonance: the user clicks "Back on course" and "Allow once"
-tick(at("resonance", onset("resonance", "re3", 1, 1.3) + 1.0), 0.3, 2400)
+# already here: each assistant's card
+for lid in ("to2", "to3", "to4"):
+    tick(at("today", cue("today", lid)["start"] - 0.1), 0.12, 2000)
+tick(at("today", onset("today", "to4", 2, 2.9) - 0.1), 0.12, 2000)
+# next level: "Stop", then "Send" on the redirect, then "Allow once"
+r3 = cue("resonance", "re3")["start"]
+t_type = onset("resonance", "re3", 1, 1.9) - 0.05
+tick(at("resonance", r3 + 0.8), 0.3, 2400)
+tick(at("resonance", t_type + 1.45), 0.3, 2400)
 tick(at("resonance", onset("resonance", "re4", 1, 1.7) - 0.1), 0.3, 2400)
+# thinking: each link the AI shows
+for i in range(1, 5):
+    tick(at("think", onset("think", "th3", i, 2.7 + 1.5 * i) + 0.05), 0.16, 1700)
+# human voice: each AI-ism tagged on the page
+v2, v3 = cue("voice", "vo2")["start"], cue("voice", "vo3")["start"]
+t_slogan = onset("voice", "vo2", 1, 1.4) + 0.5
+for when in (t_slogan, t_slogan + 1.9, onset("voice", "vo2", 2, 4.8) - 0.05, onset("voice", "vo2", 3, 5.8) + 0.9, onset("voice", "vo3", 0, 0) + 1.1):
+    tick(at("voice", when + 0.1), 0.18, 1400)
 clicks = sosfilt(butter(2, [900, 7000], "band", fs=SR, output="sos"), clicks)
 
 MUSIC_GAIN = 10 ** (-19 / 20)  # bed sits well under the voice
@@ -233,5 +248,6 @@ for ln in TL["lines"]:
     cues.append((a, b, s))
 with open(out / "subs.srt", "w") as f:
     for n, (a, b, s) in enumerate(cues, 1):
-        f.write(f"{n}\n{ts(a)} --> {ts(b + 0.15)}\n{two_lines(s)}\n\n")
+        nxt = cues[n][0] if n < len(cues) else b + 1
+        f.write(f"{n}\n{ts(a)} --> {ts(min(b + 0.15, nxt - 0.04))}\n{two_lines(s)}\n\n")
 print("mix", round(len(mix) / SR, 2), "s;", len(cues), "subtitle cues")

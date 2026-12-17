@@ -1,79 +1,365 @@
 {
  "voice": "af_heart",
- "speed": 0.97,
+ "speed": 1.0,
  "fps": 30,
  "scenes": [
   {
-   "id": "intro", "chapter": 0, "label": "HUMANS × AI", "lead": 0.9, "tail": 1.0,
+   "id": "intro",
+   "chapter": 0,
+   "label": "HUMANS × AI",
+   "lead": 0.9,
+   "tail": 1.0,
    "lines": [
-    { "id": "in1", "say": "Every day, more people build with AI.", "sub": "Every day, more people build with AI." },
-    { "id": "in2", "say": "Apps. Research. Businesses. Even homework.", "sub": "Apps. Research. Businesses. Even homework.", "gap": 0.5 },
-    { "id": "in3", "say": "But there's a growing gap between what AI does, and what we understand.", "sub": "But there's a growing gap between what AI does and what we understand." }
+    {
+     "id": "in1",
+     "say": "Millions of people build things with AI every day.",
+     "sub": "Millions of people build things with AI every day."
+    },
+    {
+     "id": "in2",
+     "say": "Apps, research, whole businesses, even homework.",
+     "sub": "Apps, research, whole businesses, even homework.",
+     "gap": 0.5
+    },
+    {
+     "id": "in3",
+     "say": "But most of them couldn't tell you what the AI actually did.",
+     "sub": "But most of them couldn't tell you what the AI actually did."
+    }
    ]
   },
   {
-   "id": "gap", "chapter": 1, "label": "DISSONANCE", "lead": 0.6, "tail": 1.2,
+   "id": "gap",
+   "chapter": 1,
+   "label": "DISSONANCE",
+   "lead": 0.6,
+   "tail": 1.2,
    "lines": [
-    { "id": "ga1", "say": "We call this gap: dissonance.", "sub": "We call this gap: dissonance.", "gap": 0.6 },
-    { "id": "ga2", "say": "You ask for something simple.", "sub": "You ask for something simple.", "gap": 0.5 },
-    { "id": "ga3", "say": "Behind the scenes, the AI takes dozens of steps you never see.", "sub": "Behind the scenes, the AI takes dozens of steps you never see.", "gap": 0.4 },
-    { "id": "ga4", "say": "And all you get back is: done.", "sub": "And all you get back is: “Done.”", "gap": 0.9 },
-    { "id": "ga5", "say": "Dissonance comes with three risks.", "sub": "Dissonance comes with three risks." }
+    {
+     "id": "ga1",
+     "say": "At Hue Labs, we call that gap dissonance.",
+     "sub": "At Hue Labs, we call that gap dissonance.",
+     "gap": 0.6
+    },
+    {
+     "id": "ga2",
+     "say": "You ask for something simple.",
+     "sub": "You ask for something simple.",
+     "gap": 0.5
+    },
+    {
+     "id": "ga3",
+     "say": "Behind the scenes, the AI takes dozens of steps you never see.",
+     "sub": "Behind the scenes, the AI takes dozens of steps you never see.",
+     "gap": 0.4
+    },
+    {
+     "id": "ga4",
+     "say": "And all you get back is: done.",
+     "sub": "And all you get back is “Done.”",
+     "gap": 0.9
+    },
+    {
+     "id": "ga5",
+     "say": "That gap causes three kinds of trouble.",
+     "sub": "That gap causes three kinds of trouble."
+    }
    ]
   },
   {
-   "id": "risk1", "chapter": 2, "label": "RISK 01 · WHAT'S RUNNING", "lead": 0.6, "tail": 1.4,
+   "id": "risk1",
+   "chapter": 2,
+   "label": "RISK 01 · WHAT'S RUNNING",
+   "lead": 0.6,
+   "tail": 1.3,
    "lines": [
-    { "id": "ra1", "say": "One. You lose track of what is actually running.", "sub": "One: you lose track of what is actually running.", "gap": 0.5 },
-    { "id": "ra2", "say": "Which files changed? ... What data left? ... What did it just pay for?", "sub": "Which files changed? What data left? What did it just pay for?", "gap": 0.6 },
-    { "id": "ra3", "say": "If you can't see it, you can't stop it.", "sub": "If you can't see it, you can't stop it." }
+    {
+     "id": "ra1",
+     "say": "First, you lose track of what's actually running.",
+     "sub": "First, you lose track of what's actually running.",
+     "gap": 0.5
+    },
+    {
+     "id": "ra2",
+     "say": "Which files changed? ... What data left? ... What did it just pay for?",
+     "sub": "Which files changed? What data left? What did it just pay for?",
+     "gap": 0.6
+    },
+    {
+     "id": "ra3",
+     "say": "And if nobody tells you, you can't stop it.",
+     "sub": "And if nobody tells you, you can't stop it."
+    }
    ]
   },
   {
-   "id": "risk2", "chapter": 3, "label": "RISK 02 · DIRECTION", "lead": 0.6, "tail": 1.6,
+   "id": "risk2",
+   "chapter": 3,
+   "label": "RISK 02 · DIRECTION",
+   "lead": 0.6,
+   "tail": 1.5,
    "lines": [
-    { "id": "rb1", "say": "Two. You lose the direction of your project.", "sub": "Two: you lose the direction of your project.", "gap": 0.5 },
-    { "id": "rb2", "say": "Every step looks fine on its own.", "sub": "Every step looks fine on its own.", "gap": 0.4 },
-    { "id": "rb3", "say": "But step by step, the project drifts away from what you wanted.", "sub": "But step by step, the project drifts away from what you wanted." }
+    {
+     "id": "rb1",
+     "say": "Second, you lose the direction of your project.",
+     "sub": "Second, you lose the direction of your project.",
+     "gap": 0.5
+    },
+    {
+     "id": "rb2",
+     "say": "Every step looks fine on its own.",
+     "sub": "Every step looks fine on its own.",
+     "gap": 0.4
+    },
+    {
+     "id": "rb3",
+     "say": "But step by step, the project drifts away from what you wanted.",
+     "sub": "But step by step, the project drifts away from what you wanted."
+    }
    ]
   },
   {
-   "id": "risk3", "chapter": 4, "label": "RISK 03 · CONTROL", "lead": 0.6, "tail": 1.6,
+   "id": "risk3",
+   "chapter": 4,
+   "label": "RISK 03 · CONTROL",
+   "lead": 0.6,
+   "tail": 1.5,
    "lines": [
-    { "id": "rc1", "say": "Three. You lose control of the AI itself.", "sub": "Three: you lose control of the AI itself.", "gap": 0.5 },
-    { "id": "rc2", "say": "Agents start other agents.", "sub": "Agents start other agents.", "gap": 0.5 },
-    { "id": "rc3", "say": "Swarms of them roam the internet, acting without anyone's consent.", "sub": "Swarms of them roam the internet, acting without anyone's consent.", "gap": 0.6 },
-    { "id": "rc4", "say": "No one decided this. It grows out of the gap.", "sub": "No one decided this. It grows out of the gap." }
+    {
+     "id": "rc1",
+     "say": "Third, you lose control of the AI itself.",
+     "sub": "Third, you lose control of the AI itself.",
+     "gap": 0.5
+    },
+    {
+     "id": "rc2",
+     "say": "Agents start other agents.",
+     "sub": "Agents start other agents.",
+     "gap": 0.5
+    },
+    {
+     "id": "rc3",
+     "say": "Swarms of them roam the internet, acting without anyone's consent.",
+     "sub": "Swarms of them roam the internet, acting without anyone's consent.",
+     "gap": 0.6
+    },
+    {
+     "id": "rc4",
+     "say": "And nobody signed off on any of it.",
+     "sub": "And nobody signed off on any of it."
+    }
    ]
   },
   {
-   "id": "resonance", "chapter": 5, "label": "RESONANCE", "lead": 0.6, "tail": 1.6,
+   "id": "today",
+   "chapter": 5,
+   "label": "ALREADY HERE",
+   "lead": 0.6,
+   "tail": 1.4,
    "lines": [
-    { "id": "re1", "say": "Now, close the gap. That's resonance.", "sub": "Now, close the gap. That's resonance.", "gap": 0.6 },
-    { "id": "re2", "say": "The AI shows what it's doing, in plain words, while it works.", "sub": "The AI shows what it's doing, in plain words, while it works.", "gap": 0.5 },
-    { "id": "re3", "say": "It checks in the moment your project starts to drift.", "sub": "It checks in the moment your project starts to drift.", "gap": 0.5 },
-    { "id": "re4", "say": "And nothing important happens without your yes.", "sub": "And nothing important happens without your “yes.”", "gap": 0.6 },
-    { "id": "re5", "say": "You always know what AI is doing, and where you stand.", "sub": "You always know what AI is doing, and where you stand." }
+    {
+     "id": "to1",
+     "say": "Some of this is already changing.",
+     "sub": "Some of this is already changing.",
+     "gap": 0.5
+    },
+    {
+     "id": "to2",
+     "say": "ChatGPT turns math and science into visuals you can play with.",
+     "sub": "ChatGPT turns math and science into visuals you can play with.",
+     "gap": 0.4
+    },
+    {
+     "id": "to3",
+     "say": "Claude draws charts right in the chat, and shows a live task list you can stop.",
+     "sub": "Claude draws charts right in the chat, and shows a live task list you can stop.",
+     "gap": 0.4
+    },
+    {
+     "id": "to4",
+     "say": "Perplexity shows its sources and its steps. Gemini shows you its research plan before it starts.",
+     "sub": "Perplexity shows its sources and its steps. Gemini shows you its research plan before it starts.",
+     "gap": 0.6
+    },
+    {
+     "id": "to5",
+     "say": "These are good first steps. We want to go much further.",
+     "sub": "These are good first steps. We want to go much further."
+    }
    ]
   },
   {
-   "id": "learn", "chapter": 6, "label": "LEARNING", "lead": 0.6, "tail": 1.6,
+   "id": "resonance",
+   "chapter": 6,
+   "label": "NEXT LEVEL",
+   "lead": 0.6,
+   "tail": 1.5,
    "lines": [
-    { "id": "le1", "say": "Resonance helps us learn, too.", "sub": "Resonance helps us learn, too.", "gap": 0.5 },
-    { "id": "le2", "say": "A child asks: why is the sky blue? A typical answer looks like this.", "sub": "A child asks: why is the sky blue? A typical answer looks like this.", "gap": 0.6 },
-    { "id": "le3", "say": "A resonant answer shows it. Sunlight holds every color. And the air scatters the blue all across the sky.", "sub": "A resonant answer shows it. Sunlight holds every color, and the air scatters the blue all across the sky.", "gap": 0.5 },
-    { "id": "le4", "say": "Hard ideas, made clear, in pictures and in words.", "sub": "Hard ideas, made clear, in pictures and in words." }
+    {
+     "id": "re1",
+     "say": "Hue Labs wants to take this to the next level.",
+     "sub": "Hue Labs wants to take this to the next level.",
+     "gap": 0.6
+    },
+    {
+     "id": "re2",
+     "say": "You see every step the AI takes, in plain words, and why it's taking it.",
+     "sub": "You see every step the AI takes, in plain words, and why it's taking it.",
+     "gap": 0.5
+    },
+    {
+     "id": "re3",
+     "say": "You can stop it at any moment, and steer it where you actually want to go.",
+     "sub": "You can stop it at any moment, and steer it where you actually want to go.",
+     "gap": 0.6
+    },
+    {
+     "id": "re4",
+     "say": "And nothing important happens without your yes.",
+     "sub": "And nothing important happens without your yes.",
+     "gap": 0.6
+    },
+    {
+     "id": "re5",
+     "say": "So you always know what the AI is doing, and where you stand.",
+     "sub": "So you always know what the AI is doing, and where you stand."
+    }
    ]
   },
   {
-   "id": "mission", "chapter": 7, "label": "HUE LABS", "lead": 0.6, "tail": 1.2,
+   "id": "learn",
+   "chapter": 7,
+   "label": "LEARNING",
+   "lead": 0.6,
+   "tail": 1.3,
    "lines": [
-    { "id": "mi1", "say": "That's what Hue Labs is working on: closing the gap between humans and AI.", "sub": "That's what Hue Labs is working on: closing the gap between humans and AI.", "gap": 0.5 },
-    { "id": "mi2", "say": "So we stay in control, stay on course, and truly understand what we build.", "sub": "So we stay in control, stay on course, and truly understand what we build." }
+    {
+     "id": "le1",
+     "say": "It changes how we learn, too.",
+     "sub": "It changes how we learn, too.",
+     "gap": 0.5
+    },
+    {
+     "id": "le2",
+     "say": "A child asks: why is the sky blue? A typical answer looks like this.",
+     "sub": "A child asks: why is the sky blue? A typical answer looks like this.",
+     "gap": 0.6
+    },
+    {
+     "id": "le3",
+     "say": "A resonant answer shows it. Sunlight holds every color. And the air scatters the blue all across the sky.",
+     "sub": "A resonant answer shows it. Sunlight holds every color. And the air scatters the blue all across the sky.",
+     "gap": 0.5
+    },
+    {
+     "id": "le4",
+     "say": "Now a ten-year-old gets it. Honestly, so do most adults.",
+     "sub": "Now a ten-year-old gets it. Honestly, so do most adults."
+    }
    ]
   },
   {
-   "id": "logo", "chapter": 7, "label": "", "lead": 0.3, "tail": 4.3,
+   "id": "think",
+   "chapter": 8,
+   "label": "THINKING",
+   "lead": 0.6,
+   "tail": 1.5,
+   "lines": [
+    {
+     "id": "th1",
+     "say": "It can also teach you how to think.",
+     "sub": "It can also teach you how to think.",
+     "gap": 0.5
+    },
+    {
+     "id": "th2",
+     "say": "Say you want to think like an engineer. Take a simple question: will this shelf hold my books? You already know the pieces. What's missing are the links between them.",
+     "sub": "Say you want to think like an engineer. Take a simple question: will this shelf hold my books? You already know the pieces. What's missing are the links between them.",
+     "gap": 0.5
+    },
+    {
+     "id": "th3",
+     "say": "So the AI shows you one link at a time. Break the problem down. Estimate before you calculate. Find the weak point. Check your margin.",
+     "sub": "So the AI shows you one link at a time. Break the problem down. Estimate before you calculate. Find the weak point. Check your margin.",
+     "gap": 0.6
+    },
+    {
+     "id": "th4",
+     "say": "Do that a few times, and the way of thinking becomes yours. It works the same for a mathematician, or a physicist.",
+     "sub": "Do that a few times, and the way of thinking becomes yours. It works the same for a mathematician, or a physicist."
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "chapter": 9,
+   "label": "HUMAN VOICE",
+   "lead": 0.6,
+   "tail": 1.5,
+   "lines": [
+    {
+     "id": "vo1",
+     "say": "We also want AI to stop sounding like AI.",
+     "sub": "We also want AI to stop sounding like AI.",
+     "gap": 0.5
+    },
+    {
+     "id": "vo2",
+     "say": "You've seen this page. A short slogan, a full stop, and one word in a gradient. Seamless. Effortless. Unlock your journey.",
+     "sub": "You've seen this page. A short slogan, a full stop, and one word in a gradient. “Seamless. Effortless. Unlock your journey.”",
+     "gap": 0.5
+    },
+    {
+     "id": "vo3",
+     "say": "It looks finished, but it barely says anything. People don't talk like that.",
+     "sub": "It looks finished, but it barely says anything. People don't talk like that.",
+     "gap": 0.6
+    },
+    {
+     "id": "vo4",
+     "say": "Here's the same page, written the way the studio owner would explain it.",
+     "sub": "Here's the same page, written the way the studio owner would explain it.",
+     "gap": 0.6
+    },
+    {
+     "id": "vo5",
+     "say": "We want AI that explains things the way people do, in decks, websites, products and articles, so everyone can follow.",
+     "sub": "We want AI that explains things the way people do, in decks, websites, products and articles, so everyone can follow."
+    }
+   ]
+  },
+  {
+   "id": "mission",
+   "chapter": 10,
+   "label": "HUE LABS",
+   "lead": 0.6,
+   "tail": 1.3,
+   "lines": [
+    {
+     "id": "mi1",
+     "say": "That's the work at Hue Labs: closing the gap between people and AI.",
+     "sub": "That's the work at Hue Labs: closing the gap between people and AI.",
+     "gap": 0.5
+    },
+    {
+     "id": "mi2",
+     "say": "We want it to help the labs building these models, like Anthropic, OpenAI, Google and Perplexity, make AI that people can follow, steer, and learn from.",
+     "sub": "We want it to help the labs building these models, like Anthropic, OpenAI, Google and Perplexity, make AI that people can follow, steer, and learn from.",
+     "gap": 0.6
+    },
+    {
+     "id": "mi3",
+     "say": "If that matters to you too, follow along.",
+     "sub": "If that matters to you too, follow along."
+    }
+   ]
+  },
+  {
+   "id": "logo",
+   "chapter": 10,
+   "label": "",
+   "lead": 0.3,
+   "tail": 4.3,
    "lines": []
   }
  ]

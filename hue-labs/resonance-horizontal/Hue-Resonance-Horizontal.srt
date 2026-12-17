@@ -1,137 +1,245 @@
 1
-00:00:00,900 --> 00:00:03,384
-Every day, more people build with AI.
+00:00:00,900 --> 00:00:03,973
+Millions of people build
+things with AI every day.
 
 2
-00:00:03,534 --> 00:00:06,248
-Apps. Research. Businesses. Even homework.
+00:00:04,123 --> 00:00:06,850
+Apps, research, whole
+businesses, even homework.
 
 3
-00:00:06,598 --> 00:00:10,584
-But there's a growing gap between
-what AI does and what we understand.
+00:00:07,200 --> 00:00:10,581
+But most of them couldn't tell
+you what the AI actually did.
 
 4
-00:00:12,034 --> 00:00:13,870
-We call this gap: dissonance.
+00:00:12,031 --> 00:00:14,467
+At Hue Labs, we call that gap dissonance.
 
 5
-00:00:14,320 --> 00:00:15,925
+00:00:14,917 --> 00:00:16,520
 You ask for something simple.
 
 6
-00:00:16,275 --> 00:00:20,116
+00:00:16,870 --> 00:00:20,605
 Behind the scenes, the AI takes
 dozens of steps you never see.
 
 7
-00:00:20,366 --> 00:00:22,296
-And all you get back is: “Done.”
+00:00:20,855 --> 00:00:22,695
+And all you get back is “Done.”
 
 8
-00:00:23,046 --> 00:00:24,897
-Dissonance comes with three risks.
+00:00:23,445 --> 00:00:25,544
+That gap causes three kinds of trouble.
 
 9
-00:00:26,547 --> 00:00:29,144
-One: you lose track of
-what is actually running.
+00:00:27,194 --> 00:00:29,841
+First, you lose track of
+what's actually running.
 
 10
-00:00:29,494 --> 00:00:33,578
+00:00:30,191 --> 00:00:34,222
 Which files changed? What data
 left? What did it just pay for?
 
 11
-00:00:34,028 --> 00:00:36,113
-If you can't see it, you can't stop it.
+00:00:34,672 --> 00:00:37,200
+And if nobody tells you, you can't stop it.
 
 12
-00:00:37,963 --> 00:00:40,438
-Two: you lose the direction of your project.
+00:00:38,950 --> 00:00:41,719
+Second, you lose the
+direction of your project.
 
 13
-00:00:40,788 --> 00:00:42,670
+00:00:42,069 --> 00:00:43,944
 Every step looks fine on its own.
 
 14
-00:00:42,920 --> 00:00:46,578
+00:00:44,194 --> 00:00:47,801
 But step by step, the project
 drifts away from what you wanted.
 
 15
-00:00:48,628 --> 00:00:51,196
-Three: you lose control of the AI itself.
+00:00:49,751 --> 00:00:52,255
+Third, you lose control of the AI itself.
 
 16
-00:00:51,546 --> 00:00:53,194
+00:00:52,605 --> 00:00:54,236
 Agents start other agents.
 
 17
-00:00:53,544 --> 00:00:57,531
+00:00:54,586 --> 00:00:58,373
 Swarms of them roam the internet,
 acting without anyone's consent.
 
 18
-00:00:57,981 --> 00:01:00,848
-No one decided this. It
-grows out of the gap.
+00:00:58,823 --> 00:01:00,729
+And nobody signed off on any of it.
 
 19
-00:01:02,898 --> 00:01:05,271
-Now, close the gap. That's resonance.
+00:01:02,679 --> 00:01:04,643
+Some of this is already changing.
 
 20
-00:01:05,721 --> 00:01:09,272
-The AI shows what it's doing,
-in plain words, while it works.
+00:01:04,993 --> 00:01:09,482
+ChatGPT turns math and science
+into visuals you can play with.
 
 21
-00:01:09,622 --> 00:01:12,583
-It checks in the moment your
-project starts to drift.
+00:01:09,732 --> 00:01:14,119
+Claude draws charts right in the chat,
+and shows a live task list you can stop.
 
 22
-00:01:12,933 --> 00:01:15,665
-And nothing important
-happens without your “yes.”
+00:01:14,369 --> 00:01:16,887
+Perplexity shows its sources and its steps.
 
 23
-00:01:16,115 --> 00:01:19,246
-You always know what AI is
-doing, and where you stand.
+00:01:16,927 --> 00:01:20,230
+Gemini shows you its research
+plan before it starts.
 
 24
-00:01:21,296 --> 00:01:23,043
-Resonance helps us learn, too.
+00:01:20,680 --> 00:01:23,680
+These are good first steps.
+We want to go much further.
 
 25
-00:01:23,393 --> 00:01:27,986
+00:01:25,530 --> 00:01:28,062
+Hue Labs wants to take
+this to the next level.
+
+26
+00:01:28,512 --> 00:01:32,831
+You see every step the AI takes, in
+plain words, and why it's taking it.
+
+27
+00:01:33,181 --> 00:01:37,184
+You can stop it at any moment, and
+steer it where you actually want to go.
+
+28
+00:01:37,634 --> 00:01:40,253
+And nothing important
+happens without your yes.
+
+29
+00:01:40,703 --> 00:01:44,063
+So you always know what the AI
+is doing, and where you stand.
+
+30
+00:01:46,013 --> 00:01:47,633
+It changes how we learn, too.
+
+31
+00:01:47,983 --> 00:01:52,474
 A child asks: why is the sky blue?
 A typical answer looks like this.
 
-26
-00:01:28,436 --> 00:01:31,957
+32
+00:01:52,924 --> 00:01:56,226
 A resonant answer shows it.
-Sunlight holds every color,
+Sunlight holds every color.
 
-27
-00:01:31,807 --> 00:01:35,021
-and the air scatters the
+33
+00:01:56,266 --> 00:01:59,454
+And the air scatters the
 blue all across the sky.
 
-28
-00:01:35,371 --> 00:01:38,622
-Hard ideas, made clear,
-in pictures and in words.
+34
+00:01:59,804 --> 00:02:03,483
+Now a ten-year-old gets it.
+Honestly, so do most adults.
 
-29
-00:01:40,672 --> 00:01:45,291
-That's what Hue Labs is working on:
-closing the gap between humans and AI.
+35
+00:02:05,233 --> 00:02:07,016
+It can also teach you how to think.
 
-30
-00:01:45,641 --> 00:01:49,950
-So we stay in control, stay on course,
-and truly understand what we build.
+36
+00:02:07,366 --> 00:02:12,536
+Say you want to think like an engineer. Take a
+simple question: will this shelf hold my books?
+
+37
+00:02:12,576 --> 00:02:16,716
+You already know the pieces. What's
+missing are the links between them.
+
+38
+00:02:17,066 --> 00:02:20,902
+So the AI shows you one link at
+a time. Break the problem down.
+
+39
+00:02:20,942 --> 00:02:25,461
+Estimate before you calculate. Find
+the weak point. Check your margin.
+
+40
+00:02:25,911 --> 00:02:29,426
+Do that a few times, and the
+way of thinking becomes yours.
+
+41
+00:02:29,466 --> 00:02:32,930
+It works the same for a
+mathematician, or a physicist.
+
+42
+00:02:34,880 --> 00:02:37,703
+We also want AI to stop sounding like AI.
+
+43
+00:02:38,053 --> 00:02:41,110
+You've seen this page. A
+short slogan, a full stop,
+
+44
+00:02:41,150 --> 00:02:45,734
+and one word in a gradient. “Seamless.
+Effortless. Unlock your journey.”
+
+45
+00:02:46,084 --> 00:02:49,936
+It looks finished, but it barely says
+anything. People don't talk like that.
+
+46
+00:02:50,386 --> 00:02:54,330
+Here's the same page, written the way
+the studio owner would explain it.
+
+47
+00:02:54,780 --> 00:02:58,469
+We want AI that explains things
+the way people do, in decks,
+
+48
+00:02:58,509 --> 00:03:02,201
+websites, products and articles,
+so everyone can follow.
+
+49
+00:03:04,151 --> 00:03:08,133
+That's the work at Hue Labs: closing
+the gap between people and AI.
+
+50
+00:03:08,483 --> 00:03:13,219
+We want it to help the labs building
+these models, like Anthropic, OpenAI,
+
+51
+00:03:13,259 --> 00:03:18,443
+Google and Perplexity, make AI that
+people can follow, steer, and learn from.
+
+52
+00:03:18,893 --> 00:03:21,250
+If that matters to you too, follow along.
 

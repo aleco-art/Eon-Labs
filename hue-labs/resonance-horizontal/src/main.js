@@ -5,11 +5,11 @@
   const ctx = canvas.getContext('2d');
   const off = document.createElement('canvas'); off.width = W; off.height = H;
   const octx = off.getContext('2d');
-  let TL = null, chapterSpan = {};
+  let TL = null, chapterSpan = {}, nChapters = 8;
   const FADE = 0.45;
 
   function setTimeline(tl) {
-    TL = tl; chapterSpan = {};
+    TL = tl; chapterSpan = {}; nChapters = 1 + Math.max(...TL.scenes.map(s => s.chapter));
     for (const s of TL.scenes) {
       if (s.id === 'logo') continue;
       const c = chapterSpan[s.chapter] || (chapterSpan[s.chapter] = [s.start, s.end]);
@@ -34,8 +34,8 @@
     txt(ctx, 'RESEARCH HYPOTHESIS', 1800, 90, { size: 19, fam: 'mono', color: COL.gray, ls: 2, align: 'right' });
     line(ctx, 120, 124, 1800, 124, COL.rule, 1, 1.5);
     // segmented progress
-    const n = 8, sw = 46, gap = 10, y = 1012;
-    const cur = last ? 7 : s.chapter;
+    const n = nChapters, sw = 46, gap = 10, y = 1012;
+    const cur = last ? n - 1 : s.chapter;
     for (let k = 0; k < n; k++) {
       const x = 120 + k * (sw + gap);
       rrect(ctx, x, y, sw, 5, 2.5); ctx.fillStyle = COL.track; ctx.fill();
