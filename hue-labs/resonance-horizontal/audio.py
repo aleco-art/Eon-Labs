@@ -3,7 +3,10 @@
 - Places every narration clip at its timeline position.
 - Synthesizes a soft ambient pad (D major colours) with a little reverb,
   brighter once the video reaches "resonance", ducked under the voice.
-- Adds soft UI ticks as each AI-ism tag pops in (example 01).
+- Lays a low, beating "dissonance" drone under the gap and the three risks,
+  which dissolves as resonance begins.
+- Adds soft UI ticks for on-screen events (risk flags, the agent swarm,
+  the clicks on "Back on course" and "Allow once").
 - Writes mix.wav (48 kHz stereo) and subs.srt.
 
 Usage: python audio.py <vo_dir> <out_dir>
@@ -22,6 +25,17 @@ N = int(DUR * SR) + SR // 10
 t = np.arange(N) / SR
 rng = np.random.default_rng(7)
 scene = {s["id"]: s for s in TL["scenes"]}
+
+def at(sid, x=0.0):
+    """Scene-relative time -> absolute time."""
+    return scene[sid]["start"] + x
+
+def cue(sid, lid):
+    return scene[sid]["cues"][lid]
+
+def onset(sid, lid, k, fallback):
+    p = cue(sid, lid).get("ph") or []
+    return p[k] if k < len(p) else cue(sid, lid)["start"] + fallback
 
 # ---------------------------------------------------------------- narration
 vo = np.zeros(N, dtype=np.float64)
@@ -100,7 +114,7 @@ for m in [38, 50, 57, 61, 64, 69, 73]:
 
 # gentle plucks (thinking texture) through the examples
 pl = np.zeros(N)
-p0, p1 = scene["voice"]["start"] + 0.5, scene["close"]["end"] - 1.0
+p0, p1 = at("resonance", 0.5), scene["mission"]["end"] - 1.0
 step = 60 / 80 * 2  # every half bar at 80 bpm
 k = 0
 for s in np.arange(p0, p1, step):
@@ -112,6 +126,23 @@ for s in np.arange(p0, p1, step):
     v = (np.sin(2 * np.pi * midi(m) * tt2) + 0.25 * np.sin(4 * np.pi * midi(m) * tt2)) * np.exp(-tt2 / 0.45) * (1 - np.exp(-tt2 / 0.004))
     pl[a:a + len(v)] += v * (0.6 + 0.4 * rng.random())
 pad_l += pl * 0.18; pad_r += pl * 0.18
+
+# dissonance drone: a beating minor second over a low A, from the moment the
+# hidden work appears until resonance begins (mirrors the story's "gap")
+d0 = at("gap", cue("gap", "ga3")["start"] - 1.0)
+d1 = scene["resonance"]["start"]
+grow = np.interp(t, [d0, d0 + 3, scene["risk1"]["start"], scene["risk3"]["start"], d1 - 0.6, d1 + 1.6],
+                 [0, 0.55, 0.7, 1.0, 1.0, 0.0])
+idx = np.nonzero(grow > 0)[0]; tt = t[idx]
+swell = 0.8 + 0.2 * np.sin(2 * np.pi * 0.11 * tt)
+dr = (0.30 * np.sin(2 * np.pi * 110.0 * tt)
+      + 0.16 * np.sin(2 * np.pi * 146.83 * tt) + 0.16 * np.sin(2 * np.pi * 155.56 * tt + 1.3)
+      + 0.05 * np.sin(2 * np.pi * 293.66 * tt + 0.4) + 0.05 * np.sin(2 * np.pi * 311.13 * tt + 2.1))
+dr *= grow[idx] * swell * 2.4
+pad_l[idx] += dr * 0.55; pad_r[idx] += dr * 0.45
+# pull the major pad back while the drone is up, so the risks feel unresolved
+calm = 1 - 0.35 * np.clip(grow, 0, 1)
+pad_l *= calm; pad_r *= calm
 
 # reverb: decaying stereo noise impulse response
 L = int(3.2 * SR); ti = np.arange(L) / SR
@@ -136,18 +167,34 @@ for i in range(0, N, 32):  # control rate
     duck[i:i + 32] = g
 music *= (1 - 0.45 * duck)[:, None]
 
-# soft UI ticks as each AI-ism tag pops in (times mirror SCENES.voice)
-def click(at, amp=0.35):
-    a = int(at * SR); L = int(0.05 * SR)
-    tt3 = np.arange(L) / SR
-    c = (np.sin(2 * np.pi * 2300 * tt3) * np.exp(-tt3 / 0.006) + 0.6 * rng.standard_normal(L) * np.exp(-tt3 / 0.002))
-    return a, c * amp
+# soft UI ticks on on-screen events (times mirror src/scenes.js)
 clicks = np.zeros(N)
-vs = scene["voice"]; ph2 = vs["cues"]["v2"]["ph"]; v3 = vs["cues"]["v3"]["start"]
-tag_times = [ph2[0], ph2[1], ph2[2], v3 + 0.25, v3 + 0.75, v3 + 1.25, v3 + 1.75]
-for at in tag_times:
-    a, c = click(vs["start"] + at, 0.2)
-    clicks[a:a + len(c)] += c
+def tick(when, amp=0.2, freq=2300.0, decay=0.006):
+    a = int(when * SR); L = min(int(0.06 * SR), N - a)
+    if a < 0 or L <= 0:
+        return
+    tt3 = np.arange(L) / SR
+    c = np.sin(2 * np.pi * freq * tt3) * np.exp(-tt3 / decay) + 0.6 * rng.standard_normal(L) * np.exp(-tt3 / 0.002)
+    clicks[a:a + L] += c * amp
+
+# dissonance: "Done!" lands, then the three risk pills
+tick(at("gap", onset("gap", "ga4", 1, 1.4) - 0.05), 0.22, 1800)
+g5 = cue("gap", "ga5")["start"]
+for k in range(3):
+    tick(at("gap", g5 + 0.9 + k * 0.28), 0.18, 1500)
+# risk 01: each question flags a line in the log
+for k in range(3):
+    tick(at("risk1", onset("risk1", "ra2", k, 1.4 * k) + 0.35), 0.2, 1400)
+# risk 03: the link to you snaps, then every agent spawning (a growing crackle)
+tick(at("risk3", onset("risk3", "rc1", 1, 0.5)), 0.32, 700, 0.02)
+c1, c2, c3 = (cue("risk3", i)["start"] for i in ("rc1", "rc2", "rc3"))
+tg = [c1 + 0.3, c2 + 0.25, c2 + 0.95, c3 + 0.2, c3 + 1.2]
+for g, n in enumerate([1, 3, 9, 27, 81]):
+    for k in range(n):
+        tick(at("risk3", tg[g] + k * (0.018 if g >= 3 else 0.06)), 0.16 if g < 3 else (0.06 if g == 3 else 0.04), 1200 + 900 * rng.random())
+# resonance: the user clicks "Back on course" and "Allow once"
+tick(at("resonance", onset("resonance", "re3", 1, 1.3) + 1.0), 0.3, 2400)
+tick(at("resonance", onset("resonance", "re4", 1, 1.7) - 0.1), 0.3, 2400)
 clicks = sosfilt(butter(2, [900, 7000], "band", fs=SR, output="sos"), clicks)
 
 MUSIC_GAIN = 10 ** (-19 / 20)  # bed sits well under the voice

@@ -4,362 +4,76 @@
  "fps": 30,
  "scenes": [
   {
-   "id": "intro",
-   "chapter": 0,
-   "label": "THE PROBLEM",
-   "lead": 0.9,
-   "tail": 0.9,
+   "id": "intro", "chapter": 0, "label": "HUMANS × AI", "lead": 0.9, "tail": 1.0,
    "lines": [
-    {
-     "id": "i1",
-     "say": "AI can now answer almost any question.",
-     "sub": "AI can now answer almost any question."
-    },
-    {
-     "id": "i2",
-     "say": "But an answer is not the same as understanding.",
-     "sub": "But an answer is not the same as understanding.",
-     "gap": 0.2
-    }
+    { "id": "in1", "say": "Every day, more people build with AI.", "sub": "Every day, more people build with AI." },
+    { "id": "in2", "say": "Apps. Research. Businesses. Even homework.", "sub": "Apps. Research. Businesses. Even homework.", "gap": 0.5 },
+    { "id": "in3", "say": "But there's a growing gap between what AI does, and what we understand.", "sub": "But there's a growing gap between what AI does and what we understand." }
    ]
   },
   {
-   "id": "wall",
-   "chapter": 0,
-   "label": "THE PROBLEM",
-   "lead": 0.6,
-   "tail": 1.0,
+   "id": "gap", "chapter": 1, "label": "DISSONANCE", "lead": 0.6, "tail": 1.2,
    "lines": [
-    {
-     "id": "w1",
-     "say": "Ask it something complex, and you get this.",
-     "sub": "Ask it something complex, and you get this.",
-     "gap": 1.1
-    },
-    {
-     "id": "w2",
-     "say": "A wall of text. Correct, complete... and hard to absorb.",
-     "sub": "A wall of text. Correct, complete — and hard to absorb."
-    }
+    { "id": "ga1", "say": "We call this gap: dissonance.", "sub": "We call this gap: dissonance.", "gap": 0.6 },
+    { "id": "ga2", "say": "You ask for something simple.", "sub": "You ask for something simple.", "gap": 0.5 },
+    { "id": "ga3", "say": "Behind the scenes, the AI takes dozens of steps you never see.", "sub": "Behind the scenes, the AI takes dozens of steps you never see.", "gap": 0.4 },
+    { "id": "ga4", "say": "And all you get back is: done.", "sub": "And all you get back is: “Done.”", "gap": 0.9 },
+    { "id": "ga5", "say": "Dissonance comes with three risks.", "sub": "Dissonance comes with three risks." }
    ]
   },
   {
-   "id": "channel",
-   "chapter": 1,
-   "label": "THE CHANNEL",
-   "lead": 0.6,
-   "tail": 1.0,
+   "id": "risk1", "chapter": 2, "label": "RISK 01 · WHAT'S RUNNING", "lead": 0.6, "tail": 1.4,
    "lines": [
-    {
-     "id": "c1",
-     "say": "The bottleneck is no longer intelligence.",
-     "sub": "The bottleneck is no longer intelligence."
-    },
-    {
-     "id": "c2",
-     "say": "It's the channel between the model and the mind.",
-     "sub": "It's the channel between the model and the mind.",
-     "gap": 0.9
-    },
-    {
-     "id": "h1",
-     "say": "Our hypothesis: when AI chooses how to explain, not just what to say,",
-     "sub": "Our hypothesis: when AI chooses how to explain, not just what to say,",
-     "gap": 0.15
-    },
-    {
-     "id": "h2",
-     "say": "understanding could arrive up to fifty times faster.",
-     "sub": "understanding could arrive up to 50× faster.",
-     "gap": 0.6
-    },
-    {
-     "id": "h3",
-     "say": "Today's assistants already offer analogies, and the occasional diagram. Here's what comes next.",
-     "sub": "Today's assistants already offer analogies, and the occasional diagram. Here's what comes next."
-    }
+    { "id": "ra1", "say": "One. You lose track of what is actually running.", "sub": "One: you lose track of what is actually running.", "gap": 0.5 },
+    { "id": "ra2", "say": "Which files changed? ... What data left? ... What did it just pay for?", "sub": "Which files changed? What data left? What did it just pay for?", "gap": 0.6 },
+    { "id": "ra3", "say": "If you can't see it, you can't stop it.", "sub": "If you can't see it, you can't stop it." }
    ]
   },
   {
-   "id": "voice",
-   "chapter": 2,
-   "label": "EXAMPLE 01 · HUMAN VOICE",
-   "lead": 0.5,
-   "tail": 2.2,
+   "id": "risk2", "chapter": 3, "label": "RISK 02 · DIRECTION", "lead": 0.6, "tail": 1.6,
    "lines": [
-    {
-     "id": "v1",
-     "say": "One. Make the AI-isms disappear.",
-     "sub": "One: make the AI-isms disappear.",
-     "gap": 0.6
-    },
-    {
-     "id": "v2",
-     "say": "Great question! ... Let's dive in! ... It's important to note...",
-     "sub": "“Great question!” “Let's dive in!” “It's important to note…”",
-     "gap": 0.5
-    },
-    {
-     "id": "v3",
-     "say": "Filler that tells you a machine wrote it, and buries the point.",
-     "sub": "Filler that tells you a machine wrote it, and buries the point.",
-     "gap": 0.6
-    },
-    {
-     "id": "v4",
-     "say": "Strip it away, and what's left sounds like a person who actually knows the subject.",
-     "sub": "Strip it away, and what's left sounds like a person who actually knows the subject."
-    }
+    { "id": "rb1", "say": "Two. You lose the direction of your project.", "sub": "Two: you lose the direction of your project.", "gap": 0.5 },
+    { "id": "rb2", "say": "Every step looks fine on its own.", "sub": "Every step looks fine on its own.", "gap": 0.4 },
+    { "id": "rb3", "say": "But step by step, the project drifts away from what you wanted.", "sub": "But step by step, the project drifts away from what you wanted." }
    ]
   },
   {
-   "id": "physics",
-   "chapter": 3,
-   "label": "EXAMPLE 02 · VISIBLE MATH",
-   "lead": 0.5,
-   "tail": 2.4,
+   "id": "risk3", "chapter": 4, "label": "RISK 03 · CONTROL", "lead": 0.6, "tail": 1.6,
    "lines": [
-    {
-     "id": "p1",
-     "say": "Two. Make the math visible.",
-     "sub": "Two: make the math visible.",
-     "gap": 0.5
-    },
-    {
-     "id": "p2",
-     "say": "Why does time slow down when you move fast? Most answers hand you this formula.",
-     "sub": "Why does time slow down when you move fast? Most answers hand you this formula.",
-     "gap": 0.6
-    },
-    {
-     "id": "p3",
-     "say": "Instead, watch a clock made of light, bouncing between two mirrors.",
-     "sub": "Instead, watch a clock made of light, bouncing between two mirrors.",
-     "gap": 0.5
-    },
-    {
-     "id": "p4",
-     "say": "When the clock moves, the light has to travel a longer, diagonal path.",
-     "sub": "When the clock moves, the light has to travel a longer, diagonal path.",
-     "gap": 0.4
-    },
-    {
-     "id": "p5",
-     "say": "Light can't go any faster, so every tick takes longer.",
-     "sub": "Light can't go any faster, so every tick takes longer.",
-     "gap": 0.7
-    },
-    {
-     "id": "p6",
-     "say": "And the formula falls right out of the triangle.",
-     "sub": "And the formula falls right out of the triangle."
-    }
+    { "id": "rc1", "say": "Three. You lose control of the AI itself.", "sub": "Three: you lose control of the AI itself.", "gap": 0.5 },
+    { "id": "rc2", "say": "Agents start other agents.", "sub": "Agents start other agents.", "gap": 0.5 },
+    { "id": "rc3", "say": "Swarms of them roam the internet, acting without anyone's consent.", "sub": "Swarms of them roam the internet, acting without anyone's consent.", "gap": 0.6 },
+    { "id": "rc4", "say": "No one decided this. It grows out of the gap.", "sub": "No one decided this. It grows out of the gap." }
    ]
   },
   {
-   "id": "code",
-   "chapter": 4,
-   "label": "EXAMPLE 03 · LIVING CODE",
-   "lead": 0.5,
-   "tail": 2.0,
+   "id": "resonance", "chapter": 5, "label": "RESONANCE", "lead": 0.6, "tail": 1.6,
    "lines": [
-    {
-     "id": "k1",
-     "say": "Three. Explain code by running it.",
-     "sub": "Three: explain code by running it.",
-     "gap": 0.5
-    },
-    {
-     "id": "k2",
-     "say": "This single line is hard to read. So don't read it. Watch it work.",
-     "sub": "This single line is hard to read. So don't read it. Watch it work.",
-     "gap": 0.4
-    },
-    {
-     "id": "k3",
-     "say": "Take the first number. Smaller ones go left. Bigger ones go right.",
-     "sub": "Take the first number. Smaller ones go left. Bigger ones go right.",
-     "gap": 0.4
-    },
-    {
-     "id": "k4",
-     "say": "Repeat on each side, until every piece is in order.",
-     "sub": "Repeat on each side, until every piece is in order.",
-     "gap": 0.6
-    },
-    {
-     "id": "k5",
-     "say": "That's quicksort, and every step stays linked to the code that does it.",
-     "sub": "That's quicksort, and every step stays linked to the code that does it."
-    }
+    { "id": "re1", "say": "Now, close the gap. That's resonance.", "sub": "Now, close the gap. That's resonance.", "gap": 0.6 },
+    { "id": "re2", "say": "The AI shows what it's doing, in plain words, while it works.", "sub": "The AI shows what it's doing, in plain words, while it works.", "gap": 0.5 },
+    { "id": "re3", "say": "It checks in the moment your project starts to drift.", "sub": "It checks in the moment your project starts to drift.", "gap": 0.5 },
+    { "id": "re4", "say": "And nothing important happens without your yes.", "sub": "And nothing important happens without your “yes.”", "gap": 0.6 },
+    { "id": "re5", "say": "You always know what AI is doing, and where you stand.", "sub": "You always know what AI is doing, and where you stand." }
    ]
   },
   {
-   "id": "sky",
-   "chapter": 5,
-   "label": "EXAMPLE 04 · DECONSTRUCTION",
-   "lead": 0.5,
-   "tail": 2.2,
+   "id": "learn", "chapter": 6, "label": "LEARNING", "lead": 0.6, "tail": 1.6,
    "lines": [
-    {
-     "id": "s1",
-     "say": "Four. Deconstruct the phenomenon.",
-     "sub": "Four: deconstruct the phenomenon.",
-     "gap": 0.5
-    },
-    {
-     "id": "s2",
-     "say": "Why is the sky blue?",
-     "sub": "Why is the sky blue?",
-     "gap": 0.5
-    },
-    {
-     "id": "s3",
-     "say": "Sunlight carries every color.",
-     "sub": "Sunlight carries every color.",
-     "gap": 0.4
-    },
-    {
-     "id": "s4",
-     "say": "Air molecules scatter blue light about five times more than red.",
-     "sub": "Air molecules scatter blue light about five times more than red.",
-     "gap": 0.4
-    },
-    {
-     "id": "s5",
-     "say": "So blue bounces across the whole sky, and reaches you from every direction.",
-     "sub": "So blue bounces across the whole sky, and reaches you from every direction.",
-     "gap": 0.7
-    },
-    {
-     "id": "s6",
-     "say": "At sunset, light crosses far more air. The blue is scattered away, and red is what's left.",
-     "sub": "At sunset, light crosses far more air. The blue is scattered away, and red is what's left."
-    }
+    { "id": "le1", "say": "Resonance helps us learn, too.", "sub": "Resonance helps us learn, too.", "gap": 0.5 },
+    { "id": "le2", "say": "A child asks: why is the sky blue? A typical answer looks like this.", "sub": "A child asks: why is the sky blue? A typical answer looks like this.", "gap": 0.6 },
+    { "id": "le3", "say": "A resonant answer shows it. Sunlight holds every color. And the air scatters the blue all across the sky.", "sub": "A resonant answer shows it. Sunlight holds every color, and the air scatters the blue all across the sky.", "gap": 0.5 },
+    { "id": "le4", "say": "Hard ideas, made clear, in pictures and in words.", "sub": "Hard ideas, made clear, in pictures and in words." }
    ]
   },
   {
-   "id": "minds",
-   "chapter": 6,
-   "label": "EXAMPLE 05 · MIND-FIT",
-   "lead": 0.5,
-   "tail": 2.4,
+   "id": "mission", "chapter": 7, "label": "HUE LABS", "lead": 0.6, "tail": 1.2,
    "lines": [
-    {
-     "id": "n1",
-     "say": "Five. Fit the mind, not the average.",
-     "sub": "Five: fit the mind, not the average.",
-     "gap": 0.5
-    },
-    {
-     "id": "n2",
-     "say": "One idea: entropy.",
-     "sub": "One idea: entropy.",
-     "gap": 0.5
-    },
-    {
-     "id": "n3",
-     "say": "For a ten-year-old, it's a bedroom that gets messy on its own, but never tidies itself.",
-     "sub": "For a 10-year-old, it's a bedroom that gets messy on its own, but never tidies itself.",
-     "gap": 0.4
-    },
-    {
-     "id": "n4",
-     "say": "For a physicist, it's a count of microstates.",
-     "sub": "For a physicist, it's a count of microstates.",
-     "gap": 0.4
-    },
-    {
-     "id": "n5",
-     "say": "For someone with ADHD, it's three short steps, one at a time.",
-     "sub": "For someone with ADHD, it's three short steps, one at a time.",
-     "gap": 0.6
-    },
-    {
-     "id": "n6",
-     "say": "Same truth, shaped to the person in front of it.",
-     "sub": "Same truth, shaped to the person in front of it."
-    }
+    { "id": "mi1", "say": "That's what Hue Labs is working on: closing the gap between humans and AI.", "sub": "That's what Hue Labs is working on: closing the gap between humans and AI.", "gap": 0.5 },
+    { "id": "mi2", "say": "So we stay in control, stay on course, and truly understand what we build.", "sub": "So we stay in control, stay on course, and truly understand what we build." }
    ]
   },
   {
-   "id": "resonance",
-   "chapter": 7,
-   "label": "CONCEPTUAL MODEL",
-   "lead": 0.6,
-   "tail": 1.6,
-   "lines": [
-    {
-     "id": "r1",
-     "say": "A human voice. Visible math. Living code. Deconstructed phenomena. And explanations that fit each mind.",
-     "sub": "A human voice. Visible math. Living code. Deconstructed phenomena. And explanations that fit each mind.",
-     "gap": 0.5
-    },
-    {
-     "id": "r2",
-     "say": "Together, they turn dissonance into resonance.",
-     "sub": "Together, they turn dissonance into resonance."
-    }
-   ]
-  },
-  {
-   "id": "impact",
-   "chapter": 7,
-   "label": "POTENTIAL IMPACT",
-   "lead": 0.6,
-   "tail": 1.4,
-   "lines": [
-    {
-     "id": "m1",
-     "say": "A patient who truly understands their diagnosis.",
-     "sub": "A patient who truly understands their diagnosis.",
-     "gap": 0.35
-    },
-    {
-     "id": "m2",
-     "say": "A student who sees calculus, instead of memorizing it.",
-     "sub": "A student who sees calculus, instead of memorizing it.",
-     "gap": 0.35
-    },
-    {
-     "id": "m3",
-     "say": "An engineer who grasps a million-line codebase in an afternoon.",
-     "sub": "An engineer who grasps a million-line codebase in an afternoon.",
-     "gap": 0.35
-    },
-    {
-     "id": "m4",
-     "say": "A team that sees the risk before it decides.",
-     "sub": "A team that sees the risk before it decides."
-    }
-   ]
-  },
-  {
-   "id": "close",
-   "chapter": 7,
-   "label": "HUE LABS",
-   "lead": 0.6,
-   "tail": 1.4,
-   "lines": [
-    {
-     "id": "x1",
-     "say": "At Hue Labs, we research how AI can communicate,",
-     "sub": "At Hue Labs, we research how AI can communicate,",
-     "gap": 0.2
-    },
-    {
-     "id": "x2",
-     "say": "not just correctly, but in ways people truly understand.",
-     "sub": "not just correctly, but in ways people truly understand."
-    }
-   ]
-  },
-  {
-   "id": "logo",
-   "chapter": 7,
-   "label": "",
-   "lead": 4.6,
-   "tail": 0.0,
+   "id": "logo", "chapter": 7, "label": "", "lead": 0.3, "tail": 4.3,
    "lines": []
   }
  ]

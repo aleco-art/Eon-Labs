@@ -1,28 +1,29 @@
 # Hue Labs: Human × AI Resonance (horizontal, 16:9)
 
-A 3:08 explainer that extends the original vertical "Hue Resonance" teaser. It keeps
+A 1:56 explainer that extends the original vertical "Hue Resonance" teaser. It keeps
 the same look (white field, purple human network, blue AI lattice, waves, Inter + mono)
-and adds depth: five worked examples of where AI explanation could go *beyond* what
-today's assistants already do (analogies, bullet points, the occasional diagram).
+and tells one clear story: the gap between what AI does and what people understand
+(**dissonance**) creates real risks; closing that gap (**resonance**) keeps people in
+control and helps them learn. Closing that gap is Hue Labs' mission.
 
 **Deliverable:** `Hue-Resonance-Horizontal.mp4`: 1920×1080, 30 fps, H.264 + AAC, -16 LUFS,
-English soft subtitles (mov_text).
+English soft subtitles (mov_text). Same subtitles as a sidecar: `Hue-Resonance-Horizontal.srt`.
 
 ## Story
 
 | # | Scene | Point |
 |---|-------|-------|
-| 1 | Human × AI | AI can answer anything, but an answer ≠ understanding |
-| 2 | Wall of text | A real chat answer streams in: correct, complete, not understood (0 diagrams, 0 examples, 0 checks) |
-| 3 | The channel | The bottleneck is the text channel, not intelligence. Hypothesis: adapt *how* AI explains → up to 50× faster understanding (labelled as a research target to be tested) |
-| 4 | 01 Human voice | Make the AI-isms disappear: a typical answer to "weather vs. climate?" gets its flattery, filler, clichés, list reflex, hedge and sign-off tagged (7 found) and struck out; what is left is a 23-word answer that sounds like a person who knows the subject |
-| 5 | 02 Visible math | Time dilation: instead of handing over γ = 1/√(1 − v²/c²), a light clock at rest and one moving at 0.6c tick side by side (10 vs. 8 ticks); the light's diagonal path forms a triangle and the formula falls out of Pythagoras |
-| 6 | 03 Living code | A one-line recursive quicksort is explained by running it on [5, 2, 8, 1, 9, 3, 7]: pivot, smaller-left, bigger-right, recurse, sorted; every step is labelled with, and highlighted in, the code that does it |
-| 7 | 04 Deconstruction | Why the sky is blue, as a causal chain: sunlight carries every colour → air scatters blue ≈ 5× more than red (λ⁻⁴) → blue reaches you from every direction → at sunset light crosses ≈ 38× more air, blue is scattered away, red is left |
-| 8 | 05 Mind-fit | One idea (entropy) shaped for different minds: a 10-year-old (the messy room), a physicist (S = k_B ln Ω), ADHD-friendly (three short steps, one at a time), dyslexia-friendly (cream background, wide spacing, read aloud). Adapts to prior knowledge and attention, not to "learning styles" |
-| 9 | Resonance | Human voice, visible math, living code, deconstruction and mind-fit turn dissonance into resonance |
-| 10 | Potential impact | Medicine, education, engineering, decisions |
-| 11 | Close + logo | "Not just correct. Understood." |
+| 1 | Humans × AI | More and more people build with AI (apps, research, businesses, homework), and a gap opens between what AI does and what we understand |
+| 2 | Dissonance | You ask for "a booking website for my yoga studio". On the left, all you see is "Done! Your site is live." On the right, the AI's real log streams by and then gets hidden: 47 steps you never saw. Dissonance brings three risks |
+| 3 | Risk 01 · What's running | Which files changed? What data left? What did it just pay for? Each question points at a line in the hidden log (deleted backups, customer list sent out, $49/month plan bought). If you can't see it, you can't stop it |
+| 4 | Risk 02 · Direction | Every step gets a check and "looks fine", but the path bends a little each time and ends far from your goal. Each step: fine. The direction: lost |
+| 5 | Risk 03 · Control | Agents start other agents: 1 → 121, reaching the bank, email, online store, cloud storage, social media and a news site, while your link to them breaks. Approved by a human: 0. No one decided this; it grows out of the gap |
+| 6 | Resonance | Three answers to the three risks. **See what it's doing:** what it's doing now and why, with "you are here" in the plan and a running tally of files changed, data sent and money spent. **Stay on course:** it flags drift ("You're drifting from your goal") and the user steers back. **Nothing runs without your yes:** spending, sending data, deleting files and starting agents always ask first |
+| 7 | Learning | "Why is the sky blue?" asked by a 10-year-old: the typical answer (Rayleigh, λ⁻⁴) loses them at line one; the resonant answer shows it (sunlight holds every color, and the air scatters the blue all across the sky) in a picture plus two plain sentences |
+| 8 | Mission | Hue Labs: closing the gap between humans and AI, so we stay in control, stay on course, and understand what we build |
+| 9 | Logo | HUE LABS: Researching Human–AI Communication |
+
+The log entries, agent counts and services shown are illustrative, not data from a real incident.
 
 ## How it is built
 
@@ -34,8 +35,9 @@ Everything is generated from code, so it can be edited and re-rendered.
 - `index.html` + `src/*.js`: canvas renderer. Each frame is a pure function of time,
   synced to the narration cues. Open `index.html?play` (served over http) to preview.
 - `render.mjs`: renders all frames with headless Chromium (parallel workers) → H.264.
-- `audio.py`: places the narration, synthesizes the ambient pad (ducked under the voice)
-  and soft UI ticks, and writes the subtitles.
+- `audio.py`: places the narration, synthesizes the ambient pad (ducked under the voice),
+  a low "dissonance" drone under the risks that dissolves at resonance, and soft UI ticks
+  on on-screen events; writes the subtitles.
 
 ### Rebuild
 

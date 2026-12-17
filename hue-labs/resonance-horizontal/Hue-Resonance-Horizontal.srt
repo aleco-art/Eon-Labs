@@ -1,223 +1,137 @@
 1
-00:00:00,900 --> 00:00:03,481
-AI can now answer almost any question.
+00:00:00,900 --> 00:00:03,384
+Every day, more people build with AI.
 
 2
-00:00:03,631 --> 00:00:06,477
-But an answer is not the
-same as understanding.
+00:00:03,534 --> 00:00:06,248
+Apps. Research. Businesses. Even homework.
 
 3
-00:00:07,827 --> 00:00:10,268
-Ask it something complex, and you get this.
+00:00:06,598 --> 00:00:10,584
+But there's a growing gap between
+what AI does and what we understand.
 
 4
-00:00:11,218 --> 00:00:14,961
-A wall of text. Correct,
-complete — and hard to absorb.
+00:00:12,034 --> 00:00:13,870
+We call this gap: dissonance.
 
 5
-00:00:16,411 --> 00:00:18,946
-The bottleneck is no longer intelligence.
+00:00:14,320 --> 00:00:15,925
+You ask for something simple.
 
 6
-00:00:19,096 --> 00:00:21,536
-It's the channel between
-the model and the mind.
+00:00:16,275 --> 00:00:20,116
+Behind the scenes, the AI takes
+dozens of steps you never see.
 
 7
-00:00:22,286 --> 00:00:26,922
-Our hypothesis: when AI chooses how
-to explain, not just what to say,
+00:00:20,366 --> 00:00:22,296
+And all you get back is: “Done.”
 
 8
-00:00:26,922 --> 00:00:29,994
-understanding could arrive up to 50× faster.
+00:00:23,046 --> 00:00:24,897
+Dissonance comes with three risks.
 
 9
-00:00:30,444 --> 00:00:33,229
-Today's assistants already offer analogies,
+00:00:26,547 --> 00:00:29,144
+One: you lose track of
+what is actually running.
 
 10
-00:00:33,079 --> 00:00:36,415
-and the occasional diagram.
-Here's what comes next.
+00:00:29,494 --> 00:00:33,578
+Which files changed? What data
+left? What did it just pay for?
 
 11
-00:00:37,765 --> 00:00:40,097
-One: make the AI-isms disappear.
+00:00:34,028 --> 00:00:36,113
+If you can't see it, you can't stop it.
 
 12
-00:00:40,547 --> 00:00:44,041
-“Great question!” “Let's dive
-in!” “It's important to note…”
+00:00:37,963 --> 00:00:40,438
+Two: you lose the direction of your project.
 
 13
-00:00:44,391 --> 00:00:47,658
-Filler that tells you a machine
-wrote it, and buries the point.
+00:00:40,788 --> 00:00:42,670
+Every step looks fine on its own.
 
 14
-00:00:48,108 --> 00:00:52,911
-Strip it away, and what's left sounds like
-a person who actually knows the subject.
+00:00:42,920 --> 00:00:46,578
+But step by step, the project
+drifts away from what you wanted.
 
 15
-00:00:55,461 --> 00:00:57,155
-Two: make the math visible.
+00:00:48,628 --> 00:00:51,196
+Three: you lose control of the AI itself.
 
 16
-00:00:57,505 --> 00:01:02,070
-Why does time slow down when you move
-fast? Most answers hand you this formula.
+00:00:51,546 --> 00:00:53,194
+Agents start other agents.
 
 17
-00:01:02,520 --> 00:01:06,305
-Instead, watch a clock made of
-light, bouncing between two mirrors.
+00:00:53,544 --> 00:00:57,531
+Swarms of them roam the internet,
+acting without anyone's consent.
 
 18
-00:01:06,655 --> 00:01:10,829
-When the clock moves, the light has
-to travel a longer, diagonal path.
+00:00:57,981 --> 00:01:00,848
+No one decided this. It
+grows out of the gap.
 
 19
-00:01:11,079 --> 00:01:14,322
-Light can't go any faster,
-so every tick takes longer.
+00:01:02,898 --> 00:01:05,271
+Now, close the gap. That's resonance.
 
 20
-00:01:14,872 --> 00:01:17,438
-And the formula falls
-right out of the triangle.
+00:01:05,721 --> 00:01:09,272
+The AI shows what it's doing,
+in plain words, while it works.
 
 21
-00:01:20,188 --> 00:01:22,414
-Three: explain code by running it.
+00:01:09,622 --> 00:01:12,583
+It checks in the moment your
+project starts to drift.
 
 22
-00:01:22,764 --> 00:01:26,723
-This single line is hard to read.
-So don't read it. Watch it work.
+00:01:12,933 --> 00:01:15,665
+And nothing important
+happens without your “yes.”
 
 23
-00:01:26,973 --> 00:01:31,113
-Take the first number. Smaller
-ones go left. Bigger ones go right.
+00:01:16,115 --> 00:01:19,246
+You always know what AI is
+doing, and where you stand.
 
 24
-00:01:31,363 --> 00:01:34,439
-Repeat on each side, until
-every piece is in order.
+00:01:21,296 --> 00:01:23,043
+Resonance helps us learn, too.
 
 25
-00:01:34,889 --> 00:01:38,520
-That's quicksort, and every step
-stays linked to the code that does it.
+00:01:23,393 --> 00:01:27,986
+A child asks: why is the sky blue?
+A typical answer looks like this.
 
 26
-00:01:40,870 --> 00:01:43,014
-Four: deconstruct the phenomenon.
+00:01:28,436 --> 00:01:31,957
+A resonant answer shows it.
+Sunlight holds every color,
 
 27
-00:01:43,364 --> 00:01:44,729
-Why is the sky blue?
+00:01:31,807 --> 00:01:35,021
+and the air scatters the
+blue all across the sky.
 
 28
-00:01:45,079 --> 00:01:46,857
-Sunlight carries every color.
+00:01:35,371 --> 00:01:38,622
+Hard ideas, made clear,
+in pictures and in words.
 
 29
-00:01:47,107 --> 00:01:50,935
-Air molecules scatter blue light
-about five times more than red.
+00:01:40,672 --> 00:01:45,291
+That's what Hue Labs is working on:
+closing the gap between humans and AI.
 
 30
-00:01:51,185 --> 00:01:55,538
-So blue bounces across the whole sky,
-and reaches you from every direction.
-
-31
-00:01:56,088 --> 00:01:58,513
-At sunset, light crosses far more air.
-
-32
-00:01:58,363 --> 00:02:01,625
-The blue is scattered away,
-and red is what's left.
-
-33
-00:02:04,175 --> 00:02:06,437
-Five: fit the mind, not the average.
-
-34
-00:02:06,787 --> 00:02:08,456
-One idea: entropy.
-
-35
-00:02:08,806 --> 00:02:12,737
-For a 10-year-old, it's a bedroom
-that gets messy on its own,
-
-36
-00:02:12,587 --> 00:02:14,286
-but never tidies itself.
-
-37
-00:02:14,536 --> 00:02:17,328
-For a physicist, it's
-a count of microstates.
-
-38
-00:02:17,578 --> 00:02:21,730
-For someone with ADHD, it's
-three short steps, one at a time.
-
-39
-00:02:22,180 --> 00:02:24,765
-Same truth, shaped to the
-person in front of it.
-
-40
-00:02:27,615 --> 00:02:30,717
-A human voice. Visible math. Living code.
-
-41
-00:02:30,567 --> 00:02:35,180
-Deconstructed phenomena. And
-explanations that fit each mind.
-
-42
-00:02:35,530 --> 00:02:38,196
-Together, they turn
-dissonance into resonance.
-
-43
-00:02:40,246 --> 00:02:43,339
-A patient who truly
-understands their diagnosis.
-
-44
-00:02:43,539 --> 00:02:46,890
-A student who sees calculus,
-instead of memorizing it.
-
-45
-00:02:47,090 --> 00:02:51,024
-An engineer who grasps a million-line
-codebase in an afternoon.
-
-46
-00:02:51,224 --> 00:02:53,800
-A team that sees the risk before it decides.
-
-47
-00:02:55,650 --> 00:02:58,952
-At Hue Labs, we research
-how AI can communicate,
-
-48
-00:02:59,002 --> 00:03:02,490
-not just correctly, but in
-ways people truly understand.
+00:01:45,641 --> 00:01:49,950
+So we stay in control, stay on course,
+and truly understand what we build.
 
