@@ -1,0 +1,706 @@
+{
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": 0,
+   "label": "THE PROBLEM",
+   "start": 0.0,
+   "end": 7.227,
+   "cues": {
+    "i1": {
+     "start": 0.9,
+     "end": 3.331,
+     "ph": [
+      0.92
+     ]
+    },
+    "i2": {
+     "start": 3.631,
+     "end": 6.327,
+     "ph": [
+      3.651,
+      4.631
+     ]
+    }
+   }
+  },
+  {
+   "id": "wall",
+   "chapter": 0,
+   "label": "THE PROBLEM",
+   "start": 7.227,
+   "end": 15.811,
+   "cues": {
+    "w1": {
+     "start": 0.6,
+     "end": 2.891,
+     "ph": [
+      0.62,
+      2.12
+     ]
+    },
+    "w2": {
+     "start": 3.991,
+     "end": 7.584,
+     "ph": [
+      4.011,
+      5.151,
+      6.431
+     ]
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "chapter": 1,
+   "label": "THE CHANNEL",
+   "start": 15.811,
+   "end": 32.781,
+   "cues": {
+    "c1": {
+     "start": 0.6,
+     "end": 2.985,
+     "ph": [
+      0.62,
+      1.48
+     ]
+    },
+    "c2": {
+     "start": 3.285,
+     "end": 5.576,
+     "ph": [
+      3.305
+     ]
+    },
+    "h1": {
+     "start": 6.476,
+     "end": 10.961,
+     "ph": [
+      6.496,
+      7.976,
+      9.936
+     ]
+    },
+    "h2": {
+     "start": 11.111,
+     "end": 14.033,
+     "ph": [
+      11.131
+     ]
+    },
+    "h3": {
+     "start": 14.633,
+     "end": 15.97,
+     "ph": [
+      14.653
+     ]
+    }
+   }
+  },
+  {
+   "id": "fourier",
+   "chapter": 2,
+   "label": "EXAMPLE 01 \u00b7 STRUCTURE",
+   "start": 32.781,
+   "end": 46.064,
+   "cues": {
+    "f1": {
+     "start": 0.5,
+     "end": 1.88,
+     "ph": [
+      0.52
+     ]
+    },
+    "f2": {
+     "start": 2.38,
+     "end": 5.071,
+     "ph": [
+      2.4,
+      3.14
+     ]
+    },
+    "f3": {
+     "start": 5.571,
+     "end": 11.083,
+     "ph": [
+      5.591,
+      6.491,
+      7.491,
+      10.291
+     ]
+    }
+   }
+  },
+  {
+   "id": "bayes",
+   "chapter": 3,
+   "label": "EXAMPLE 02 \u00b7 REPRESENTATION",
+   "start": 46.064,
+   "end": 73.429,
+   "cues": {
+    "b1": {
+     "start": 0.5,
+     "end": 2.363,
+     "ph": [
+      0.52,
+      1.02
+     ]
+    },
+    "b2": {
+     "start": 2.863,
+     "end": 8.314,
+     "ph": [
+      2.883,
+      5.823,
+      7.223
+     ]
+    },
+    "b3": {
+     "start": 8.914,
+     "end": 13.32,
+     "ph": [
+      8.934,
+      10.714,
+      11.634
+     ]
+    },
+    "b4": {
+     "start": 13.72,
+     "end": 16.429,
+     "ph": [
+      13.74
+     ]
+    },
+    "b5": {
+     "start": 17.029,
+     "end": 19.396,
+     "ph": [
+      17.049,
+      18.229
+     ]
+    },
+    "b6": {
+     "start": 20.096,
+     "end": 25.766,
+     "ph": [
+      20.116,
+      22.336
+     ]
+    }
+   }
+  },
+  {
+   "id": "analogy",
+   "chapter": 4,
+   "label": "EXAMPLE 03 \u00b7 ANALOGY",
+   "start": 73.429,
+   "end": 90.052,
+   "cues": {
+    "a1": {
+     "start": 0.5,
+     "end": 3.002,
+     "ph": [
+      0.52,
+      1.12
+     ]
+    },
+    "a2": {
+     "start": 3.502,
+     "end": 5.177,
+     "ph": [
+      3.522
+     ]
+    },
+    "a3": {
+     "start": 5.777,
+     "end": 10.009,
+     "ph": [
+      5.797,
+      6.717,
+      8.477
+     ]
+    },
+    "a4": {
+     "start": 10.409,
+     "end": 12.887,
+     "ph": [
+      10.429,
+      11.269
+     ]
+    },
+    "a5": {
+     "start": 13.387,
+     "end": 15.223,
+     "ph": [
+      13.407,
+      14.307
+     ]
+    }
+   }
+  },
+  {
+   "id": "explore",
+   "chapter": 5,
+   "label": "EXAMPLE 04 \u00b7 INTERACTION",
+   "start": 90.052,
+   "end": 102.545,
+   "cues": {
+    "e1": {
+     "start": 0.5,
+     "end": 1.863,
+     "ph": [
+      0.52
+     ]
+    },
+    "e2": {
+     "start": 2.363,
+     "end": 7.019,
+     "ph": [
+      2.383,
+      5.123
+     ]
+    },
+    "e3": {
+     "start": 7.519,
+     "end": 10.493,
+     "ph": [
+      7.539,
+      8.679
+     ]
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "chapter": 6,
+   "label": "EXAMPLE 05 \u00b7 FEEDBACK",
+   "start": 102.545,
+   "end": 116.713,
+   "cues": {
+    "l1": {
+     "start": 0.5,
+     "end": 1.774,
+     "ph": [
+      0.52
+     ]
+    },
+    "l2": {
+     "start": 2.174,
+     "end": 3.949,
+     "ph": [
+      2.194
+     ]
+    },
+    "l3": {
+     "start": 5.549,
+     "end": 10.968,
+     "ph": [
+      5.569,
+      7.589,
+      9.189
+     ]
+    }
+   }
+  },
+  {
+   "id": "resonance",
+   "chapter": 7,
+   "label": "CONCEPTUAL MODEL",
+   "start": 116.713,
+   "end": 125.957,
+   "cues": {
+    "r1": {
+     "start": 0.6,
+     "end": 4.628,
+     "ph": [
+      0.62,
+      2.48,
+      3.26,
+      4.06
+     ]
+    },
+    "r2": {
+     "start": 5.128,
+     "end": 7.644,
+     "ph": [
+      5.148,
+      5.848
+     ]
+    }
+   }
+  },
+  {
+   "id": "impact",
+   "chapter": 7,
+   "label": "POTENTIAL IMPACT",
+   "start": 125.957,
+   "end": 141.362,
+   "cues": {
+    "m1": {
+     "start": 0.6,
+     "end": 3.543,
+     "ph": [
+      0.62,
+      1.42
+     ]
+    },
+    "m2": {
+     "start": 3.893,
+     "end": 7.095,
+     "ph": [
+      3.913,
+      5.873
+     ]
+    },
+    "m3": {
+     "start": 7.445,
+     "end": 11.228,
+     "ph": [
+      7.465,
+      8.465
+     ]
+    },
+    "m4": {
+     "start": 11.578,
+     "end": 14.005,
+     "ph": [
+      11.598
+     ]
+    }
+   }
+  },
+  {
+   "id": "close",
+   "chapter": 7,
+   "label": "HUE LABS",
+   "start": 141.362,
+   "end": 150.051,
+   "cues": {
+    "x1": {
+     "start": 0.6,
+     "end": 3.752,
+     "ph": [
+      0.62,
+      1.68
+     ]
+    },
+    "x2": {
+     "start": 3.952,
+     "end": 7.29,
+     "ph": [
+      3.972,
+      5.272
+     ]
+    }
+   }
+  },
+  {
+   "id": "logo",
+   "chapter": 7,
+   "label": "",
+   "start": 150.051,
+   "end": 154.651,
+   "cues": {}
+  }
+ ],
+ "lines": [
+  {
+   "id": "i1",
+   "scene": "intro",
+   "start": 0.9,
+   "end": 3.331,
+   "sub": "AI can now answer almost any question.",
+   "wav": "i1.wav"
+  },
+  {
+   "id": "i2",
+   "scene": "intro",
+   "start": 3.631,
+   "end": 6.327,
+   "sub": "But an answer is not the same as understanding.",
+   "wav": "i2.wav"
+  },
+  {
+   "id": "w1",
+   "scene": "wall",
+   "start": 7.827,
+   "end": 10.118,
+   "sub": "Ask it something complex, and you get this.",
+   "wav": "w1.wav"
+  },
+  {
+   "id": "w2",
+   "scene": "wall",
+   "start": 11.218,
+   "end": 14.811,
+   "sub": "A wall of text. Correct, complete \u2014 and hard to absorb.",
+   "wav": "w2.wav"
+  },
+  {
+   "id": "c1",
+   "scene": "channel",
+   "start": 16.411,
+   "end": 18.796,
+   "sub": "The bottleneck is no longer intelligence.",
+   "wav": "c1.wav"
+  },
+  {
+   "id": "c2",
+   "scene": "channel",
+   "start": 19.096,
+   "end": 21.386,
+   "sub": "It's the channel between the model and the mind.",
+   "wav": "c2.wav"
+  },
+  {
+   "id": "h1",
+   "scene": "channel",
+   "start": 22.286,
+   "end": 26.772,
+   "sub": "Our hypothesis: when AI chooses how to explain, not just what to say,",
+   "wav": "h1.wav"
+  },
+  {
+   "id": "h2",
+   "scene": "channel",
+   "start": 26.922,
+   "end": 29.844,
+   "sub": "understanding could arrive up to 50\u00d7 faster.",
+   "wav": "h2.wav"
+  },
+  {
+   "id": "h3",
+   "scene": "channel",
+   "start": 30.444,
+   "end": 31.781,
+   "sub": "Here's what that looks like.",
+   "wav": "h3.wav"
+  },
+  {
+   "id": "f1",
+   "scene": "fourier",
+   "start": 33.281,
+   "end": 34.661,
+   "sub": "One: show the mechanism.",
+   "wav": "f1.wav"
+  },
+  {
+   "id": "f2",
+   "scene": "fourier",
+   "start": 35.161,
+   "end": 37.852,
+   "sub": "As text, the Fourier transform is an integral.",
+   "wav": "f2.wav"
+  },
+  {
+   "id": "f3",
+   "scene": "fourier",
+   "start": 38.352,
+   "end": 43.864,
+   "sub": "As a picture, it's simple: any complex signal is just a few pure waves, added together.",
+   "wav": "f3.wav"
+  },
+  {
+   "id": "b1",
+   "scene": "bayes",
+   "start": 46.564,
+   "end": 48.427,
+   "sub": "Two: change the representation.",
+   "wav": "b1.wav"
+  },
+  {
+   "id": "b2",
+   "scene": "bayes",
+   "start": 48.927,
+   "end": 54.378,
+   "sub": "A screening test is about 90% accurate. You test positive. Are you probably sick?",
+   "wav": "b2.wav"
+  },
+  {
+   "id": "b3",
+   "scene": "bayes",
+   "start": 54.978,
+   "end": 59.384,
+   "sub": "Picture a thousand people. Ten are sick, and nine of them test positive.",
+   "wav": "b3.wav"
+  },
+  {
+   "id": "b4",
+   "scene": "bayes",
+   "start": 59.784,
+   "end": 62.493,
+   "sub": "But eighty-nine healthy people test positive too.",
+   "wav": "b4.wav"
+  },
+  {
+   "id": "b5",
+   "scene": "bayes",
+   "start": 63.093,
+   "end": 65.46,
+   "sub": "So your real chance is about one in ten.",
+   "wav": "b5.wav"
+  },
+  {
+   "id": "b6",
+   "scene": "bayes",
+   "start": 66.16,
+   "end": 71.829,
+   "sub": "When doctors learned to see it this way, correct answers jumped from 21% to 87%.",
+   "wav": "b6.wav"
+  },
+  {
+   "id": "a1",
+   "scene": "analogy",
+   "start": 73.929,
+   "end": 76.431,
+   "sub": "Three: build the bridge from what they already know.",
+   "wav": "a1.wav"
+  },
+  {
+   "id": "a2",
+   "scene": "analogy",
+   "start": 76.931,
+   "end": 78.606,
+   "sub": "How does a neural network learn?",
+   "wav": "a2.wav"
+  },
+  {
+   "id": "a3",
+   "scene": "analogy",
+   "start": 79.206,
+   "end": 83.438,
+   "sub": "For a hiker, it's walking downhill in fog, one careful step at a time.",
+   "wav": "a3.wav"
+  },
+  {
+   "id": "a4",
+   "scene": "analogy",
+   "start": 83.838,
+   "end": 86.317,
+   "sub": "For a chef: taste, adjust, taste again.",
+   "wav": "a4.wav"
+  },
+  {
+   "id": "a5",
+   "scene": "analogy",
+   "start": 86.817,
+   "end": 88.652,
+   "sub": "Same truth. A different door in.",
+   "wav": "a5.wav"
+  },
+  {
+   "id": "e1",
+   "scene": "explore",
+   "start": 90.552,
+   "end": 91.915,
+   "sub": "Four: let them touch it.",
+   "wav": "e1.wav"
+  },
+  {
+   "id": "e2",
+   "scene": "explore",
+   "start": 92.415,
+   "end": 97.071,
+   "sub": "Why does a growth rate of 1.1 matter so much more than 0.9?",
+   "wav": "e2.wav"
+  },
+  {
+   "id": "e3",
+   "scene": "explore",
+   "start": 97.571,
+   "end": 100.545,
+   "sub": "Words struggle. Drag a slider, and you feel the cliff.",
+   "wav": "e3.wav"
+  },
+  {
+   "id": "l1",
+   "scene": "loop",
+   "start": 103.045,
+   "end": 104.319,
+   "sub": "Five: close the loop.",
+   "wav": "l1.wav"
+  },
+  {
+   "id": "l2",
+   "scene": "loop",
+   "start": 104.719,
+   "end": 106.494,
+   "sub": "Great teachers check what landed.",
+   "wav": "l2.wav"
+  },
+  {
+   "id": "l3",
+   "scene": "loop",
+   "start": 108.094,
+   "end": 113.513,
+   "sub": "AI can ask one question, spot the misconception, and explain again from a new angle.",
+   "wav": "l3.wav"
+  },
+  {
+   "id": "r1",
+   "scene": "resonance",
+   "start": 117.313,
+   "end": 121.341,
+   "sub": "Structure. Representation. Analogy. Interaction. Feedback.",
+   "wav": "r1.wav"
+  },
+  {
+   "id": "r2",
+   "scene": "resonance",
+   "start": 121.841,
+   "end": 124.357,
+   "sub": "Together, they turn dissonance into resonance.",
+   "wav": "r2.wav"
+  },
+  {
+   "id": "m1",
+   "scene": "impact",
+   "start": 126.557,
+   "end": 129.5,
+   "sub": "A patient who truly understands their diagnosis.",
+   "wav": "m1.wav"
+  },
+  {
+   "id": "m2",
+   "scene": "impact",
+   "start": 129.85,
+   "end": 133.052,
+   "sub": "A student who sees calculus, instead of memorizing it.",
+   "wav": "m2.wav"
+  },
+  {
+   "id": "m3",
+   "scene": "impact",
+   "start": 133.402,
+   "end": 137.185,
+   "sub": "An engineer who grasps a million-line codebase in an afternoon.",
+   "wav": "m3.wav"
+  },
+  {
+   "id": "m4",
+   "scene": "impact",
+   "start": 137.535,
+   "end": 139.962,
+   "sub": "A team that sees the risk before it decides.",
+   "wav": "m4.wav"
+  },
+  {
+   "id": "x1",
+   "scene": "close",
+   "start": 141.962,
+   "end": 145.114,
+   "sub": "At Hue Labs, we research how AI can communicate,",
+   "wav": "x1.wav"
+  },
+  {
+   "id": "x2",
+   "scene": "close",
+   "start": 145.314,
+   "end": 148.651,
+   "sub": "not just correctly, but in ways people truly understand.",
+   "wav": "x2.wav"
+  }
+ ],
+ "duration": 154.651
+}

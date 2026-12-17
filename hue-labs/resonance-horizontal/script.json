@@ -1,0 +1,324 @@
+{
+ "voice": "af_heart",
+ "speed": 0.97,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": 0,
+   "label": "THE PROBLEM",
+   "lead": 0.9,
+   "tail": 0.9,
+   "lines": [
+    {
+     "id": "i1",
+     "say": "AI can now answer almost any question.",
+     "sub": "AI can now answer almost any question."
+    },
+    {
+     "id": "i2",
+     "say": "But an answer is not the same as understanding.",
+     "sub": "But an answer is not the same as understanding.",
+     "gap": 0.2
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "chapter": 0,
+   "label": "THE PROBLEM",
+   "lead": 0.6,
+   "tail": 1.0,
+   "lines": [
+    {
+     "id": "w1",
+     "say": "Ask it something complex, and you get this.",
+     "sub": "Ask it something complex, and you get this.",
+     "gap": 1.1
+    },
+    {
+     "id": "w2",
+     "say": "A wall of text. Correct, complete... and hard to absorb.",
+     "sub": "A wall of text. Correct, complete — and hard to absorb."
+    }
+   ]
+  },
+  {
+   "id": "channel",
+   "chapter": 1,
+   "label": "THE CHANNEL",
+   "lead": 0.6,
+   "tail": 1.0,
+   "lines": [
+    {
+     "id": "c1",
+     "say": "The bottleneck is no longer intelligence.",
+     "sub": "The bottleneck is no longer intelligence."
+    },
+    {
+     "id": "c2",
+     "say": "It's the channel between the model and the mind.",
+     "sub": "It's the channel between the model and the mind.",
+     "gap": 0.9
+    },
+    {
+     "id": "h1",
+     "say": "Our hypothesis: when AI chooses how to explain, not just what to say,",
+     "sub": "Our hypothesis: when AI chooses how to explain, not just what to say,",
+     "gap": 0.15
+    },
+    {
+     "id": "h2",
+     "say": "understanding could arrive up to fifty times faster.",
+     "sub": "understanding could arrive up to 50× faster.",
+     "gap": 0.6
+    },
+    {
+     "id": "h3",
+     "say": "Here's what that looks like.",
+     "sub": "Here's what that looks like."
+    }
+   ]
+  },
+  {
+   "id": "fourier",
+   "chapter": 2,
+   "label": "EXAMPLE 01 · STRUCTURE",
+   "lead": 0.5,
+   "tail": 2.2,
+   "lines": [
+    {
+     "id": "f1",
+     "say": "One. Show the mechanism.",
+     "sub": "One: show the mechanism.",
+     "gap": 0.5
+    },
+    {
+     "id": "f2",
+     "say": "As text, the Fourier transform is an integral.",
+     "sub": "As text, the Fourier transform is an integral.",
+     "gap": 0.5
+    },
+    {
+     "id": "f3",
+     "say": "As a picture, it's simple. Any complex signal is just a few pure waves, added together.",
+     "sub": "As a picture, it's simple: any complex signal is just a few pure waves, added together."
+    }
+   ]
+  },
+  {
+   "id": "bayes",
+   "chapter": 3,
+   "label": "EXAMPLE 02 · REPRESENTATION",
+   "lead": 0.5,
+   "tail": 1.6,
+   "lines": [
+    {
+     "id": "b1",
+     "say": "Two. Change the representation.",
+     "sub": "Two: change the representation.",
+     "gap": 0.5
+    },
+    {
+     "id": "b2",
+     "say": "A screening test is about ninety percent accurate. You test positive. Are you probably sick?",
+     "sub": "A screening test is about 90% accurate. You test positive. Are you probably sick?",
+     "gap": 0.6
+    },
+    {
+     "id": "b3",
+     "say": "Picture a thousand people. Ten are sick, and nine of them test positive.",
+     "sub": "Picture a thousand people. Ten are sick, and nine of them test positive.",
+     "gap": 0.4
+    },
+    {
+     "id": "b4",
+     "say": "But eighty-nine healthy people test positive too.",
+     "sub": "But eighty-nine healthy people test positive too.",
+     "gap": 0.6
+    },
+    {
+     "id": "b5",
+     "say": "So your real chance is about one in ten.",
+     "sub": "So your real chance is about one in ten.",
+     "gap": 0.7
+    },
+    {
+     "id": "b6",
+     "say": "When doctors learned to see it this way, correct answers jumped from twenty-one to eighty-seven percent.",
+     "sub": "When doctors learned to see it this way, correct answers jumped from 21% to 87%."
+    }
+   ]
+  },
+  {
+   "id": "analogy",
+   "chapter": 4,
+   "label": "EXAMPLE 03 · ANALOGY",
+   "lead": 0.5,
+   "tail": 1.4,
+   "lines": [
+    {
+     "id": "a1",
+     "say": "Three. Build the bridge from what they already know.",
+     "sub": "Three: build the bridge from what they already know.",
+     "gap": 0.5
+    },
+    {
+     "id": "a2",
+     "say": "How does a neural network learn?",
+     "sub": "How does a neural network learn?",
+     "gap": 0.6
+    },
+    {
+     "id": "a3",
+     "say": "For a hiker, it's walking downhill in fog, one careful step at a time.",
+     "sub": "For a hiker, it's walking downhill in fog, one careful step at a time.",
+     "gap": 0.4
+    },
+    {
+     "id": "a4",
+     "say": "For a chef: taste, adjust, taste again.",
+     "sub": "For a chef: taste, adjust, taste again.",
+     "gap": 0.5
+    },
+    {
+     "id": "a5",
+     "say": "Same truth. A different door in.",
+     "sub": "Same truth. A different door in."
+    }
+   ]
+  },
+  {
+   "id": "explore",
+   "chapter": 5,
+   "label": "EXAMPLE 04 · INTERACTION",
+   "lead": 0.5,
+   "tail": 2.0,
+   "lines": [
+    {
+     "id": "e1",
+     "say": "Four. Let them touch it.",
+     "sub": "Four: let them touch it.",
+     "gap": 0.5
+    },
+    {
+     "id": "e2",
+     "say": "Why does a growth rate of one point one matter so much more than zero point nine?",
+     "sub": "Why does a growth rate of 1.1 matter so much more than 0.9?",
+     "gap": 0.5
+    },
+    {
+     "id": "e3",
+     "say": "Words struggle. Drag a slider, and you feel the cliff.",
+     "sub": "Words struggle. Drag a slider, and you feel the cliff."
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "chapter": 6,
+   "label": "EXAMPLE 05 · FEEDBACK",
+   "lead": 0.5,
+   "tail": 3.2,
+   "lines": [
+    {
+     "id": "l1",
+     "say": "Five. Close the loop.",
+     "sub": "Five: close the loop.",
+     "gap": 0.4
+    },
+    {
+     "id": "l2",
+     "say": "Great teachers check what landed.",
+     "sub": "Great teachers check what landed.",
+     "gap": 1.6
+    },
+    {
+     "id": "l3",
+     "say": "AI can ask one question, spot the misconception, and explain again from a new angle.",
+     "sub": "AI can ask one question, spot the misconception, and explain again from a new angle."
+    }
+   ]
+  },
+  {
+   "id": "resonance",
+   "chapter": 7,
+   "label": "CONCEPTUAL MODEL",
+   "lead": 0.6,
+   "tail": 1.6,
+   "lines": [
+    {
+     "id": "r1",
+     "say": "Structure. Representation. Analogy. Interaction. Feedback.",
+     "sub": "Structure. Representation. Analogy. Interaction. Feedback.",
+     "gap": 0.5
+    },
+    {
+     "id": "r2",
+     "say": "Together, they turn dissonance into resonance.",
+     "sub": "Together, they turn dissonance into resonance."
+    }
+   ]
+  },
+  {
+   "id": "impact",
+   "chapter": 7,
+   "label": "POTENTIAL IMPACT",
+   "lead": 0.6,
+   "tail": 1.4,
+   "lines": [
+    {
+     "id": "m1",
+     "say": "A patient who truly understands their diagnosis.",
+     "sub": "A patient who truly understands their diagnosis.",
+     "gap": 0.35
+    },
+    {
+     "id": "m2",
+     "say": "A student who sees calculus, instead of memorizing it.",
+     "sub": "A student who sees calculus, instead of memorizing it.",
+     "gap": 0.35
+    },
+    {
+     "id": "m3",
+     "say": "An engineer who grasps a million-line codebase in an afternoon.",
+     "sub": "An engineer who grasps a million-line codebase in an afternoon.",
+     "gap": 0.35
+    },
+    {
+     "id": "m4",
+     "say": "A team that sees the risk before it decides.",
+     "sub": "A team that sees the risk before it decides."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "chapter": 7,
+   "label": "HUE LABS",
+   "lead": 0.6,
+   "tail": 1.4,
+   "lines": [
+    {
+     "id": "x1",
+     "say": "At Hue Labs, we research how AI can communicate,",
+     "sub": "At Hue Labs, we research how AI can communicate,",
+     "gap": 0.2
+    },
+    {
+     "id": "x2",
+     "say": "not just correctly, but in ways people truly understand.",
+     "sub": "not just correctly, but in ways people truly understand."
+    }
+   ]
+  },
+  {
+   "id": "logo",
+   "chapter": 7,
+   "label": "",
+   "lead": 4.6,
+   "tail": 0.0,
+   "lines": []
+  }
+ ]
+}
