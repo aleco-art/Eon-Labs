@@ -1,0 +1,60 @@
+1
+00:00:00,620 --> 00:00:03,330
+An artificial intelligence system can provide
+
+2
+00:00:03,330 --> 00:00:05,860
+a perfectly accurate explanation,
+
+3
+00:00:05,860 --> 00:00:07,360
+while the person receiving it
+
+4
+00:00:07,360 --> 00:00:09,460
+understands almost nothing.
+
+5
+00:00:10,520 --> 00:00:12,710
+When information is misunderstood,
+
+6
+00:00:12,710 --> 00:00:15,840
+its accuracy alone may not prevent mistakes.
+
+7
+00:00:16,020 --> 00:00:19,160
+In education, healthcare and decision-making,
+
+8
+00:00:19,160 --> 00:00:21,620
+the consequences can be significant.
+
+9
+00:00:23,420 --> 00:00:26,810
+What if artificial intelligence could better identify
+
+10
+00:00:26,810 --> 00:00:29,610
+how an individual understands information,
+
+11
+00:00:29,610 --> 00:00:32,410
+and adapt its communication accordingly?
+
+12
+00:00:36,520 --> 00:00:38,880
+At Hue Labs, we want to explore whether
+
+13
+00:00:38,880 --> 00:00:41,520
+greater alignment between artificial intelligence
+
+14
+00:00:41,520 --> 00:00:43,700
+and human cognition could improve
+
+15
+00:00:43,700 --> 00:00:47,560
+how people understand, learn and make decisions.
+
