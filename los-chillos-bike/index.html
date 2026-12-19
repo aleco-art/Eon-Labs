@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los Chillos Bike · Motos en el Valle de Los Chillos</title>
+<meta name="description" content="Los Chillos Bike: motos trail, naked, clásicas y urbanas en el Valle de Los Chillos (Quito, Ecuador). Mira el catálogo y consulta precio por WhatsApp.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d10; --bg-2:#12151a; --card:#161a20; --card-2:#1c2129; --line:#262c35;
+  --ink:#f2f4f7; --muted:#9aa3af; --dim:#6b7480;
+  --fire:#ff5a1f; --fire-2:#e64a12; --amber:#ffb020;
+  --wa:#25d366; --wa-2:#1eb257; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.ico{width:1.1em;height:1.1em;fill:currentColor;flex:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--fire);margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--fire)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.head p{color:var(--muted);max-width:520px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;border-radius:999px;padding:15px 26px;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;font-size:.98rem;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-fire{background:var(--fire);color:#fff;box-shadow:0 14px 30px -14px rgba(255,90,31,.9)}
+.btn-fire:hover{background:var(--fire-2)}
+.btn-wa{background:var(--wa);color:#06210f;box-shadow:0 14px 30px -14px rgba(37,211,102,.8)}
+.btn-wa:hover{background:var(--wa-2)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-sm{padding:10px 18px;font-size:.9rem}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:60;background:rgba(11,13,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--fire);display:grid;place-items:center;color:#fff}
+.logo svg{width:30px;height:30px}
+.brand b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.65rem;letter-spacing:.04em;line-height:1}
+.brand b span{color:var(--fire)}
+.brand small{display:block;color:var(--dim);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:.94rem;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:420px){.brand small{display:none}}
+
+/* promo bar */
+#promoBar{background:linear-gradient(90deg,var(--fire),var(--amber));color:#170800;font-weight:800;font-size:.92rem;text-align:center;padding:9px 16px;display:none}
+#promoBar a{text-decoration:underline}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:70px 0 40px;background:
+  radial-gradient(900px 520px at 78% 30%,rgba(255,90,31,.22),transparent 60%),
+  radial-gradient(700px 400px at 10% 110%,rgba(255,176,32,.08),transparent 60%),var(--bg)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 60% 40%,#000 0%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.hero h1{font-size:clamp(3.4rem,7.4vw,6.2rem)}
+.hero h1 em{font-style:normal;color:var(--fire);display:block}
+.hero p.lead{color:var(--muted);font-size:1.12rem;max-width:480px;margin:20px 0 30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+@media(max-width:520px){.stats{gap:18px}.stats div b{font-size:2.1rem}.stats div span{font-size:.7rem}}
+.stats div b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.6rem;line-height:1;display:block}
+.stats div span{color:var(--dim);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.hero-art{position:relative;aspect-ratio:5/4}
+.hero-art .big{position:absolute;right:-4%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(9rem,22vw,17rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.08);user-select:none}
+.hero-art .bike{position:absolute;inset:6% 0 0 0;filter:drop-shadow(0 40px 40px rgba(0,0,0,.6))}
+.hero-art .ground{position:absolute;left:8%;right:4%;bottom:9%;height:30px;background:radial-gradient(closest-side,rgba(255,90,31,.45),transparent);filter:blur(6px)}
+.hero-card{position:absolute;left:2%;bottom:4%;background:rgba(22,26,32,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:22px}
+.hero-card div b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.7rem;line-height:1;display:block}
+.hero-card div span{font-size:.72rem;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:560px;width:100%;margin:0 auto}}
+
+/* brands marquee */
+.brands{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg-2)}
+.track{display:flex;gap:56px;width:max-content;animation:slide 32s linear infinite}
+.track span{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:#3a424d;letter-spacing:.06em;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s;text-align:left}
+.cat:hover{border-color:var(--fire);transform:translateY(-3px)}
+.cat svg.m{width:100%;height:auto;margin:6px 0 10px}
+.cat h3{font-size:1.9rem}
+.cat p{color:var(--muted);font-size:.9rem}
+.cat .n{position:absolute;top:18px;right:20px;font-weight:800;font-size:.8rem;color:var(--fire)}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
+
+/* catalog */
+#catalogo{background:var(--bg-2)}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.field{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:50px}
+.field input,.field select{background:transparent;border:0;outline:0;width:100%;height:100%}
+.field select option{background:var(--card)}
+.field svg{color:var(--dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:.86rem;color:var(--muted);transition:all .15s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--dim);font-size:.9rem;margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.count label{display:flex;gap:8px;align-items:center;cursor:pointer}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:1/-1}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#3a424d}
+.card .ph{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 60%,var(--card-2),#101318);cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph svg.m{width:88%}
+.badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12)}
+.badge.hot{background:var(--fire);border-color:var(--fire);color:#fff}
+.badge.sold{background:#e11d48;border-color:#e11d48;color:#fff}
+.card.is-sold .ph>*:not(.badges){opacity:.35;filter:grayscale(1)}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .brandname{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fire)}
+.card h3{font-size:1.85rem;cursor:pointer}
+.specs{display:flex;gap:6px;flex-wrap:wrap}
+.specs span{font-size:.78rem;font-weight:600;color:var(--muted);background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:4px 9px;display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-block}
+.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.price small{display:block;font-size:.7rem;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.price b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.7rem;line-height:1}
+.price b.ask{font-size:1.25rem;color:var(--amber)}
+.price s{color:var(--dim);font-size:.85rem;margin-left:6px}
+.card .acts{display:flex;gap:8px}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card-2);cursor:pointer}
+.iconbtn:hover{border-color:var(--muted)}
+.iconbtn.wa{background:var(--wa);border-color:var(--wa);color:#06210f}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+
+/* promos */
+.promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.promo{background:linear-gradient(135deg,#2a1206,var(--card));border:1px solid #4a2410;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px}
+.promo h3{font-size:2rem}
+.promo p{color:var(--muted)}
+.promo .until{font-size:.78rem;font-weight:800;color:var(--amber);letter-spacing:.1em;text-transform:uppercase}
+
+/* steps / why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.why .num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--fire);line-height:1}
+.why h3{font-size:1.7rem;margin:8px 0 6px}
+.why p{color:var(--muted);font-size:.94rem}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why,.cats{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.about p{color:var(--muted);margin-top:16px;font-size:1.04rem}
+.about ul{list-style:none;margin-top:24px;display:grid;gap:12px}
+.about li{display:flex;gap:12px;align-items:flex-start}
+.about li svg{color:var(--fire);margin-top:3px}
+.about .visual{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:radial-gradient(circle at 30% 20%,rgba(255,90,31,.35),transparent 55%),var(--card);display:grid;place-items:center}
+.about .visual .display{font-size:clamp(4rem,10vw,7rem);text-align:center;color:rgba(255,255,255,.92)}
+.about .visual .display span{color:var(--fire)}
+.about .visual small{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+
+/* contact */
+#contacto{background:var(--bg-2)}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:22px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:20px}
+.crow{display:flex;gap:14px;align-items:flex-start}
+.crow .ci{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line);color:var(--fire);flex:none}
+.crow small{display:block;color:var(--dim);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.crow b{font-size:1.08rem}
+.social{display:flex;gap:10px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) invert(.92) hue-rotate(180deg)}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+/* floating wa */
+.fab{position:fixed;right:20px;bottom:20px;z-index:70;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#06210f;display:grid;place-items:center;box-shadow:0 16px 34px -10px rgba(37,211,102,.7)}
+.fab svg{width:32px;height:32px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ping 2.2s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* modal (ficha) */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.sheet{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;width:min(1040px,100%);max-height:92vh;overflow:auto;position:relative;display:grid;grid-template-columns:1.15fr 1fr}
+.sheet .close{position:absolute;top:14px;right:14px;z-index:3}
+.gal{background:radial-gradient(circle at 50% 60%,var(--card-2),#0d1014);padding:26px;display:flex;flex-direction:column;gap:14px}
+.gal .main{aspect-ratio:4/3;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:rgba(0,0,0,.2)}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .main svg.m{width:92%}
+.thumbs{display:flex;gap:8px;overflow-x:auto}
+.thumbs button{width:72px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--card);cursor:pointer;flex:none;padding:0}
+.thumbs button.on{border-color:var(--fire)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:34px 30px;display:flex;flex-direction:column;gap:16px}
+.info h2{font-size:3.2rem}
+.info .desc{color:var(--muted)}
+.spec-table{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec-table div{background:var(--card);padding:12px 14px}
+.spec-table small{display:block;color:var(--dim);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.spec-table b{font-size:.98rem}
+.feat{list-style:none;display:grid;gap:8px}
+.feat li{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.feat li svg{color:var(--fire)}
+.info .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+@media(max-width:820px){.sheet{grid-template-columns:1fr}.info h2{font-size:2.6rem}}
+
+/* admin */
+#admin{display:none;position:fixed;inset:0;z-index:120;background:var(--bg);overflow:auto}
+#admin.open{display:block}
+.adm-top{position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
+.adm-top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.adm-tabs{display:flex;gap:8px}
+.adm-body{padding:30px 0 80px}
+.adm-note{background:#1f1a0b;border:1px solid #4a3b10;color:#f3d48a;border-radius:14px;padding:14px 18px;font-size:.9rem;margin-bottom:22px}
+.adm-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.adm-tools .field{flex:1;min-width:220px}
+table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
+.inv th{text-align:left;color:var(--dim);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--line)}
+.inv td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.inv .thumb{width:64px;height:48px;border-radius:8px;background:var(--card);display:grid;place-items:center;overflow:hidden}
+.inv .thumb img{width:100%;height:100%;object-fit:cover}
+.inv .thumb svg{width:90%}
+.inv input.p{width:110px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.pill-s{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.pill-s.ok{background:rgba(37,211,102,.15);color:var(--wa)}
+.pill-s.no{background:rgba(225,29,72,.18);color:#fb7185}
+.row-acts{display:flex;gap:6px;justify-content:flex-end}
+.row-acts button{padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.82rem;font-weight:700}
+.row-acts button:hover{border-color:var(--muted)}
+.row-acts button.del:hover{border-color:#e11d48;color:#fb7185}
+@media(max-width:760px){.inv .hide-m{display:none}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.form input,.form select,.form textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;outline:0;color:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--fire)}
+.form .full{grid-column:1/-1}
+.form .check{flex-direction:row;align-items:center;gap:10px;color:var(--ink)}
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.photos .ph{position:relative;width:110px;height:82px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.photos .ph img{width:100%;height:100%;object-fit:cover}
+.photos .ph button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}
+.photos .add{width:110px;height:82px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--dim);cursor:pointer;font-weight:700;font-size:.8rem;text-align:center}
+.photos .add:hover{border-color:var(--fire);color:var(--fire)}
+.dlg{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.dlg.open{display:flex}
+.dlg .box{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:28px;width:min(720px,100%);max-height:92vh;overflow:auto}
+.dlg .box h3{font-size:2.2rem;margin-bottom:18px}
+.dlg .box .end{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.login{max-width:380px;margin:12vh auto;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.login h3{font-size:2.4rem}
+.login input{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px;outline:0}
+.login .err{color:#fb7185;font-size:.86rem;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:200;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.7A11.8 11.8 0 1 0 12 .2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.5a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.4 6.4 0 1 0 5.4 6.3V8.8a8 8 0 0 0 4.6 1.5V6.9a4.6 4.6 0 0 1-4.6-4.6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.9 0 .2-.8.2-.8C9.1 10.7 11.2 7.1 14 3h1l-1 7h3.5c.5 0 .6.3.4.6C12.4 18.5 11 21 11 21z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></symbol>
+</svg>
+
+<div id="promoBar"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Los Chillos Bike, inicio">
+      <span class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="26" r="6"/><circle cx="31" cy="26" r="6"/><path d="M9 26l7-10h8l7 10M16 16l-2-4h-3M24 16l3-5h4M17 26h6l-3-10"/></svg></span>
+      <span><b>LOS CHILLOS <span>BIKE</span></b><small>Valle de Los Chillos · Quito</small></span>
+    </a>
+    <ul>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#tipos">Tipos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn-wa btn-sm" data-wa="Hola Los Chillos Bike, quiero información sobre sus motos." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Respondemos rápido por WhatsApp</span>
+      <h1>Tu próxima moto
+        <em>está en el valle</em></h1>
+      <p class="lead">Trail, naked, clásicas y urbanas de las marcas que se mueven en Ecuador. Mira el catálogo, elige la tuya y escríbenos: te damos precio y disponibilidad al instante.</p>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn btn-fire">Explorar motocicletas <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" data-wa="Hola Los Chillos Bike, quiero que me asesoren para elegir una moto." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Asesoría por WhatsApp</a>
+      </div>
+      <div class="stats">
+        <div><b id="stCount">50</b><span>Motos en catálogo</span></div>
+        <div><b id="stBrands">12</b><span>Marcas</span></div>
+        <div><b id="stRange">125–650</b><span>Cilindraje cc</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="big">CHILLOS</div>
+      <div class="ground"></div>
+      <div class="bike" id="heroBike"></div>
+      <div class="hero-card">
+        <div><b>Trail</b><span>Aventura</span></div>
+        <div><b>Naked</b><span>Calle</span></div>
+        <div><b>Café</b><span>Clásica</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="brands" aria-hidden="true"><div class="track" id="brandTrack"></div></div>
+
+<section id="promos" style="display:none">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Promociones</span><h2>Ofertas del mes</h2></div><p>Promociones vigentes en Los Chillos Bike. Escríbenos para separar la tuya.</p></div>
+    <div class="promos" id="promoGrid"></div>
+  </div>
+</section>
+
+<section id="tipos">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Encuentra tu estilo</span><h2>¿Qué moto buscas?</h2></div><p>Elige un tipo y te llevamos directo a las motos que encajan contigo.</p></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Inventario</span><h2>Catálogo de motos</h2></div><p>Toca cualquier moto para ver su ficha completa. ¿Te gusta una? Consúltala por WhatsApp con un clic.</p></div>
+    <div class="filters">
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar marca o modelo…" aria-label="Buscar"></div>
+      <div class="field"><select id="fType" aria-label="Tipo"><option value="">Todos los tipos</option></select></div>
+      <div class="field"><select id="fCc" aria-label="Cilindraje">
+        <option value="">Cualquier cilindraje</option>
+        <option value="0-150">Hasta 150 cc</option>
+        <option value="151-250">151 – 250 cc</option>
+        <option value="251-400">251 – 400 cc</option>
+        <option value="401-9999">Más de 400 cc</option>
+      </select></div>
+      <div class="field"><select id="fSort" aria-label="Ordenar">
+        <option value="feat">Destacadas primero</option>
+        <option value="cc-asc">Cilindraje: menor a mayor</option>
+        <option value="cc-desc">Cilindraje: mayor a menor</option>
+        <option value="p-asc">Precio: menor a mayor</option>
+        <option value="p-desc">Precio: mayor a menor</option>
+        <option value="az">Nombre A–Z</option>
+      </select></div>
+    </div>
+    <div class="chips" id="brandChips"></div>
+    <div class="count"><span id="countTxt"></span><label><input type="checkbox" id="fSold"> Mostrar vendidas</label></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Cómo comprar</span><h2>Así de fácil</h2></div></div>
+    <div class="why">
+      <div><div class="num">01</div><h3>Elige</h3><p>Revisa el catálogo y filtra por tipo, marca o cilindraje.</p></div>
+      <div><div class="num">02</div><h3>Escríbenos</h3><p>Un clic en “Consultar” abre WhatsApp con la moto ya indicada.</p></div>
+      <div><div class="num">03</div><h3>Visítanos</h3><p>Ven al patio, mírala en persona y resolvemos todas tus dudas.</p></div>
+      <div><div class="num">04</div><h3>Rueda</h3><p>Cerramos el trato y te llevas tu moto lista para el camino.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">Nosotros</span>
+      <h2>Motos de verdad, trato de vecinos</h2>
+      <p>Los Chillos Bike es un patio de motos en el Valle de Los Chillos. Trabajamos con un inventario variado —de la moto de trabajo diaria a la trail para salir de ruta— para que encuentres la que va con tu forma de rodar y tu presupuesto.</p>
+      <p>Nuestro compromiso es simple: información clara, precio directo y atención personal por WhatsApp antes, durante y después de la compra.</p>
+      <ul>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Atención directa:</b> hablas con nosotros, no con un bot.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Inventario real:</b> lo que ves en el catálogo está en el patio.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Asesoría honesta:</b> te ayudamos a elegir según tu uso.</span></li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="display">RODAMOS<br><span>CONTIGO</span></div>
+      <small>Los Chillos Bike · Ecuador</small>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Contacto y ubicación</span><h2>Ven al patio</h2></div><p>Escríbenos antes de venir y te confirmamos que la moto que quieres está disponible.</p></div>
+    <div class="contact">
+      <div class="cbox">
+        <div class="crow"><span class="ci"><svg class="ico"><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><b>+593 99 561 6188</b></div></div>
+        <div class="crow"><span class="ci"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Dirección del patio</small><b id="addr">Valle de Los Chillos, Quito – Ecuador</b></div></div>
+        <div class="crow"><span class="ci"><svg class="ico"><use href="#i-clock"/></svg></span><div><small>Atención</small><b>Consulta horarios por WhatsApp</b></div></div>
+        <div class="crow"><span class="ci"><svg class="ico"><use href="#i-tt"/></svg></span><div><small>Redes sociales</small><b><a href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener">@loschillosbike en TikTok</a></b></div></div>
+        <div class="hero-cta">
+          <a class="btn btn-wa" data-wa="Hola Los Chillos Bike, quiero visitar el patio. ¿Me envían la ubicación?" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          <a class="btn btn-ghost" id="mapsBtn" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Abrir en Maps</a>
+        </div>
+      </div>
+      <div class="map"><iframe id="mapFrame" title="Ubicación de Los Chillos Bike" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Los Chillos Bike · Valle de Los Chillos, Ecuador</span>
+    <span><a href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener">TikTok</a> · <a data-wa="Hola Los Chillos Bike" target="_blank" rel="noopener">WhatsApp</a> · <a href="#admin" title="Panel administrativo">Admin</a></span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hola Los Chillos Bike, quiero información sobre sus motos." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<!-- Ficha individual -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Ficha de la moto">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<!-- Panel admin -->
+<div id="admin" aria-label="Panel administrativo"></div>
+<div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ CONFIG (editar aquí) ============ */
+const CONFIG = {
+  whatsapp: '593995616188',
+  tiktok: 'https://www.tiktok.com/@loschillosbike',
+  direccion: 'Valle de Los Chillos, Quito – Ecuador',
+  mapsQuery: 'Los Chillos Bike, Sangolquí, Ecuador',
+  adminPin: 'chillos2026',     // clave del panel (cámbiala)
+  storageKey: 'lcb_inventario_v1'
+};
+
+/* ============ Inventario inicial (del listado entregado) ============ */
+const SEED = [
+ ['Keeway C-Light 150cc (roja)','urbana'],['IGM VTR 200','naked'],['Shineray KAI 250 4V (roja)','trail'],
+ ['Z1 X-Raid 250cc','trail'],['Hero Ignitor 125cc','urbana'],['Z1 Venture 200cc','trail'],
+ ['IGM Snake Sport 180','naked'],['Suzuki V-Strom SX 250','trail'],['Hero Hunk 160R FI (roja)','naked'],
+ ['IGM CR-150cc GN (negra)','clasica'],['Factory Shark 370cc FI','naked'],['Hero Hunk 160R FI (azul)','naked'],
+ ['Z1 Trail 250cc (roja)','trail'],['Z1 Trail 250cc (azul)','trail'],['Z1 Trail 250cc (blanca)','trail'],
+ ['IGM CR-200cc GN','clasica'],['Tuko Tracker 300','clasica'],['IGM Venture 250cc','trail'],
+ ['Moto Morini 650cc','naked'],['IGM Wind X-200cc','trail'],['Daytona Tekken 250cc 4V','naked'],
+ ['Tuko CR1 150cc','clasica'],['Tuko CR5 250cc','clasica'],['Shineray KAI 250 4V (turquesa)','trail'],
+ ['IGM Cafe Racer 170','clasica'],['IGM Camellito 125cc','urbana'],['IGM Venture 250cc 4V','trail'],
+ ['Benelli 180S FI','naked'],['IGM Venture 200cc','trail'],['IGM CR-150cc GN (roja)','clasica'],
+ ['IGM Snake 125cc','urbana'],['IGM Wing 200cc','urbana'],['Loncin CR6 300cc','clasica'],
+ ['TVS Sport 125cc 4V','urbana'],['Tuko Deserto 250 (roja)','trail'],['Suzuki Gixxer 150 FI','naked'],
+ ['TVS Striker 125 (azul)','urbana'],['IGM Venture 200cc (naranja)','trail'],['Shineray Chief 300 4V','naked'],
+ ['Z1 Bombadier 250','trail'],['Keeway C-Light 200cc','urbana'],['SHM Chief Faster 300 4V (negra)','naked'],
+ ['IGM CR 150cc Sport','clasica'],['TVS Stryker 125cc (roja)','urbana'],['Shineray Chief 250 Pro','naked'],
+ ['IGM CR-200cc','clasica'],['SHM Chief Faster 300 4V (roja)','naked'],['Moto Morini X-Cape 650cc','trail'],
+ ['Tuko Deserto 250cc 4V (naranja)','trail'],['IGM CR-150cc GN (azul)','clasica']
+];
+const TYPES = {
+  trail:{name:'Trail / Aventura',short:'Trail',desc:'Para ciudad, lastre y escapadas de fin de semana.'},
+  naked:{name:'Naked / Deportiva',short:'Naked',desc:'Ágiles y con carácter para el día a día.'},
+  clasica:{name:'Clásica / Café Racer',short:'Clásica',desc:'Estilo retro con mecánica sencilla.'},
+  urbana:{name:'Urbana / Trabajo',short:'Urbana',desc:'Económicas, livianas y fáciles de manejar.'}
+};
+const COLORS = {roja:'#e3262f',azul:'#2563eb',negra:'#2a2f37',blanca:'#e9edf2',turquesa:'#14b8a6',naranja:'#ff7a1a',verde:'#22c55e',gris:'#8b95a3',amarilla:'#facc15'};
+const DEFAULT_COLOR = {trail:'#ff5a1f',naked:'#9aa3af',clasica:'#a16207',urbana:'#3b82f6'};
+const TWO_WORD_BRANDS = ['Moto Morini'];
+
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function parseSeed([name,tipo],i){
+  const color=(name.match(/\(([^)]+)\)/)||[])[1]||'';
+  let base=name.replace(/\s*\([^)]*\)/,'').trim();
+  let marca=TWO_WORD_BRANDS.find(b=>base.startsWith(b))||base.split(' ')[0];
+  const modelo=base.slice(marca.length).trim();
+  const cc=+((modelo.match(/(\d{3})\s*cc/i)||modelo.match(/(\d{3})/)||[])[1]||0);
+  const extras=[];
+  if(/\bFI\b/.test(modelo)) extras.push('Inyección electrónica (FI)');
+  if(/\b4V\b/.test(modelo)) extras.push('Motor de 4 válvulas');
+  return {id:slug(name)+'-'+i,marca,modelo,cc,color,tipo,precio:null,precioAntes:null,estado:'disponible',
+          destacada:false,fotos:[],extras,descripcion:'',anio:'',km:''};
+}
+const DEFAULT_DATA = {motos:SEED.map(parseSeed),promos:[]};
+
+/* ============ Estado / persistencia ============ */
+let DATA;
+function load(){
+  try{const s=localStorage.getItem(CONFIG.storageKey);if(s)return JSON.parse(s)}catch(e){}
+  return null;
+}
+function save(){
+  try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(DATA));return true}
+  catch(e){toast('No hay espacio: usa fotos más livianas o exporta el inventario');return false}
+}
+async function boot(){
+  DATA=load();
+  if(!DATA){
+    // Si existe inventario.json junto a esta página, se usa como inventario publicado
+    try{const r=await fetch('inventario.json',{cache:'no-store'});if(r.ok){DATA=await r.json()}}catch(e){}
+  }
+  if(!DATA) DATA=structuredClone(DEFAULT_DATA);
+  renderAll();
+  route();
+}
+
+/* ============ Utilidades ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title=m=>`${m.marca} ${m.modelo}`;
+const money=n=>'$'+Number(n).toLocaleString('es-EC',{maximumFractionDigits:0});
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const colorHex=m=>COLORS[(m.color||'').toLowerCase()]||DEFAULT_COLOR[m.tipo]||'#ff5a1f';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2400)}
+function waMsg(m){
+  return `Hola Los Chillos Bike 👋 Me interesa la ${title(m)}${m.color?' ('+m.color+')':''}${m.precio?' publicada a '+money(m.precio):''}. ¿Sigue disponible?`;
+}
+
+/* ============ Ilustración SVG de moto (placeholder sin foto) ============ */
+function bikeSVG(tipo,color,cls='m'){
+  const c=color, d='#1b1f26', s='#5b6472', t='#0e1115';
+  const R=tipo==='trail'?56:50, fy=tipo==='trail'?172:176;
+  const wheel=(x)=>`<g><circle cx="${x}" cy="${fy}" r="${R}" fill="none" stroke="${t}" stroke-width="15"/>
+    <circle cx="${x}" cy="${fy}" r="${R-8}" fill="none" stroke="${s}" stroke-width="2"/>
+    ${tipo==='clasica'||tipo==='trail'
+      ?Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<line x1="${x}" y1="${fy}" x2="${(x+Math.cos(a)*(R-8)).toFixed(1)}" y2="${(fy+Math.sin(a)*(R-8)).toFixed(1)}" stroke="${s}" stroke-width="1.2"/>`}).join('')
+      :[0,1,2,3,4].map(k=>{const a=k*2*Math.PI/5-.3;return `<line x1="${x}" y1="${fy}" x2="${(x+Math.cos(a)*(R-8)).toFixed(1)}" y2="${(fy+Math.sin(a)*(R-8)).toFixed(1)}" stroke="${s}" stroke-width="5" stroke-linecap="round"/>`}).join('')}
+    <circle cx="${x}" cy="${fy}" r="9" fill="${s}"/><circle cx="${x}" cy="${fy}" r="4" fill="${t}"/></g>`;
+  const rx=92, fx=312;
+  let body='';
+  if(tipo==='trail'){
+    body=`
+    <path d="M${fx} ${fy} L266 70" stroke="#c9ced6" stroke-width="8" stroke-linecap="round"/>
+    <path d="M${rx} ${fy} L178 150" stroke="${s}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M182 92 L262 80 L232 150 L180 150 Z" fill="none" stroke="${d}" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="170" y="120" width="62" height="52" rx="10" fill="${d}"/><path d="M178 132h46M178 144h46M178 156h46" stroke="#2b313b" stroke-width="3"/>
+    <path d="M232 168 Q200 190 150 160 L120 128" fill="none" stroke="#3b424d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M70 92 L178 86 L190 104 L96 112 Z" fill="${c}"/>
+    <path d="M118 84 Q160 76 200 82 L196 92 Q158 90 120 94 Z" fill="${t}"/>
+    <path d="M186 82 Q214 60 262 66 L272 86 Q250 116 206 118 L192 106 Z" fill="${c}"/>
+    <path d="M206 92 L246 84 L250 104 L212 110 Z" fill="rgba(0,0,0,.25)"/>
+    <path d="M262 60 L300 76 L294 98 L270 92 Z" fill="${c}"/><path d="M266 54 L290 46 L296 72 Z" fill="#9fb3c8" opacity=".55"/>
+    <rect x="280" y="76" width="12" height="16" rx="3" fill="#fff6d6"/>
+    <path d="M276 104 Q312 92 344 112" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M248 56 L284 50" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/>`;
+  }else if(tipo==='naked'){
+    body=`
+    <path d="M${fx} ${fy} L270 82" stroke="#c9ced6" stroke-width="9" stroke-linecap="round"/>
+    <path d="M${rx} ${fy} L176 154" stroke="${s}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M176 104 L262 92 L230 150 L178 152 Z" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round" opacity=".9"/>
+    <rect x="168" y="122" width="66" height="50" rx="10" fill="${d}"/><path d="M176 134h50M176 146h50M176 158h50" stroke="#2b313b" stroke-width="3"/>
+    <path d="M226 168 Q214 188 176 186 L144 176" fill="none" stroke="#3b424d" stroke-width="9" stroke-linecap="round"/>
+    <rect x="128" y="166" width="26" height="16" rx="5" fill="#4a525e"/>
+    <path d="M78 96 L170 102 L176 116 L110 118 Z" fill="${c}"/>
+    <path d="M112 96 Q150 88 190 96 L186 106 Q148 104 116 108 Z" fill="${t}"/>
+    <path d="M182 96 Q206 70 252 76 L268 96 Q246 122 200 122 L186 112 Z" fill="${c}"/>
+    <path d="M200 100 L244 90 L250 106 L206 114 Z" fill="rgba(0,0,0,.28)"/>
+    <path d="M268 84 L292 90 L290 110 L270 106 Z" fill="${d}"/><path d="M286 92 L298 96 L296 108 L286 106 Z" fill="#fff6d6"/>
+    <path d="M286 152 Q312 126 340 150" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M250 74 L282 70" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/>`;
+  }else if(tipo==='clasica'){
+    body=`
+    <path d="M${fx} ${fy} L272 86" stroke="#c9ced6" stroke-width="8" stroke-linecap="round"/>
+    <path d="M${rx} ${fy} L176 156" stroke="${s}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M${rx} ${fy} L120 108" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M176 104 L266 96 L226 156 L176 156 Z" fill="none" stroke="${t}" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="172" y="122" width="58" height="52" rx="8" fill="#3b424d"/><path d="M178 132h46M178 142h46M178 152h46M178 162h46" stroke="#8b95a3" stroke-width="2.5"/>
+    <path d="M200 170 Q200 194 160 192 L70 186" fill="none" stroke="#c9ced6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M104 100 Q150 92 190 100 L186 112 Q146 112 108 114 Z" fill="#6b4423"/>
+    <path d="M104 112 L114 104 M126 112 L134 104 M148 112 L156 104" stroke="#4a2e17" stroke-width="2"/>
+    <path d="M88 104 L104 100 L108 114 L84 116 Z" fill="${c}"/>
+    <path d="M186 98 Q196 74 240 76 Q266 78 268 96 Q256 116 196 116 Z" fill="${c}"/>
+    <path d="M200 96 Q226 84 256 90" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+    <circle cx="282" cy="96" r="14" fill="#c9ced6"/><circle cx="284" cy="96" r="10" fill="#fff6d6"/>
+    <path d="M286 146 Q312 118 342 146" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M244 82 Q256 70 278 74" fill="none" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/>`;
+  }else{ // urbana
+    body=`
+    <path d="M${fx} ${fy} L268 84" stroke="#c9ced6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M${rx} ${fy} L176 158" stroke="${s}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M${rx} ${fy} L118 112" stroke="${t}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M178 108 L258 98 L226 156 L178 156 Z" fill="none" stroke="${t}" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="172" y="126" width="56" height="46" rx="8" fill="${d}"/><path d="M178 138h44M178 150h44M178 162h44" stroke="#2b313b" stroke-width="3"/>
+    <path d="M222 168 Q206 192 150 186 L96 172" fill="none" stroke="#4a525e" stroke-width="7" stroke-linecap="round"/>
+    <rect x="62" y="96" width="46" height="8" rx="3" fill="#4a525e"/>
+    <path d="M100 104 Q150 96 192 104 L188 116 Q148 116 104 118 Z" fill="${t}"/>
+    <path d="M96 114 L172 112 L166 132 L114 128 Z" fill="${c}"/>
+    <path d="M186 102 Q204 80 244 82 L262 98 Q244 120 198 120 Z" fill="${c}"/>
+    <path d="M200 102 L240 92" stroke="rgba(255,255,255,.3)" stroke-width="3"/>
+    <path d="M262 88 L284 92 L282 112 L264 108 Z" fill="${c}"/><circle cx="286" cy="100" r="7" fill="#fff6d6"/>
+    <path d="M286 150 Q312 124 340 150" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M250 80 L280 74" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/>`;
+  }
+  return `<svg class="${cls}" viewBox="20 20 380 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de moto ${TYPES[tipo]?.short||''}">${wheel(rx)}${wheel(fx)}${body}</svg>`;
+}
+function photoOrArt(m,i=0){
+  return m.fotos && m.fotos[i] ? `<img src="${m.fotos[i]}" alt="${esc(title(m))}" loading="lazy">` : bikeSVG(m.tipo,colorHex(m));
+}
+
+/* ============ Render público ============ */
+const F={q:'',tipo:'',cc:'',sort:'feat',marca:'',sold:false};
+function visible(){return DATA.motos.filter(m=>F.sold||m.estado!=='vendida')}
+function renderAll(){
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink(a.dataset.wa));
+  $('#yr').textContent=new Date().getFullYear();
+  $('#addr').textContent=CONFIG.direccion;
+  $('#mapsBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.mapsQuery);
+  $('#mapFrame').src='https://www.google.com/maps?q='+encodeURIComponent(CONFIG.mapsQuery)+'&output=embed';
+  $('#heroBike').innerHTML=bikeSVG('trail','#ff5a1f','m');
+  const avail=DATA.motos.filter(m=>m.estado!=='vendida');
+  const brands=[...new Set(DATA.motos.map(m=>m.marca))].sort();
+  const ccs=avail.map(m=>m.cc).filter(Boolean);
+  $('#stCount').textContent=avail.length;
+  $('#stBrands').textContent=brands.length;
+  $('#stRange').textContent=ccs.length?`${Math.min(...ccs)}–${Math.max(...ccs)}`:'—';
+  const tr=brands.map(b=>`<span>${esc(b)}</span><span>✦</span>`).join('');
+  $('#brandTrack').innerHTML=tr+tr;
+  // categories
+  $('#cats').innerHTML=Object.entries(TYPES).map(([k,t])=>{
+    const n=avail.filter(m=>m.tipo===k).length;
+    return `<button class="cat" data-cat="${k}"><span class="n">${n} motos</span>${bikeSVG(k,DEFAULT_COLOR[k])}<h3>${t.short}</h3><p>${t.desc}</p></button>`}).join('');
+  $('#fType').innerHTML='<option value="">Todos los tipos</option>'+Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');
+  $('#fType').value=F.tipo;
+  $('#brandChips').innerHTML=['',...brands].map(b=>`<button class="chip ${F.marca===b?'on':''}" data-brand="${esc(b)}">${b?esc(b):'Todas las marcas'}</button>`).join('');
+  renderPromos();
+  renderGrid();
+}
+function renderPromos(){
+  const today=new Date().toISOString().slice(0,10);
+  const act=(DATA.promos||[]).filter(p=>p.activa!==false && (!p.hasta||p.hasta>=today));
+  $('#promos').style.display=act.length?'':'none';
+  $('#promoGrid').innerHTML=act.map(p=>`<div class="promo">${p.hasta?`<span class="until">Válida hasta ${esc(new Date(p.hasta+'T12:00').toLocaleDateString('es-EC',{day:'numeric',month:'long'}))}</span>`:''}<h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p><div><a class="btn btn-wa btn-sm" href="${waLink('Hola Los Chillos Bike, quiero información sobre la promoción: '+p.titulo)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Quiero esta promo</a></div></div>`).join('');
+  const bar=$('#promoBar');
+  if(act.length){bar.style.display='block';bar.innerHTML=`🔥 ${esc(act[0].titulo)} — <a href="#promos">ver promociones</a>`}else bar.style.display='none';
+}
+function renderGrid(){
+  let list=visible().filter(m=>{
+    if(F.tipo&&m.tipo!==F.tipo)return false;
+    if(F.marca&&m.marca!==F.marca)return false;
+    if(F.cc){const[a,b]=F.cc.split('-').map(Number);if(m.cc<a||m.cc>b)return false}
+    if(F.q){const h=(title(m)+' '+m.color+' '+(TYPES[m.tipo]?.name||'')).toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
+    return true});
+  const P=m=>m.precio??Infinity;
+  const sorts={feat:(a,b)=>(b.destacada-a.destacada)||((a.estado==='vendida')-(b.estado==='vendida')),
+    'cc-asc':(a,b)=>a.cc-b.cc,'cc-desc':(a,b)=>b.cc-a.cc,'p-asc':(a,b)=>P(a)-P(b),
+    'p-desc':(a,b)=>(b.precio??-1)-(a.precio??-1),az:(a,b)=>title(a).localeCompare(title(b))};
+  list=list.slice().sort(sorts[F.sort]);
+  $('#countTxt').textContent=`${list.length} ${list.length===1?'moto':'motos'}`;
+  $('#grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty">No encontramos motos con esos filtros. <a href="${waLink('Hola, busco una moto que no veo en el catálogo: ')}" target="_blank" style="color:var(--fire);font-weight:700">Pregúntanos por WhatsApp</a></div>`;
+}
+function priceHTML(m){
+  return m.precio?`<b>${money(m.precio)}</b>${m.precioAntes?`<s>${money(m.precioAntes)}</s>`:''}`:`<b class="ask">Consultar</b>`;
+}
+function card(m){
+  const sold=m.estado==='vendida';
+  return `<article class="card ${sold?'is-sold':''}">
+    <div class="ph" data-open="${m.id}">${photoOrArt(m)}
+      <div class="badges">${sold?'<span class="badge sold">Vendida</span>':''}${m.destacada&&!sold?'<span class="badge hot">Destacada</span>':''}${m.precioAntes&&!sold?'<span class="badge hot">Oferta</span>':''}<span class="badge">${TYPES[m.tipo]?.short||''}</span></div></div>
+    <div class="body">
+      <span class="brandname">${esc(m.marca)}</span>
+      <h3 data-open="${m.id}">${esc(m.modelo)}</h3>
+      <div class="specs">${m.cc?`<span><svg class="ico"><use href="#i-bolt"/></svg>${m.cc} cc</span>`:''}${m.color?`<span><i class="dot" style="background:${colorHex(m)}"></i>${esc(m.color)}</span>`:''}${m.extras.slice(0,1).map(e=>`<span>${esc(e.replace(/ \(.*\)/,''))}</span>`).join('')}</div>
+      <div class="foot">
+        <div class="price"><small>Precio</small>${priceHTML(m)}</div>
+        <div class="acts">
+          <button class="iconbtn" data-open="${m.id}" aria-label="Ver ficha"><svg class="ico"><use href="#i-arrow"/></svg></button>
+          ${sold?'':`<a class="iconbtn wa" href="${waLink(waMsg(m))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>`}
+        </div>
+      </div>
+    </div></article>`;
+}
+
+/* ============ Ficha individual ============ */
+function openSheet(id){
+  const m=DATA.motos.find(x=>x.id===id); if(!m)return;
+  const sold=m.estado==='vendida';
+  const rows=[['Marca',m.marca],['Modelo',m.modelo],['Cilindraje',m.cc?m.cc+' cc':'—'],['Tipo',TYPES[m.tipo]?.name],['Color',m.color||'Consultar'],['Estado',sold?'Vendida':'Disponible']];
+  if(m.anio)rows.push(['Año',m.anio]); if(m.km!==''&&m.km!=null)rows.push(['Kilometraje',m.km+' km']);
+  const fotos=m.fotos||[];
+  $('#sheet').innerHTML=`
+    <button class="iconbtn close" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="gal"><div class="main" id="galMain">${photoOrArt(m)}</div>
+      ${fotos.length>1?`<div class="thumbs">${fotos.map((f,i)=>`<button data-th="${i}" class="${i?'':'on'}"><img src="${f}" alt=""></button>`).join('')}</div>`:''}
+      ${fotos.length?'':'<p style="color:var(--dim);font-size:.85rem">Ilustración referencial. Pídenos fotos reales por WhatsApp.</p>'}</div>
+    <div class="info">
+      <span class="eyebrow">${esc(m.marca)} · ${TYPES[m.tipo]?.short||''}</span>
+      <h2>${esc(title(m))}</h2>
+      <div class="price"><small>Precio</small>${priceHTML(m)}</div>
+      ${m.descripcion?`<p class="desc">${esc(m.descripcion)}</p>`:''}
+      <div class="spec-table">${rows.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
+      ${m.extras.length?`<ul class="feat">${m.extras.map(e=>`<li><svg class="ico"><use href="#i-check"/></svg>${esc(e)}</li>`).join('')}</ul>`:''}
+      <div class="actions">
+        ${sold?`<a class="btn btn-ghost" href="${waLink('Hola, vi que la '+title(m)+' ya se vendió. ¿Tienen algo similar?')}" target="_blank" rel="noopener">Pedir una similar</a>`
+              :`<a class="btn btn-wa" href="${waLink(waMsg(m))}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>`}
+        <button class="btn btn-ghost" data-share="${m.id}"><svg class="ico"><use href="#i-share"/></svg>Compartir</button>
+      </div>
+    </div>`;
+  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+  if(location.hash!=='#moto/'+id) history.replaceState(null,'','#moto/'+id);
+}
+function closeSheet(){$('#modal').classList.remove('open');document.body.style.overflow='';if(location.hash.startsWith('#moto/'))history.replaceState(null,'',location.pathname+location.search+'#catalogo')}
+
+/* ============ Eventos públicos ============ */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'); if(o){openSheet(o.dataset.open);return}
+  if(e.target.closest('[data-close]')||e.target.id==='modal'){closeSheet();return}
+  const th=e.target.closest('[data-th]'); if(th){const id=location.hash.slice(6);const m=DATA.motos.find(x=>x.id===id);$('#galMain').innerHTML=photoOrArt(m,+th.dataset.th);document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',b===th));return}
+  const sh=e.target.closest('[data-share]'); if(sh){const m=DATA.motos.find(x=>x.id===sh.dataset.share);const url=location.href.split('#')[0]+'#moto/'+m.id;
+    if(navigator.share)navigator.share({title:title(m),text:'Mira esta moto en Los Chillos Bike',url}).catch(()=>{});else{navigator.clipboard?.writeText(url);toast('Enlace copiado')}return}
+  const b=e.target.closest('[data-brand]'); if(b){F.marca=b.dataset.brand;document.querySelectorAll('[data-brand]').forEach(x=>x.classList.toggle('on',x===b));renderGrid();return}
+  const c=e.target.closest('[data-cat]'); if(c){F.tipo=c.dataset.cat;$('#fType').value=F.tipo;renderGrid();$('#catalogo').scrollIntoView({behavior:'smooth'});return}
+});
+$('#q').addEventListener('input',e=>{F.q=e.target.value.trim();renderGrid()});
+$('#fType').addEventListener('change',e=>{F.tipo=e.target.value;renderGrid()});
+$('#fCc').addEventListener('change',e=>{F.cc=e.target.value;renderGrid()});
+$('#fSort').addEventListener('change',e=>{F.sort=e.target.value;renderGrid()});
+$('#fSold').addEventListener('change',e=>{F.sold=e.target.checked;renderGrid()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#dlg').classList.contains('open'))closeDlg();else closeSheet()}});
+window.addEventListener('hashchange',route);
+function route(){
+  const h=location.hash;
+  if(h.startsWith('#moto/'))openSheet(h.slice(6));
+  if(h==='#admin')openAdmin();
+}
+
+/* ============ PANEL ADMINISTRATIVO ============ */
+let admTab='inv', admQ='';
+function openAdmin(){
+  $('#admin').classList.add('open');document.body.style.overflow='hidden';
+  if(sessionStorage.getItem('lcb_admin')==='1')renderAdmin();else renderLogin();
+}
+function closeAdmin(){$('#admin').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);renderAll()}
+function renderLogin(){
+  $('#admin').innerHTML=`<form class="login" id="loginF"><span class="eyebrow">Los Chillos Bike</span><h3>Panel administrativo</h3>
+    <input type="password" id="pin" placeholder="Clave de acceso" autocomplete="current-password" autofocus>
+    <div class="err" id="err"></div><button class="btn btn-fire">Entrar</button>
+    <button type="button" class="btn btn-ghost" data-adm="exit">Volver a la web</button></form>`;
+  $('#loginF').onsubmit=e=>{e.preventDefault();if($('#pin').value===CONFIG.adminPin){sessionStorage.setItem('lcb_admin','1');renderAdmin()}else $('#err').textContent='Clave incorrecta'};
+}
+function renderAdmin(){
+  const ms=DATA.motos, sold=ms.filter(m=>m.estado==='vendida').length;
+  $('#admin').innerHTML=`
+  <div class="adm-top"><div class="wrap">
+    <div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="26" r="6"/><circle cx="31" cy="26" r="6"/><path d="M9 26l7-10h8l7 10M16 16l-2-4h-3M24 16l3-5h4M17 26h6l-3-10"/></svg></span><span><b>PANEL <span>ADMIN</span></b><small>${ms.length-sold} disponibles · ${sold} vendidas</small></span></div>
+    <div class="adm-tabs">
+      <button class="chip ${admTab==='inv'?'on':''}" data-adm="tab" data-t="inv">Inventario</button>
+      <button class="chip ${admTab==='promo'?'on':''}" data-adm="tab" data-t="promo">Promociones</button>
+      <button class="chip ${admTab==='data'?'on':''}" data-adm="tab" data-t="data">Publicar / respaldo</button>
+      <button class="btn btn-ghost btn-sm" data-adm="exit">Ver web</button>
+    </div></div></div>
+  <div class="wrap adm-body">${admTab==='inv'?admInv():admTab==='promo'?admPromo():admData()}</div>`;
+  const qi=$('#admQ'); if(qi){qi.value=admQ;qi.oninput=e=>{admQ=e.target.value;$('#invBody').innerHTML=invRows()}}
+}
+function admInv(){
+  return `<div class="adm-tools"><div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="admQ" placeholder="Buscar en inventario…"></div>
+    <button class="btn btn-fire btn-sm" data-adm="new">+ Agregar moto</button></div>
+    <div style="overflow-x:auto"><table class="inv"><thead><tr><th></th><th>Moto</th><th class="hide-m">Tipo</th><th class="hide-m">cc</th><th>Precio (USD)</th><th>Estado</th><th></th></tr></thead>
+    <tbody id="invBody">${invRows()}</tbody></table></div>`;
+}
+function invRows(){
+  const q=admQ.toLowerCase();
+  return DATA.motos.filter(m=>!q||(title(m)+' '+m.color).toLowerCase().includes(q)).map(m=>`<tr>
+    <td><div class="thumb">${photoOrArt(m)}</div></td>
+    <td><b>${esc(title(m))}</b>${m.color?`<br><small style="color:var(--dim)">${esc(m.color)}</small>`:''}${m.destacada?' <span class="pill-s ok">★</span>':''}</td>
+    <td class="hide-m">${TYPES[m.tipo]?.short||''}</td><td class="hide-m">${m.cc||''}</td>
+    <td><input class="p" type="number" min="0" step="10" value="${m.precio??''}" placeholder="Consultar" data-price="${m.id}"></td>
+    <td><span class="pill-s ${m.estado==='vendida'?'no':'ok'}">${m.estado==='vendida'?'Vendida':'Disponible'}</span></td>
+    <td><div class="row-acts">
+      <button data-adm="edit" data-id="${m.id}">Editar</button>
+      <button data-adm="sold" data-id="${m.id}">${m.estado==='vendida'?'Reactivar':'Vendida'}</button>
+      <button class="del" data-adm="del" data-id="${m.id}">Eliminar</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Sin resultados</td></tr>';
+}
+function admPromo(){
+  const ps=DATA.promos||[];
+  return `<div class="adm-tools"><p style="color:var(--muted);flex:1">Las promociones activas aparecen en una barra arriba de la web y en su propia sección.</p><button class="btn btn-fire btn-sm" data-adm="newpromo">+ Nueva promoción</button></div>
+   <div class="promos">${ps.map((p,i)=>`<div class="promo"><span class="until">${p.activa===false?'Pausada':p.hasta?'Hasta '+esc(p.hasta):'Sin fecha de fin'}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
+     <div class="row-acts" style="justify-content:flex-start"><button data-adm="editpromo" data-i="${i}">Editar</button><button data-adm="togglepromo" data-i="${i}">${p.activa===false?'Activar':'Pausar'}</button><button class="del" data-adm="delpromo" data-i="${i}">Eliminar</button></div></div>`).join('')||'<p class="empty">Aún no hay promociones.</p>'}</div>`;
+}
+function admData(){
+  return `<div class="adm-note"><b>Importante:</b> los cambios del panel se guardan en <b>este navegador</b>. Para que todos los clientes los vean, pulsa <b>“Descargar inventario.json”</b> y sube ese archivo junto a la página web (misma carpeta que <code>index.html</code>). La web lo cargará automáticamente.</div>
+   <div class="hero-cta">
+     <button class="btn btn-fire" data-adm="export">Descargar inventario.json</button>
+     <label class="btn btn-ghost" style="cursor:pointer">Importar inventario.json<input type="file" accept="application/json" id="impF" hidden></label>
+     <button class="btn btn-ghost" data-adm="reset">Restaurar listado original</button>
+     <button class="btn btn-ghost" data-adm="logout">Cerrar sesión</button>
+   </div>`;
+}
+
+function motoForm(m){
+  const isNew=!m; m=m||{id:'',marca:'',modelo:'',cc:'',color:'',tipo:'trail',precio:null,precioAntes:null,estado:'disponible',destacada:false,fotos:[],extras:[],descripcion:'',anio:'',km:''};
+  window._draftFotos=[...(m.fotos||[])];
+  $('#dlgBox').innerHTML=`<h3>${isNew?'Agregar moto':'Editar '+esc(title(m))}</h3>
+  <form class="form" id="mf">
+    <label>Marca<input name="marca" required value="${esc(m.marca)}" list="brandList"></label>
+    <datalist id="brandList">${[...new Set(DATA.motos.map(x=>x.marca))].map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+    <label>Modelo<input name="modelo" required value="${esc(m.modelo)}"></label>
+    <label>Cilindraje (cc)<input name="cc" type="number" min="0" value="${m.cc||''}"></label>
+    <label>Tipo<select name="tipo">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${m.tipo===k?'selected':''}>${t.name}</option>`).join('')}</select></label>
+    <label>Color<input name="color" value="${esc(m.color)}" placeholder="roja, azul, negra…"></label>
+    <label>Estado<select name="estado"><option value="disponible">Disponible</option><option value="vendida" ${m.estado==='vendida'?'selected':''}>Vendida</option></select></label>
+    <label>Precio (USD)<input name="precio" type="number" min="0" step="10" value="${m.precio??''}" placeholder="Vacío = Consultar"></label>
+    <label>Precio anterior (opcional, para mostrar oferta)<input name="precioAntes" type="number" min="0" step="10" value="${m.precioAntes??''}"></label>
+    <label>Año (opcional)<input name="anio" value="${esc(m.anio)}"></label>
+    <label>Kilometraje (opcional)<input name="km" type="number" min="0" value="${m.km??''}"></label>
+    <label class="full">Características (una por línea)<textarea name="extras" rows="3">${esc((m.extras||[]).join('\n'))}</textarea></label>
+    <label class="full">Descripción (opcional)<textarea name="descripcion" rows="3">${esc(m.descripcion)}</textarea></label>
+    <label class="check full"><input type="checkbox" name="destacada" ${m.destacada?'checked':''}> Destacar en el catálogo</label>
+    <div class="full"><label style="margin-bottom:8px">Fotografías (la primera es la principal)</label><div class="photos" id="photos"></div><input type="file" accept="image/*" multiple id="photoIn" hidden></div>
+  </form>
+  <div class="end"><button class="btn btn-ghost" data-adm="cancel">Cancelar</button><button class="btn btn-fire" data-adm="savemoto" data-id="${m.id}">Guardar</button></div>`;
+  drawPhotos(); $('#dlg').classList.add('open');
+  $('#photoIn').onchange=async e=>{for(const f of e.target.files){_draftFotos.push(await shrink(f))}drawPhotos();e.target.value=''};
+}
+function drawPhotos(){
+  $('#photos').innerHTML=_draftFotos.map((f,i)=>`<div class="ph"><img src="${f}" alt=""><button type="button" data-adm="rmphoto" data-i="${i}" aria-label="Quitar">×</button></div>`).join('')+`<label class="add" for="photoIn">+ Subir<br>fotos</label>`;
+}
+function shrink(file,max=1280,q=.78){
+  return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)});
+}
+function promoForm(i){
+  const p=i!=null?DATA.promos[i]:{titulo:'',texto:'',hasta:'',activa:true};
+  $('#dlgBox').innerHTML=`<h3>${i!=null?'Editar':'Nueva'} promoción</h3>
+   <form class="form" id="pf"><label class="full">Título<input name="titulo" required value="${esc(p.titulo)}" placeholder="Ej: Matrícula gratis en motos trail"></label>
+   <label class="full">Detalle<textarea name="texto" rows="3">${esc(p.texto)}</textarea></label>
+   <label>Válida hasta (opcional)<input type="date" name="hasta" value="${esc(p.hasta)}"></label></form>
+   <div class="end"><button class="btn btn-ghost" data-adm="cancel">Cancelar</button><button class="btn btn-fire" data-adm="savepromo" data-i="${i??''}">Guardar</button></div>`;
+  $('#dlg').classList.add('open');
+}
+function closeDlg(){$('#dlg').classList.remove('open')}
+
+document.addEventListener('change',e=>{
+  const p=e.target.closest('[data-price]');
+  if(p){const m=DATA.motos.find(x=>x.id===p.dataset.price);m.precio=p.value===''?null:+p.value;save();toast('Precio actualizado')}
+  if(e.target.id==='impF'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.motos))throw 0;DATA=d;DATA.promos=DATA.promos||[];save();renderAdmin();toast('Inventario importado')}).catch(()=>toast('Archivo no válido'))}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-adm]'); if(!b)return;
+  const a=b.dataset.adm, id=b.dataset.id, m=id&&DATA.motos.find(x=>x.id===id);
+  switch(a){
+    case 'exit':closeAdmin();break;
+    case 'tab':admTab=b.dataset.t;renderAdmin();break;
+    case 'new':motoForm();break;
+    case 'edit':motoForm(m);break;
+    case 'sold':m.estado=m.estado==='vendida'?'disponible':'vendida';save();renderAdmin();toast(m.estado==='vendida'?'Marcada como vendida':'Disponible otra vez');break;
+    case 'del':if(confirm(`¿Eliminar ${title(m)} del inventario?`)){DATA.motos=DATA.motos.filter(x=>x!==m);save();renderAdmin();toast('Moto eliminada')}break;
+    case 'cancel':closeDlg();break;
+    case 'rmphoto':_draftFotos.splice(+b.dataset.i,1);drawPhotos();break;
+    case 'savemoto':{
+      const f=$('#mf');if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));
+      const obj={marca:v.marca.trim(),modelo:v.modelo.trim(),cc:+v.cc||0,tipo:v.tipo,color:v.color.trim(),estado:v.estado,
+        precio:v.precio===''?null:+v.precio,precioAntes:v.precioAntes===''?null:+v.precioAntes,anio:v.anio.trim(),km:v.km===''?'':+v.km,
+        extras:v.extras.split('\n').map(s=>s.trim()).filter(Boolean),descripcion:v.descripcion.trim(),destacada:!!v.destacada,fotos:_draftFotos};
+      if(id){Object.assign(DATA.motos.find(x=>x.id===id),obj)}else{DATA.motos.unshift({id:slug(obj.marca+' '+obj.modelo)+'-'+Date.now().toString(36),...obj})}
+      if(save()){closeDlg();renderAdmin();toast('Guardado')}
+      break;}
+    case 'newpromo':promoForm(null);break;
+    case 'editpromo':promoForm(+b.dataset.i);break;
+    case 'togglepromo':{const p=DATA.promos[+b.dataset.i];p.activa=p.activa===false;save();renderAdmin();break}
+    case 'delpromo':if(confirm('¿Eliminar esta promoción?')){DATA.promos.splice(+b.dataset.i,1);save();renderAdmin()}break;
+    case 'savepromo':{const f=$('#pf');if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));
+      const p={titulo:v.titulo.trim(),texto:v.texto.trim(),hasta:v.hasta,activa:true};DATA.promos=DATA.promos||[];
+      if(b.dataset.i!==''){Object.assign(DATA.promos[+b.dataset.i],p)}else DATA.promos.unshift(p);
+      save();closeDlg();renderAdmin();toast('Promoción guardada');break;}
+    case 'export':{const blob=new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='inventario.json';l.click();URL.revokeObjectURL(u);break}
+    case 'reset':if(confirm('Esto borra los cambios guardados en este navegador y vuelve al listado original. ¿Continuar?')){localStorage.removeItem(CONFIG.storageKey);DATA=structuredClone(DEFAULT_DATA);renderAdmin();toast('Inventario restaurado')}break;
+    case 'logout':sessionStorage.removeItem('lcb_admin');closeAdmin();break;
+  }
+});
+
+boot();
+</script>
+</body>
+</html>
