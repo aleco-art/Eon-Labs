@@ -1,0 +1,88 @@
+1
+00:00:00,720 --> 00:00:01,460
+Have you ever read
+
+2
+00:00:01,520 --> 00:00:03,710
+an AI-generated explanation
+
+3
+00:00:03,770 --> 00:00:04,940
+and felt that you understood
+
+4
+00:00:05,000 --> 00:00:06,550
+something completely?
+
+5
+00:00:10,320 --> 00:00:12,460
+But when you encounter a new situation
+
+6
+00:00:12,520 --> 00:00:14,740
+that requires applying that knowledge,
+
+7
+00:00:14,800 --> 00:00:15,570
+you may discover
+
+8
+00:00:15,630 --> 00:00:18,180
+that your understanding was incomplete.
+
+9
+00:00:22,070 --> 00:00:23,950
+Recognizing information,
+
+10
+00:00:24,010 --> 00:00:26,390
+understanding its underlying principles
+
+11
+00:00:26,450 --> 00:00:27,850
+and applying those principles
+
+12
+00:00:27,910 --> 00:00:29,910
+are different cognitive achievements.
+
+13
+00:00:29,970 --> 00:00:32,350
+A fluent explanation can sometimes make
+
+14
+00:00:32,410 --> 00:00:34,710
+these differences difficult to notice.
+
+15
+00:00:34,770 --> 00:00:36,410
+What if artificial intelligence
+
+16
+00:00:36,470 --> 00:00:38,990
+could identify gaps in our understanding,
+
+17
+00:00:39,050 --> 00:00:40,480
+challenge our assumptions
+
+18
+00:00:40,540 --> 00:00:42,000
+and help us develop knowledge
+
+19
+00:00:42,060 --> 00:00:44,060
+that we can actually use?
+
+20
+00:00:49,070 --> 00:00:51,070
+At Hue Labs, we want to explore
+
+21
+00:00:51,130 --> 00:00:53,730
+how artificial intelligence can help humans
+
+22
+00:00:53,790 --> 00:00:56,500
+develop and verify their understanding.
+
