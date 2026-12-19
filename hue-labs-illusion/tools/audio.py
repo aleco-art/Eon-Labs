@@ -96,8 +96,8 @@ CHORDS = [  # (start, end, bass, upper voices)
     (37.4, 41.0, 'G1', ['B3', 'C#4', 'D4', 'F#4']),       # Gmaj7(#11): misconception named
     (40.6, 43.8, 'E2', ['G3', 'B3', 'D4', 'F#4']),        # Em9: the principle
     (43.4, 47.2, 'A1', ['D4', 'E4', 'A4', 'B4']),         # Asus4: the new case
-    (46.8, 55.6, 'D2', ['A3', 'C#4', 'E4', 'F#4']),       # Dmaj9: applied — coherent
-    (55.2, 60.0, 'G1', ['D3', 'B3', 'F#4', 'A4']),        # Gmaj9 → the open question
+    (46.8, 51.9, 'D2', ['A3', 'C#4', 'E4', 'F#4']),       # Dmaj9: applied — coherent
+    (51.5, 60.0, 'G1', ['D3', 'B3', 'F#4', 'A4']),        # Gmaj9: the gap closes, the mission
 ]
 t_all = np.arange(N) / SR
 def ramp_(x, a, b): return np.clip((x - a) / (b - a), 0, 1)
@@ -167,7 +167,7 @@ add(sfx, thud(), T['land2'], -.3, .30)                               # one sound
 add(sfx, pluck_muted(note('F4')), T['land2'] + .1, .3, .08)          # ✗ prediction
 # the reveal: without the explanation, the lent links drain away
 add(sfx, whoosh(.9, 500, 3000), T['reveal'] + .2, .3, .03)                     # back to the map
-add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['scan0'], 0, .24)
+add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['scan0'], 0, .13)
 
 # ------------------------------------------------------------------ scene 3
 for i, t0 in enumerate(T['col']):
@@ -201,13 +201,12 @@ sfx[i0:i1, 1] += (ta_ * .45 + tb_ * .8) * env * .04
 
 # ------------------------------------------------------------------ scene 5
 add(sfx, swell([note('D3'), note('A3')], 2.4, 1.0, 1.2, 1200), 49.2, 0, .10)
-t = tvec(1.1); sweep = np.sin(2 * np.pi * np.cumsum(500 * 2 ** (t / 1.1)) / SR) * np.sin(np.pi * t / 1.1) ** 2
-add(sfx, sosfilt(sos_lp(2600), sweep), T['verify'] - .1, -.3, .035)                 # checking the inside
-add(sfx, pluck_muted(note('C#4')), T['verify'] + .5, -.35, .05)
-for k, t0 in enumerate(cues['question']): add(sfx, glass(note(['D5', 'E5', 'F#5', 'A5', 'B5', 'A5', 'F#5', 'E5'][k % 8]), .9, .22), t0, (k - 3.5) * .08, .022)
-add(sfx, swell([note('D2'), note('D3'), note('A3'), note('F#4')], 3.4, .4, 2.6, 2200), 57.45, 0, .40)
-add(sfx, bell(note('D5'), 3.2), 57.6, -.15, .08)
-add(sfx, bell(note('A5'), 3.0), 58.05, .2, .045)
+for k in range(2):                                                              # the gap closes
+    add(sfx, mallet(note(['E5', 'A5'][k]), .8, .25), T['close'] + .1 + k * .3, (.2, -.1)[k], .07)
+add(sfx, swell([note('D2'), note('D3'), note('A3'), note('F#4')], 2.2, .3, 1.6, 1500), T['pillars'] - .15, 0, .13)   # AI and human: the mark (settles before the mission line)
+add(sfx, bell(note('D5'), 3.2), T['pillars'], -.15, .05)
+for k, t0 in enumerate(cues['question']): add(sfx, glass(note(['F#5', 'A5'][k % 2]), .9, .22), t0, (k - .5) * .2, .022)   # the mission
+add(sfx, bell(note('A5'), 3.0), T['logo'], .2, .045)
 
 # ------------------------------------------------------------------ narration
 for key, L in tl['lines'].items():
@@ -229,12 +228,15 @@ k = np.ones(int(.35 * SR)) / int(.35 * SR)
 mask = np.convolve(mask, k, 'same')
 duck_m = 1 - .66 * mask   # ≈ -9 dB under the voice
 duck_s = 1 - .4 * mask    # ≈ -4.5 dB
+# the mission lines carry the message: the bed steps back further under them
+mission = np.convolve(((t_all > tl['lines']['L5']['start'] - .3) & (t_all < tl['lines']['L6']['end'] + .2)).astype(float), k, 'same')
+duck_m *= 1 - .3 * mission; duck_s *= 1 - .3 * mission
 MUSIC_G, SFX_G = .24, .30  # bed sits well below the narration
 
 # shared hall reverb for music + sfx
 ir_t = tvec(2.8); irL = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / .7); irR = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / .7)
 irL = sosfilt(sos_lp(6000), irL); irR = sosfilt(sos_lp(6000), irR); irL /= np.sqrt(np.sum(irL ** 2)); irR /= np.sqrt(np.sum(irR ** 2))
-lift = 1 + .4 * np.clip((t_all - 56.0) / 1.2, 0, 1)    # after the last line: let the music open up
+lift = 1 + .4 * np.clip((t_all - 55.8) / 1.2, 0, 1)    # after the last line: let the music open up
 bed = MUSIC_G * music * (duck_m * lift)[:, None] + SFX_G * sfx * duck_s[:, None]
 wet = np.stack([fftconvolve(bed[:, 0], irL)[:N], fftconvolve(bed[:, 1], irR)[:N]], 1)
 mix = bed * .85 + wet * .32 + vo

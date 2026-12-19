@@ -28,10 +28,12 @@ LINE_SPEED = {'L3a': 1.04, 'L3b': 1.04}  # scene 3 carries two sentences in 12 s
 LINES = {
     'L1': "Have you ever read an AI-generated explanation and felt that you understood something completely?",
     'L2': "But when you encounter a new situation that requires applying that knowledge, you may discover that your understanding was incomplete.",
+    'L2b': "This is the gap between AI and human understanding.",
     'L3a': "Recognizing information, understanding its underlying principles and applying those principles are different cognitive achievements.",
     'L3b': "A fluent explanation can sometimes make these differences difficult to notice.",
     'L4': "What if artificial intelligence could identify gaps in our understanding, challenge our assumptions and help us develop knowledge that we can actually use?",
-    'L5': "At Hue Labs, we want to explore how artificial intelligence can help humans develop and verify their understanding.",
+    'L5': "At Hue Labs, we want to close that gap.",
+    'L6': "Not AI that thinks for us, but AI that makes us smarter.",
 }
 
 k = Kokoro(MODEL_DIR + 'kokoro-v1.0.onnx', MODEL_DIR + 'voices-v1.0.bin')

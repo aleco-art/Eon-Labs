@@ -31,58 +31,66 @@ you may discover
 that your understanding was incomplete.
 
 9
+00:00:18,570 --> 00:00:19,240
+This is the gap
+
+10
+00:00:19,300 --> 00:00:22,010
+between AI and human understanding.
+
+11
 00:00:22,070 --> 00:00:23,950
 Recognizing information,
 
-10
+12
 00:00:24,010 --> 00:00:26,390
 understanding its underlying principles
 
-11
+13
 00:00:26,450 --> 00:00:27,850
 and applying those principles
 
-12
+14
 00:00:27,910 --> 00:00:29,910
 are different cognitive achievements.
 
-13
+15
 00:00:29,970 --> 00:00:32,350
 A fluent explanation can sometimes make
 
-14
+16
 00:00:32,410 --> 00:00:34,710
 these differences difficult to notice.
 
-15
+17
 00:00:34,770 --> 00:00:36,410
 What if artificial intelligence
 
-16
+18
 00:00:36,470 --> 00:00:38,990
 could identify gaps in our understanding,
 
-17
+19
 00:00:39,050 --> 00:00:40,480
 challenge our assumptions
 
-18
+20
 00:00:40,540 --> 00:00:42,000
 and help us develop knowledge
 
-19
+21
 00:00:42,060 --> 00:00:44,060
 that we can actually use?
 
-20
-00:00:49,070 --> 00:00:51,070
-At Hue Labs, we want to explore
-
-21
-00:00:51,130 --> 00:00:53,730
-how artificial intelligence can help humans
-
 22
-00:00:53,790 --> 00:00:56,500
-develop and verify their understanding.
+00:00:49,420 --> 00:00:52,160
+At Hue Labs, we want to close that gap.
+
+23
+00:00:52,220 --> 00:00:53,780
+Not AI that thinks for us,
+
+24
+00:00:53,840 --> 00:00:55,990
+but AI that makes us smarter.
 

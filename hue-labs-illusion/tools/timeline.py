@@ -8,19 +8,21 @@ BUILD = sys.argv[1].rstrip('/') + '/'
 vo = json.load(open(BUILD + 'vo_timing.json'))
 
 # Where each line starts (seconds). Scene windows: 0-10, 10-22, 22-34, 34-49, 49-60.
-OFFSETS = {'L1': 0.80, 'L2': 10.40, 'L3a': 22.15, 'L3b': 30.05, 'L4': 34.85, 'L5': 49.15}
+# L2b names the gap after the test; L5-L6 state the mission.
+OFFSETS = {'L1': 0.80, 'L2': 10.40, 'L2b': 18.65, 'L3a': 22.15, 'L3b': 30.05, 'L4': 34.85, 'L5': 49.50, 'L6': 52.30}
 
 CHUNKS = {
     'L1': ["Have you ever read", "an AI-generated explanation", "and felt that you understood", "something completely?"],
     'L2': ["But when you encounter a new situation", "that requires applying that knowledge,", "you may discover",
            "that your understanding was incomplete."],
+    'L2b': ["This is the gap", "between AI and human understanding."],
     'L3a': ["Recognizing information,", "understanding its underlying principles", "and applying those principles",
             "are different cognitive achievements."],
     'L3b': ["A fluent explanation can sometimes make", "these differences difficult to notice."],
     'L4': ["What if artificial intelligence", "could identify gaps in our understanding,", "challenge our assumptions",
            "and help us develop knowledge", "that we can actually use?"],
-    'L5': ["At Hue Labs, we want to explore", "how artificial intelligence can help humans",
-           "develop and verify their understanding."],
+    'L5': ["At Hue Labs, we want to close that gap."],
+    'L6': ["Not AI that thinks for us,", "but AI that makes us smarter."],
 }
 
 def toks(s):
