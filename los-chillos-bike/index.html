@@ -187,6 +187,23 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,13,16,.82);backdrop-f
 .map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) invert(.92) hue-rotate(180deg)}
 @media(max-width:900px){.contact{grid-template-columns:1fr}}
 
+
+/* tiktok */
+#tiktok{background:radial-gradient(800px 400px at 15% 20%,rgba(37,244,238,.08),transparent 60%),radial-gradient(800px 400px at 85% 80%,rgba(254,44,85,.1),transparent 60%),var(--bg)}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.tt h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.tt p{color:var(--muted);margin:16px 0 26px;font-size:1.04rem}
+.btn-tt{background:#fff;color:#000;box-shadow:-4px 0 0 #25f4ee,4px 0 0 #fe2c55}
+.btn-tt:hover{background:#f2f2f2}
+.tt-embed{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tt-embed blockquote{margin:0!important;max-width:100%!important;min-width:0!important}
+.tt-fallback{text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:14px}
+.tt-fallback svg{width:64px;height:64px;color:#fff;filter:drop-shadow(-3px 0 0 #25f4ee) drop-shadow(3px 0 0 #fe2c55)}
+.nav .tt-link{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.nav .tt-link:hover{border-color:var(--muted)}
+.nav-r{display:flex;gap:10px;align-items:center}
+@media(max-width:900px){.tt{grid-template-columns:1fr}}
+
 footer{padding:34px 0;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a:hover{color:var(--ink)}
@@ -299,10 +316,14 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
     <ul>
       <li><a href="#catalogo">Catálogo</a></li>
       <li><a href="#tipos">Tipos</a></li>
+      <li><a href="#tiktok">TikTok</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <a class="btn btn-wa btn-sm" data-wa="Hola Los Chillos Bike, quiero información sobre sus motos." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+    <div class="nav-r">
+      <a class="tt-link" href="https://www.tiktok.com/@loschillosbike" data-tt target="_blank" rel="noopener" aria-label="TikTok de Los Chillos Bike"><svg class="ico"><use href="#i-tt"/></svg></a>
+      <a class="btn btn-wa btn-sm" data-wa="Hola Los Chillos Bike, quiero información sobre sus motos." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
   </div>
 </header>
 
@@ -393,6 +414,25 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
   </div>
 </section>
 
+<section id="tiktok">
+  <div class="wrap tt">
+    <div>
+      <span class="eyebrow">Síguenos en TikTok</span>
+      <h2>Mira las motos rodando</h2>
+      <p>En nuestro TikTok publicamos las motos que van llegando al patio, recorridos, detalles y entregas a clientes. Síguenos para ver primero las novedades.</p>
+      <div class="hero-cta">
+        <a class="btn btn-tt" href="https://www.tiktok.com/@loschillosbike" data-tt target="_blank" rel="noopener"><svg class="ico"><use href="#i-tt"/></svg>Ver @loschillosbike</a>
+        <a class="btn btn-wa" data-wa="Hola Los Chillos Bike, vi su TikTok y quiero información de una moto." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Lo vi en TikTok</a>
+      </div>
+    </div>
+    <div class="tt-embed" id="ttEmbed">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@loschillosbike" data-unique-id="loschillosbike" data-embed-type="creator" style="max-width:780px;min-width:288px">
+        <section><div class="tt-fallback"><svg><use href="#i-tt"/></svg><b>@loschillosbike</b><a class="btn btn-tt btn-sm" href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener">Abrir perfil en TikTok</a></div></section>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
 <section id="nosotros">
   <div class="wrap about">
     <div>
@@ -421,7 +461,7 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
         <div class="crow"><span class="ci"><svg class="ico"><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><b>+593 99 561 6188</b></div></div>
         <div class="crow"><span class="ci"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Dirección del patio</small><b id="addr">Valle de Los Chillos, Quito – Ecuador</b></div></div>
         <div class="crow"><span class="ci"><svg class="ico"><use href="#i-clock"/></svg></span><div><small>Atención</small><b>Consulta horarios por WhatsApp</b></div></div>
-        <div class="crow"><span class="ci"><svg class="ico"><use href="#i-tt"/></svg></span><div><small>Redes sociales</small><b><a href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener">@loschillosbike en TikTok</a></b></div></div>
+        <div class="crow"><span class="ci"><svg class="ico"><use href="#i-tt"/></svg></span><div><small>Redes sociales</small><b><a href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener" style="text-decoration:underline">TikTok · @loschillosbike</a></b></div></div>
         <div class="hero-cta">
           <a class="btn btn-wa" data-wa="Hola Los Chillos Bike, quiero visitar el patio. ¿Me envían la ubicación?" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
           <a class="btn btn-ghost" id="mapsBtn" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Abrir en Maps</a>
@@ -895,6 +935,9 @@ document.addEventListener('click',e=>{
 });
 
 boot();
+// TikTok: carga el embed del perfil cuando la sección se acerca a la pantalla
+(()=>{const t=document.getElementById('tiktok');let done=false;const load=()=>{if(done)return;done=true;const sc=document.createElement('script');sc.src='https://www.tiktok.com/embed.js';sc.async=true;document.body.appendChild(sc)};
+ if('IntersectionObserver'in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'600px'}).observe(t)}else load();})();
 </script>
 </body>
 </html>
