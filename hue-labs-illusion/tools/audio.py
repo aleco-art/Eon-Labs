@@ -88,8 +88,8 @@ def swell(freqs, d, att, rel, lp=1800, amp=1.0):
 # diagnosis); then a gradual resolution as the network becomes coherent.
 CHORDS = [  # (start, end, bass, upper voices)
     (0.0, 10.6, 'D2', ['A3', 'C#4', 'E4', 'F#4']),        # Dmaj9: fluent, settled
-    (10.2, 17.4, 'B1', ['F#3', 'B3', 'C#4', 'D4']),       # Bm(add9): the test
-    (17.0, 22.4, 'G1', ['B3', 'C#4', 'D4', 'F#4']),       # Gmaj7(#11): C#–D rub — the gaps
+    (10.2, 18.9, 'B1', ['F#3', 'B3', 'C#4', 'D4']),       # Bm(add9): the test
+    (18.5, 22.4, 'G1', ['B3', 'C#4', 'D4', 'F#4']),       # Gmaj7(#11): C#–D rub — the gaps
     (22.0, 28.6, 'E2', ['G3', 'B3', 'D4', 'F#4']),        # Em9: analysis
     (28.2, 34.8, 'A1', ['E3', 'A3', 'B3', 'E4']),         # Asus2: fluency smooths it over
     (34.4, 37.8, 'B1', ['F#3', 'B3', 'D4', 'F#4']),       # Bm: predict, test
@@ -102,7 +102,7 @@ CHORDS = [  # (start, end, bass, upper voices)
 t_all = np.arange(N) / SR
 def ramp_(x, a, b): return np.clip((x - a) / (b - a), 0, 1)
 # detuning amount over time: rises at the reveal and at the diagnosis, then settles
-detune = .007 * np.minimum(ramp_(t_all, T['reveal'], T['reveal'] + 1.4), 1 - ramp_(t_all, 20.8, 22.0)) \
+detune = .007 * np.minimum(ramp_(t_all, T['scan0'] + .2, T['scan0'] + 1.4), 1 - ramp_(t_all, 20.9, 22.0)) \
        + .004 * np.minimum(ramp_(t_all, T['diag'], T['diag'] + 1.0), 1 - ramp_(t_all, T['explain'], T['explain'] + 1.2))
 pad = np.zeros((N, 2))
 for k, (a, b, bass, ups) in enumerate(CHORDS):
@@ -152,7 +152,7 @@ for t0 in (9.45, 21.55, 34.25, 48.65):          # scene transitions
 add(sfx, glass(note('D5')), .3, 0, .08)
 for i, t in enumerate(cues['typing']):            # the question being typed
     if i % 2 == 0: add(sfx, click(.007, 4000, 11000), t, .2 + rng.uniform(-.1, .1), .035)
-add(sfx, tap(), T['q0'] + 1.45, .25, .07)          # sent
+add(sfx, tap(), T['qEnd'] + .1, .25, .07)          # sent
 for i, t in enumerate(cues['answerWords']):        # the answer streams in, fluently
     if i % 3 == 0: add(sfx, blip(rng.uniform(1700, 2600), .03) * .6, t, rng.uniform(-.3, .3), .022)
 for n in range(4, 15):                              # the AI lattice's pulse
@@ -170,9 +170,12 @@ add(sfx, click(.02, 600, 3000), T['rel2'] - .05, -.3, .06)          # release
 add(sfx, thud(), T['land2'], -.3, .30)                               # one sound: both land together
 add(sfx, pluck_muted(note('F4')), T['land2'] + .1, .3, .08)          # ✗ prediction
 add(sfx, glass(note('B5'), 1.2, .3), T['land2'] + .16, .3, .05)       # ✓ same time
-# the reveal: gaps beneath the apparently complete structure
-add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['reveal'] - .25, 0, .24)
-for k in range(2): add(sfx, blip(620 - 90 * k, .09, crush=4) * .7, T['reveal'] + .35 + k * .22, (-.3, .25)[k], .03)
+# the reveal: a scan exposes the gaps beneath the apparently complete structure
+add(sfx, whoosh(.9, 500, 3000), T['reveal'] + .2, .3, .03)                     # back to the network
+t_ = tvec(1.3); sweep = np.sin(2 * np.pi * np.cumsum(420 * 2 ** (t_ / 1.3)) / SR) * np.sin(np.pi * t_ / 1.3) ** 2
+add(sfx, sosfilt(sos_lp(2400), sweep), T['scan0'], -.2, .035)
+add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['scan0'] + .25, 0, .24)
+for k in range(2): add(sfx, blip(620 - 90 * k, .09, crush=4) * .7, T['scan0'] + .55 + k * .3, (-.3, .25)[k], .03)
 
 # ------------------------------------------------------------------ scene 3
 for i, t0 in enumerate(T['col']):

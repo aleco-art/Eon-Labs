@@ -24,7 +24,7 @@ for ((j = 0; j < JOBS; j++)); do
 done
 wait
 
-# loudness: two-pass EBU R128 to -14 LUFS / -1.5 dBTP (social platforms)
+# loudness: two-pass EBU R128 to -14 LUFS / -2 dBTP (social platforms)
 MEAS=$(ffmpeg -hide_banner -nostats -i "$BUILD_DIR/mix.wav" -af loudnorm=I=-14:TP=-2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 get() { echo "$MEAS" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
 LN="loudnorm=I=-14:TP=-2:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true"

@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
   const [mode, out, ...rest] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text', '--allow-file-access-from-files'] });
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('PAGE ERROR', e); process.exit(1); });
   page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
   await page.goto('file://' + path.resolve(__dirname, '../src/index.html'));
