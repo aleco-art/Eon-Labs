@@ -83,14 +83,18 @@ and help us develop knowledge
 that we can actually use?
 
 22
-00:00:49,420 --> 00:00:52,160
-At Hue Labs, we want to close that gap.
+00:00:45,220 --> 00:00:47,850
+How do we know when we truly understand?
 
 23
-00:00:52,220 --> 00:00:53,780
-Not AI that thinks for us,
+00:00:48,420 --> 00:00:51,220
+At Hue Labs, we want to close that gap.
 
 24
-00:00:53,840 --> 00:00:55,990
+00:00:51,320 --> 00:00:52,880
+Not AI that thinks for us,
+
+25
+00:00:52,940 --> 00:00:55,090
 but AI that makes us smarter.
 

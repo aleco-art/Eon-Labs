@@ -32,6 +32,7 @@ LINES = {
     'L3a': "Recognizing information, understanding its underlying principles and applying those principles are different cognitive achievements.",
     'L3b': "A fluent explanation can sometimes make these differences difficult to notice.",
     'L4': "What if artificial intelligence could identify gaps in our understanding, challenge our assumptions and help us develop knowledge that we can actually use?",
+    'LQ': "How do we know when we truly understand?",
     'L5': "At Hue Labs, we want to close that gap.",
     'L6': "Not AI that thinks for us, but AI that makes us smarter.",
 }

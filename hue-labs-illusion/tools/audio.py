@@ -84,26 +84,26 @@ def swell(freqs, d, att, rel, lp=1800, amp=1.0):
 
 # ------------------------------------------------------------------ music bed
 # Soft, open voicings. Consonant while the understanding "feels complete"; a gentle
-# minor-second rub and slight detuning when the gaps are revealed (and again at the
-# diagnosis); then a gradual resolution as the network becomes coherent.
+# minor-second rub and slight detuning when the gap is revealed (and again when it is
+# identified); then a gradual resolution as the person builds the missing links.
 CHORDS = [  # (start, end, bass, upper voices)
     (0.0, 10.6, 'D2', ['A3', 'C#4', 'E4', 'F#4']),        # Dmaj9: fluent, settled
-    (10.2, 18.9, 'B1', ['F#3', 'B3', 'C#4', 'D4']),       # Bm(add9): the test
+    (10.2, 18.9, 'B1', ['F#3', 'B3', 'C#4', 'D4']),       # Bm(add9): a new situation
     (18.5, 22.4, 'G1', ['B3', 'C#4', 'D4', 'F#4']),       # Gmaj7(#11): C#–D rub — the gaps
     (22.0, 28.6, 'E2', ['G3', 'B3', 'D4', 'F#4']),        # Em9: analysis
     (28.2, 34.8, 'A1', ['E3', 'A3', 'B3', 'E4']),         # Asus2: fluency smooths it over
-    (34.4, 37.8, 'B1', ['F#3', 'B3', 'D4', 'F#4']),       # Bm: predict, test
-    (37.4, 41.0, 'G1', ['B3', 'C#4', 'D4', 'F#4']),       # Gmaj7(#11): misconception named
-    (40.6, 43.8, 'E2', ['G3', 'B3', 'D4', 'F#4']),        # Em9: the principle
-    (43.4, 47.2, 'A1', ['D4', 'E4', 'A4', 'B4']),         # Asus4: the new case
-    (46.8, 51.9, 'D2', ['A3', 'C#4', 'E4', 'F#4']),       # Dmaj9: applied — coherent
-    (51.5, 60.0, 'G1', ['D3', 'B3', 'F#4', 'A4']),        # Gmaj9: the gap closes, the mission
+    (34.4, 37.0, 'B1', ['F#3', 'B3', 'D4', 'F#4']),       # Bm: what if
+    (36.6, 40.9, 'G1', ['B3', 'C#4', 'D4', 'F#4']),       # Gmaj7(#11): the gap identified, the challenge
+    (40.5, 43.4, 'E2', ['G3', 'B3', 'D4', 'F#4']),        # Em9: the person builds the links
+    (43.0, 47.8, 'A1', ['D4', 'E4', 'A4', 'B4']),         # Asus4: applied; the open question
+    (47.4, 51.0, 'D2', ['A3', 'C#4', 'E4', 'F#4']),       # Dmaj9: close that gap
+    (50.6, 60.0, 'G1', ['D3', 'B3', 'F#4', 'A4']),        # Gmaj9: the mission
 ]
 t_all = np.arange(N) / SR
 def ramp_(x, a, b): return np.clip((x - a) / (b - a), 0, 1)
 # detuning amount over time: rises at the reveal and at the diagnosis, then settles
-detune = .007 * np.minimum(ramp_(t_all, T['scan0'] + .2, T['scan0'] + 1.4), 1 - ramp_(t_all, 20.9, 22.0)) \
-       + .004 * np.minimum(ramp_(t_all, T['diag'], T['diag'] + 1.0), 1 - ramp_(t_all, T['explain'], T['explain'] + 1.2))
+detune = .007 * np.minimum(ramp_(t_all, T['drain'] + .2, T['drain'] + 1.4), 1 - ramp_(t_all, 20.9, 22.0)) \
+       + .004 * np.minimum(ramp_(t_all, T['idf'], T['idf'] + 1.0), 1 - ramp_(t_all, T['dev'], T['dev'] + 1.2))
 pad = np.zeros((N, 2))
 for k, (a, b, bass, ups) in enumerate(CHORDS):
     i0, i1 = int(a * SR), min(N, int(b * SR)); tt = t_all[i0:i1] - a; d = b - a
@@ -129,45 +129,31 @@ air = sosfilt(sos_bp(1800, 7000), rng.standard_normal(N)) * .012
 music += np.stack([air, np.roll(air, 977)], 1)
 
 # sparse computational arpeggio under scenes 3 and 4 (chord tones, soft)
-for i, t in enumerate(np.arange(22.6, 48.6, 0.3125)):
+for i, t in enumerate(np.arange(22.6, 44.4, 0.3125)):
     if rng.random() < .7: continue
-    if T['diag'] - .2 < t < T['explain']: continue          # hold back while the misconception is named
+    if T['idf'] - .2 < t < T['dev']: continue               # hold back while the gap is named and questioned
     ch = [c for c in CHORDS if c[0] <= t < c[1]][-1]
     f = note(rng.choice(ch[3])) * 2
     add(music, glass(f, 1.0, .28), t, pan=rng.uniform(-.6, .6), gain=.04)
 
-def thud(d=.5):   # soft landing: low sine knock plus a little grit
-    t = tvec(d)
-    s = np.sin(2 * np.pi * 70 * t * (1 + .6 * np.exp(-t / .03))) * np.exp(-t / .09)
-    c = click(.02, 300, 2500) * .25
-    s[:len(c)] += c
-    return s
-def tap():        # a soft UI tap
-    return sm(click(.012, 1800, 6000) * .8, blip(1320, .045) * .5)
-
-for t0 in (9.45, 21.55, 34.25, 48.65):          # scene transitions
+for t0 in (9.45, 21.55, 34.25, 44.7):           # scene transitions
     add(sfx, whoosh(1.1, 300, 3000), t0, 0, .045)
 
 # ------------------------------------------------------------------ scene 1
 add(sfx, glass(note('D5')), .3, 0, .08)
-for i, t in enumerate(cues['typing']):            # the question being typed
-    if i % 2 == 0: add(sfx, click(.007, 4000, 11000), t, .2 + rng.uniform(-.1, .1), .035)
-add(sfx, tap(), T['qEnd'] + .1, .25, .07)          # sent
+for i, t in enumerate(cues['typing']):            # the explanation streaming in
+    add(sfx, click(.007, 4000, 11000), t, -.3 + rng.uniform(-.1, .1), .03)
 for k, t in enumerate(cues['lit']):                 # each connection lights up
     add(sfx, mallet(note(['D5', 'E5', 'F#5', 'A5', 'B5', 'C#6'][k]), .7, .2), t + .25, (k - 2.5) * .15, .06)
 add(sfx, glass(note('A5'), 1.8, .55), T['complete'], -.1, .08)   # "feels complete"
 add(sfx, glass(note('D6'), 2.0, .6), T['complete'] + .1, .15, .06)
 
 # ------------------------------------------------------------------ scene 2
-add(sfx, whoosh(.9, 600, 4000), T['sim2'] - .2, -.3, .03)
-add(sfx, glass(note('B4'), 1.0, .3), T['ask2'], .3, .05)
-add(sfx, tap(), T['tap2'], .3, .09)
-add(sfx, click(.02, 600, 3000), T['rel2'] - .05, -.3, .06)          # release
-add(sfx, thud(), T['land2'], -.3, .30)                               # one sound: both land together
-add(sfx, pluck_muted(note('F4')), T['land2'] + .1, .3, .08)          # ✗ prediction
-# the reveal: without the explanation, the lent links drain away
-add(sfx, whoosh(.9, 500, 3000), T['reveal'] + .2, .3, .03)                     # back to the map
-add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['scan0'], 0, .13)
+add(sfx, glass(note('B4'), 1.0, .3), T['sit'] + .1, .3, .05)                   # a new situation
+add(sfx, mallet(note('F#5'), .7, .2), T['apply'] + .55, .3, .05)              # reached, with borrowed links
+add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['drain'], 0, .13)   # the borrowed links drain away
+add(sfx, pluck_muted(note('F4')), T['fail'] + .05, .3, .08)                   # ✗ cannot reach it
+add(sfx, whoosh(.9, 500, 3000), T['cmp'] + .1, 0, .03)                         # AI explanation beside your understanding
 
 # ------------------------------------------------------------------ scene 3
 for i, t0 in enumerate(T['col']):
@@ -176,31 +162,24 @@ add(sfx, swell([note('E5'), note('A5'), note('B5')], 3.4, 1.1, 1.8, 5200), T['ve
 
 # ------------------------------------------------------------------ scene 4
 add(sfx, glass(note('F#5'), 1.0, .3), T['s4'] + .25, .3, .05)
-add(sfx, tap(), T['tap4a'], .3, .08)
-add(sfx, click(.02, 600, 3000), T['rel4a'] - .05, -.4, .06)
-add(sfx, thud(), T['land4a'], -.4, .28)
-add(sfx, pluck_muted(note('F4')), T['land4a'] + .1, .3, .07)
-add(sfx, swell([note('G3'), note('G#3')], 2.4, .6, 1.4, 800), T['diag'] - .1, 0, .14)     # the misconception, named
-for k in range(2):                                                              # the missing links form
-    add(sfx, mallet(note(['E5', 'A5'][k]), .8, .25), T['explain'] + .2 + k * .4, (-.2, .1)[k], .07)
-add(sfx, whoosh(1.2, 500, 3500), T['case0'] - .3, 0, .035)
-add(sfx, glass(note('E5'), 1.0, .3), T['case0'] + .3, .3, .05)
-add(sfx, tap(), T['tap4b'], .3, .08)
-add(sfx, click(.02, 600, 3000), T['rel4b'] - .05, -.4, .06)
-add(sfx, thud(.45) * .8, T['land4'], -.35, .22)                                  # Moon: same moment
-for j, nm in enumerate(['A5', 'C#6', 'E6']): add(sfx, glass(note(nm), 1.6, .45), T['land4'] + .12 + j * .09, .3, .06)
+add(sfx, swell([note('G3'), note('G#3')], 2.4, .6, 1.4, 800), T['idf'] - .1, 0, .12)      # the gap, identified
+add(sfx, glass(note('E5'), 1.0, .3), T['chal'] + .05, -.3, .045)                         # the AI asks instead of telling
+for k in range(2):                                                              # the person builds the missing links
+    add(sfx, mallet(note(['E5', 'A5'][k]), .8, .25), T['dev'] + .2 + k * .4, (-.2, .1)[k], .07)
+add(sfx, mallet(note('B5'), .8, .25), T['use'] + .6, .3, .06)                  # the new situation, reached
+for j, nm in enumerate(['A5', 'C#6', 'E6']): add(sfx, glass(note(nm), 1.6, .45), T['use'] + .8 + j * .09, .3, .05)
 # resolution: two tones beat against each other, slowing into unison as understanding becomes coherent
-i0, i1 = int((T['diag'] - .2) * SR), int(48.6 * SR); tt = t_all[i0:i1]
-x = np.clip((tt - T['explain']) / (T['land4'] + .2 - T['explain']), 0, 1); s_ = np.where(x < .5, 4 * x ** 3, 1 - (-2 * x + 2) ** 3 / 2)
+i0, i1 = int((T['idf'] - .2) * SR), int(44.6 * SR); tt = t_all[i0:i1]
+x = np.clip((tt - T['dev']) / (T['use'] + 1.0 - T['dev']), 0, 1); s_ = np.where(x < .5, 4 * x ** 3, 1 - (-2 * x + 2) ** 3 / 2)
 f_a = note('A3'); f_b = f_a * (1 + .03 * (1 - s_))
-env = np.clip((tt - tt[0]) / 1.0, 0, 1) * np.clip((48.6 - tt) / 1.4, 0, 1)
+env = np.clip((tt - tt[0]) / 1.0, 0, 1) * np.clip((44.6 - tt) / 1.0, 0, 1)
 pa = 2 * np.pi * f_a * tt; pb = 2 * np.pi * np.cumsum(f_b) / SR
 ta_ = (np.sin(pa) + .3 * np.sin(2 * pa)); tb_ = (np.sin(pb) + .3 * np.sin(2 * pb))
 sfx[i0:i1, 0] += (ta_ * .8 + tb_ * .45) * env * .04
 sfx[i0:i1, 1] += (ta_ * .45 + tb_ * .8) * env * .04
 
 # ------------------------------------------------------------------ scene 5
-add(sfx, swell([note('D3'), note('A3')], 2.4, 1.0, 1.2, 1200), 49.2, 0, .10)
+add(sfx, swell([note('D3'), note('A3')], 2.4, 1.0, 1.2, 1200), T['s5m'] + .1, 0, .10)
 for k in range(2):                                                              # the gap closes
     add(sfx, mallet(note(['E5', 'A5'][k]), .8, .25), T['close'] + .1 + k * .3, (.2, -.1)[k], .07)
 add(sfx, swell([note('D2'), note('D3'), note('A3'), note('F#4')], 2.2, .3, 1.6, 1500), T['pillars'] - .15, 0, .13)   # AI and human: the mark (settles before the mission line)
@@ -236,7 +215,7 @@ MUSIC_G, SFX_G = .24, .30  # bed sits well below the narration
 # shared hall reverb for music + sfx
 ir_t = tvec(2.8); irL = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / .7); irR = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / .7)
 irL = sosfilt(sos_lp(6000), irL); irR = sosfilt(sos_lp(6000), irR); irL /= np.sqrt(np.sum(irL ** 2)); irR /= np.sqrt(np.sum(irR ** 2))
-lift = 1 + .4 * np.clip((t_all - 55.8) / 1.2, 0, 1)    # after the last line: let the music open up
+lift = 1 + .4 * np.clip((t_all - (tl['lines']['L6']['end'] + .2)) / 1.2, 0, 1)    # after the last line: let the music open up
 bed = MUSIC_G * music * (duck_m * lift)[:, None] + SFX_G * sfx * duck_s[:, None]
 wet = np.stack([fftconvolve(bed[:, 0], irL)[:N], fftconvolve(bed[:, 1], irR)[:N]], 1)
 mix = bed * .85 + wet * .32 + vo

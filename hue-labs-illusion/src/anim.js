@@ -139,17 +139,14 @@ function stream(P, t, o) {
 }
 /* ======================================================================
    Visual system
-   - One recurring diagram: a five-concept map. Its two paths from MASS to
-     ACCELERATION (through FORCE and through INERTIA) are the physics; the
-     missing lower path is the misconception.
-   - Blue = lent by the explanation. Violet = the person's own understanding.
-     Grey/ink = neutral.
+   - One recurring diagram: an abstract five-idea concept map. No topic:
+     the film is about understanding itself, not about a subject.
+   - Blue = lent by the AI explanation. Violet = the person's own understanding.
+     A dashed grey-violet line = a connection that is not there: the gap.
    - One focal point at a time; things move only when their meaning changes.
    ====================================================================== */
-const G_EARTH = 9.81, G_MOON = 1.62;
 const T = {};
 const ML = 160, MR = 1760;
-const fallT = (Hm, g) => Math.sqrt(2 * Hm / g);
 const fin = (t, t0, d = .45) => eo(ramp(t, t0, t0 + d));
 const fout = (t, t1, d = .4) => 1 - eio(ramp(t, t1, t1 + d));
 const win = (t, t0, t1, di = .45, dout = .4) => Math.min(fin(t, t0, di), fout(t, t1, dout));
@@ -159,40 +156,30 @@ function wrap(s, size, weight, fam, maxW) {
   for (const w of s.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (X.measureText(tr).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tr; }
   if (cur) lines.push(cur); return lines;
 }
-function layoutWords(lines, x, y, lh, size, weight = 400, fam = FS) {
-  setFont(size, weight, fam); X.letterSpacing = '0px'; const sp = X.measureText(' ').width, out = [];
-  lines.forEach((ln, i) => { let xx = x; for (const w of ln.split(' ')) { const ww = X.measureText(w).width; out.push({ w, x: xx, y: y + i * lh, ww }); xx += ww + sp; } });
-  return out;
-}
 function cross(x, y, s, col, lw, a = 1) { seg(x - s, y - s, x + s, y + s, col, lw, a); seg(x + s, y - s, x - s, y + s, col, lw, a); }
 function label(s, x, y, a, o = {}) { txt(s, x, y, { fam: FM, size: o.size || 14, weight: 500, ls: o.ls ?? 3, col: o.col || C.grey, align: o.align || 'left', a }); }
 function para(lines, x, y, lh, o, a) { lines.forEach((ln, i) => txt(ln, x, y + i * lh, { ...o, a })); }
 
 /* ============================================================ concept map */
-const MAP_N = [
-  { label: 'GRAVITY', p: [0, -230], lp: 'above' },
-  { label: 'FORCE', p: [0, -100], lp: 'ne' },
-  { label: 'MASS', p: [-260, 0], lp: 'w' },
-  { label: 'INERTIA', p: [0, 100], lp: 'below' },
-  { label: 'ACCELERATION', p: [260, 0], lp: 'e' },
-];
-const MAP_E = [[0, 1], [2, 1], [1, 4], [2, 3], [3, 4]];   // G–F, M–F, F–A | M–I, I–A
-const OWN = [0, 1, 2], GAP = [3, 4];
-const CASE_P = [340, 110];
-const GAPC = '#B9A6DE';                                    // a link that is not there                                 // "new case" node (scene 3)
+const MAP_N = [[0, -230], [0, -100], [-260, 0], [0, 100], [260, 0]];   // top, centre, left, bottom, right
+const MAP_E = [[0, 1], [2, 1], [1, 4], [2, 3], [3, 4]];
+const OWN = [0, 1, 2], GAP = [3, 4];                                     // GAP: the two links the person never built
+const CASE_P = [340, 110];                                               // scene 3: a new situation off the right idea
+const SIT_P = [340, 110];                                                // scenes 2, 4: a new situation that needs the missing idea
+const GAPC = '#B9A6DE';                                                  // a link that is not there
 
 function mapSt(o = {}) {
   return {
-    a: 1, labels: 1, r: 9, hull: 0,
+    a: 1, r: 9,
     n: MAP_N.map(() => ({ a: 1, fill: 1, v: 1, dim: 1, hi: 0, sc: 1 })),
     e: MAP_E.map(() => ({ own: 0, lent: 0, gap: 0, p: 1, dim: 1 })), ...o,
   };
 }
-function mapPts(cx, cy, s) { return MAP_N.map(n => [cx + n.p[0] * s, cy + n.p[1] * s]); }
+function mapPts(cx, cy, s) { return MAP_N.map(p => [cx + p[0] * s, cy + p[1] * s]); }
 function link(x1, y1, x2, y2, sh, E, a, lw = 3) {
   const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
   const ax = x1 + ux * sh, ay = y1 + uy * sh, bx = x2 - ux * sh, by = y2 - uy * sh, d = E.dim ?? 1;
-  if (E.gap > 0) seg(ax, ay, bx, by, GAPC, 2, a * E.gap * d, 1, [5, 8]);
+  if (E.gap > 0) seg(ax, ay, bx, by, E.gc || GAPC, 2, a * E.gap * d, 1, [5, 8]);
   if (E.lent > 0) seg(ax, ay, bx, by, C.blue, E.lw || lw, a * E.lent * d, E.p ?? 1);
   if (E.own > 0) seg(ax, ay, bx, by, C.violet, E.lw || lw, a * E.own * d, E.p ?? 1);
 }
@@ -202,143 +189,79 @@ function node(x, y, r, N, a) {
   dot(x, y, rr + 1, '#FFFFFF', na);
   ring(x, y, rr, f < 1 ? mix(GAPC, col, f) : col, 2, na);
   dot(x, y, rr, col, na * f);
-  if (N.hi > 0) ring(x, y, rr + 9, C.violet, 1.6, na * N.hi, [3, 4]);
+  if (N.hi > 0) ring(x, y, rr + 9, N.hc || C.violet, 1.6, na * N.hi, [3, 4]);
 }
 function drawMap(cx, cy, s, st) {
   const a = st.a; if (a <= .003) return;
   const P = mapPts(cx, cy, s), r = st.r;
-  if (st.hull > 0) hull(cx, cy, s, a * st.hull);
   MAP_E.forEach(([i, j], k) => link(P[i][0], P[i][1], P[j][0], P[j][1], r + 6, st.e[k], a, st.lw || 3));
-  MAP_N.forEach((n, i) => {
-    const N = st.n[i]; node(P[i][0], P[i][1], r, N, a);
-    const la = a * st.labels * (N.a ?? 1) * (N.dim ?? 1); if (la <= .003) return;
-    const [x, y] = P[i], o = { size: 15, col: C.ink, ls: 2 };
-    if (n.lp === 'above') label(n.label, x, y - r - 16, la * .75, { ...o, align: 'center' });
-    else if (n.lp === 'ne') label(n.label, x + r + 10, y - r - 4, la * .75, o);
-    else if (n.lp === 'w') label(n.label, x - r - 12, y + 5, la * .75, { ...o, align: 'right' });
-    else if (n.lp === 'e') label(n.label, x + r + 12, y + 5, la * .75, o);
-    else label(n.label, x, y + r + 28, la * .75, { ...o, align: 'center' });
-  });
+  MAP_N.forEach((n, i) => node(P[i][0], P[i][1], r, st.n[i], a));
 }
-function hull(cx, cy, s, a) {   // the map's silhouette
-  const pts = [0, 4, 3, 2].map(i => [cx + MAP_N[i].p[0] * s, cy + MAP_N[i].p[1] * s]);
-  ga(a); X.fillStyle = '#F3F4F8'; X.strokeStyle = '#F3F4F8'; X.lineWidth = 110 * s; X.lineJoin = 'round';
-  X.beginPath(); pts.forEach((p, i) => i ? X.lineTo(p[0], p[1]) : X.moveTo(p[0], p[1])); X.closePath(); X.stroke(); X.fill();
+/* a new situation the understanding has to reach. o: lent, own, gap, p (link progress), fill, x (✕), ok (✓) */
+function situation(px, py, x, y, o, a) {
+  if (a <= .003) return;
+  const L = Math.hypot(x - px, y - py), ux = (x - px) / L, uy = (y - py) / L;
+  const ax = px + ux * 15, ay = py + uy * 15, bx = x - ux * 20, by = y - uy * 20;
+  if (o.gap > 0) seg(ax, ay, bx, by, GAPC, 2, a * o.gap, 1, [5, 8]);
+  if (o.lent > 0) seg(ax, ay, bx, by, C.blue, 2.6, a * o.lent, o.p ?? 1);
+  if (o.own > 0) seg(ax, ay, bx, by, C.violet, 2.6, a * o.own, o.p ?? 1);
+  const f = o.fill || 0;
+  rbox(x - 13, y - 13, 26, 26, 6, { fill: '#FFFFFF', fa: a, stroke: f > 0 ? mix(C.mid, C.violet, f) : C.mid, lw: 2, a });
+  if (f > 0) rbox(x - 7.5, y - 7.5, 15, 15, 3, { fill: C.violet, fa: a * f });
+  label('NEW SITUATION', x, y + 48, a, { size: 15, ls: 2, align: 'center' });
+  if (o.x > 0) cross(x + 42, y, 8, C.violet, 2.6, a * o.x);
+  if (o.ok > 0) check(x + 44, y, 9, C.violet, 2.6, a, o.ok);
 }
 
-/* ================================================================ physics
-   Exact free fall from rest: d(τ) = ½·g·τ²; τ = physical time; screen time = τ × slow. */
-function sphere(x, y, r, heavy, a = 1) {
-  if (a <= .003) return;
-  dot(x, y, r, heavy ? C.ink : '#FFFFFF', a);
-  ring(x, y, r, C.ink, 2, a);
-  txt(heavy ? '5 kg' : '1 kg', x, y + 6, { size: Math.round(r * .5), weight: 600, col: heavy ? '#FFFFFF' : C.ink, align: 'center', a });
-}
-function hammer(x, yb, a = 1) {
-  if (a <= .003) return;
-  rbox(x - 3.5, yb - 62, 7, 46, 3, { fill: '#8C91A3', fa: a });
-  rbox(x - 24, yb - 20, 48, 20, 4, { fill: C.ink, fa: a });
-}
-function feather(x, yb, a = 1) {
-  if (a <= .003) return;
-  const L = 76, w = 15; ga(a);
-  X.beginPath(); X.moveTo(x, yb - 6);
-  X.bezierCurveTo(x - w * 1.25, yb - L * .35, x - w * .9, yb - L * .85, x, yb - L);
-  X.bezierCurveTo(x + w * .9, yb - L * .85, x + w * 1.25, yb - L * .35, x, yb - 6);
-  X.fillStyle = '#FFFFFF'; X.fill(); X.strokeStyle = C.ink; X.lineWidth = 1.6; X.stroke();
-  seg(x, yb, x, yb - L + 6, C.ink, 1.4, a);
-  for (let k = 1; k <= 5; k++) { const y = yb - 10 - k * 11; seg(x, y, x - w * .55, y - 7, C.mid, 1, a); seg(x, y, x + w * .55, y - 7, C.mid, 1, a); }
-}
-/* o: cx, floor, w, H (m), g, slow, rel, ppm, sep, kind ('spheres' | 'moon'), r, label, a */
-function dropRig(t, o) {
-  const a = o.a; if (a <= .003) return;
-  const Tf = fallT(o.H, o.g), tau = clamp((t - o.rel) / o.slow, 0, Tf), d = .5 * o.g * tau * tau;
-  const drop = o.H * o.ppm, xs = [o.cx - o.sep, o.cx + o.sep];
-  const off = o.kind === 'spheres' ? o.r : 0;                    // reference point: sphere centre / object base
-  const yEnd = o.floor - off, y0 = yEnd - drop, y = y0 + d * o.ppm;
-  if (o.kind === 'spheres') {
-    const top = y0 - o.r - 40;
-    rbox(o.cx - o.w / 2, top, o.w, o.floor - top, 16, { fill: '#F6F7FA', fa: a, stroke: C.hair, lw: 1.5, a });
-  } else {
-    ga(a); X.fillStyle = '#F3F4F8'; X.fillRect(o.cx - o.w / 2, o.floor, o.w, 26);
-  }
-  seg(o.cx - o.w / 2, o.floor, o.cx + o.w / 2, o.floor, C.mid, 2, a);
-  // height dimension
-  const dx = o.cx - o.w / 2 - 34, yt = y0 - (o.kind === 'spheres' ? 0 : 0);
-  seg(dx, yt, dx, yEnd, C.mid, 1.3, a); seg(dx - 6, yt, dx + 6, yt, C.mid, 1.3, a); seg(dx - 6, yEnd, dx + 6, yEnd, C.mid, 1.3, a);
-  label(`${o.H.toFixed(1)} m`, dx - 12, (yt + yEnd) / 2 + 5, a, { size: 15, ls: 1, align: 'right' });
-  // holders release
-  const hold = 1 - ramp(t, o.rel - .02, o.rel + .14), hy = o.kind === 'spheres' ? y0 - o.r - 9 : y0 - 84;
-  xs.forEach(x => seg(x - 13, hy, x + 13, hy, C.grey, 3, a * hold));
-  // the two objects stay level the whole way down
-  const lv = ramp(t, o.rel - .25, o.rel + .05);
-  seg(o.cx - o.w / 2 + 14, y - (o.kind === 'spheres' ? 0 : 0), o.cx + o.w / 2 - 14, y, C.mid, 1.2, a * lv * .9, 1, [4, 6]);
-  if (o.kind === 'spheres') { sphere(xs[0], y, o.r, false, a); sphere(xs[1], y, o.r, true, a); }
-  else { hammer(xs[0], y, a); feather(xs[1], y, a); }
-  txt(`t = ${tau.toFixed(2)} s`, o.cx, o.floor + (o.kind === 'spheres' ? 46 : 64), { fam: FM, size: 20, weight: 500, col: C.ink, align: 'center', a });
-  label(o.label, o.cx, o.floor + (o.kind === 'spheres' ? 76 : 94), a, { align: 'center' });
-}
-
-/* ================================================================ copy */
-const Q1 = 'Why do heavier objects fall at the same rate as lighter objects in a vacuum?';
-const A1 = 'Gravity exerts more force on a greater mass, but a greater mass also has more inertia. The two effects cancel, so every object falls with the same acceleration.';
-const TERMS = { 'Gravity': 0, 'force': 1, 'mass,': 2, 'inertia.': 3, 'acceleration.': 4 };
+/* ======================================================== layout + timing */
+const BARS = [.94, .8, .97, .62, .9, .48];                                      // the explanation, as lines of text
+const KEYS = [[0, .06, .26], [1, .52, .74], [2, .6, .84], [4, .18, .4], [5, .08, .38]];   // key idea k → idea k on the map: [line, from, to]
+const CARD = { x: ML, y: 280, w: 640, h: 340, px: 40, top: 344, lh: 40, bh: 12 };
+const BW = CARD.w - 2 * CARD.px;
+const S1MAP = { x: 1330, y: 520, s: 1 };
+const M4 = { x: 1060, y: 580, s: 1 };
 const L1 = {};
-const QWORDS = [];
-const S1MAP = { x: 1330, y: 500, s: 1 };
+const QQ = [], QWORDS = [];
+
+function wordsOnLine(out, line, size, wt, y, words, colOf) {   // a centred line, each word timed to its spoken word
+  const ws = line.split(' '), sp = tw('a b', size, wt, FD, -1) - tw('ab', size, wt, FD, -1), wd = ws.map(w => tw(w, size, wt, FD, -1));
+  let x = 960 - (wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1)) / 2;
+  ws.forEach((w, k) => { out.push({ w, x, y, size, wt, t: words.shift().s - .04, col: colOf(w) }); x += wd[k] + sp; });
+}
 
 function init() {
   const c = (l, w, n) => cue(l, w, n);
   Object.assign(T, {
-    q0: .35, ans0: c('L1', 'generated') - .1, ans1: c('L1', 'felt') + .2,
-    erase: 9.25,
-    sim2: 10.1, ask2: c('L2', 'situation') - .3, tap2: c('L2', 'applying'),
-    rel2: c('L2', 'incomplete') - 3 * fallT(2, G_EARTH),
-    reveal: c('L2', 'incomplete') + .97, gapW: c('L2b', 'gap'),
+    ans0: c('L1', 'ai') - .1, ans1: c('L1', 'felt') + .2, erase: 9.25,
+    sit: c('L2', 'situation') - .3, apply: c('L2', 'applying'), drain: c('L2', 'discover'), fail: c('L2', 'incomplete'),
+    cmp: VO.L2b.start - .45, gapW: c('L2b', 'gap'),
     col: [c('L3a', 'recognizing'), c('L3a', 'understanding'), c('L3a', 'applying')], marks: c('L3a', 'different'),
     veil: c('L3b', 'fluent'), notice: c('L3b', 'notice'),
-    s4: 34.45, tap4a: 35.1, rel4a: 35.6, diag: c('L4', 'gaps'), chal: c('L4', 'challenge'), explain: c('L4', 'help'), form0: c('L4', 'develop'),
-    case0: c('L4', 'use') + .2, tap4b: 45.0, rel4b: 45.4,
+    s4: 34.45, idf: c('L4', 'identify'), chal: c('L4', 'challenge'), dev: c('L4', 'develop'), use: c('L4', 'use'),
+    q: VO.LQ.start, qOut: VO.LQ.end + .35, s5m: VO.L5.start - .35,
     close: c('L5', 'close'), l6: c('L6', 'not'), but: c('L6', 'but'),
   });
-  T.qEnd = T.q0 + [...Q1].length * .015;
-  T.land2 = T.rel2 + 3 * fallT(2, G_EARTH);
-  T.scan0 = T.reveal + .6;
   T.pillars = T.close + 1.0; T.logo = c('L6', 'smarter') + .55;
-  T.land4a = T.rel4a + 2 * fallT(2, G_EARTH);
-  T.land4 = T.rel4b + fallT(1.6, G_MOON);
-  // scene 1 typesetting
-  L1.q = wrap(Q1, 36, 600, FS, 660); L1.qy = 382;
-  L1.ay = L1.qy + (L1.q.length - 1) * 46 + 72;
-  L1.w = layoutWords(wrap(A1, 27, 400, FS, 660), ML, L1.ay + 46, 40, 27);
-  const n = L1.w.length;
-  L1.w.forEach((w, k) => { w.t = T.ans0 + (T.ans1 - .35 - T.ans0) * k / n; w.term = TERMS[w.w]; });
-  // each key term travels from the explanation into the map
-  let seen = new Set(), k = 0; L1.fly = [];
-  for (const w of L1.w) if (w.term !== undefined && !seen.has(w.term)) {
-    seen.add(w.term); const t0 = T.ans1 + k++ * .14;
-    L1.fly.push({ i: w.term, x: w.x + w.ww / 2, y: w.y - 9, t0, t1: t0 + .7 });
-  }
-  L1.arr = []; L1.fly.forEach(f => L1.arr[f.i] = f.t1);
+  // scene 1: the explanation streams in, line by line; its key ideas travel into the map
+  L1.line = BARS.map((b, k) => T.ans0 + k * .3);
+  L1.fly = KEYS.map(([ln, f, to], i) => ({ i, x: CARD.x + CARD.px + BW * (f + to) / 2, y: CARD.top + ln * CARD.lh + CARD.bh / 2, t0: T.ans1 + i * .14, t1: T.ans1 + i * .14 + .7 }));
+  L1.arr = L1.fly.map(f => f.t1);
   L1.lit = MAP_E.map(([i, j], e) => Math.max(L1.arr[i], L1.arr[j]) + .05 + e * .04);
-  T.lit0 = Math.min(...L1.lit);
   T.complete = Math.max(...L1.lit) + .5;
-  // the mission, word by word as it is spoken
-  const vw = VO.L6.words; let wi = 0;
-  [['Not AI that thinks for us,', 42, 500, 280, C.grey], ['but AI that makes us smarter.', 62, 600, 362, C.ink]].forEach(([line, size, wt, y, col]) => {
-    const ws = line.split(' '), sp = tw('a b', size, wt, FD, -1) - tw('ab', size, wt, FD, -1), wd = ws.map(w => tw(w, size, wt, FD, -1));
-    let x = 960 - (wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1)) / 2;
-    ws.forEach((w, k) => { QWORDS.push({ w, x, y, size, wt, t: vw[wi++].s - .04, col: w === 'smarter.' ? C.violet : col }); x += wd[k] + sp; });
-  });
+  // the question and the mission, word by word as they are spoken
+  wordsOnLine(QQ, 'How do we know when we truly understand?', 64, 600, 560, VO.LQ.words.slice(), w => w === 'understand?' ? C.violet : C.ink);
+  const vw = VO.L6.words.slice();
+  wordsOnLine(QWORDS, 'Not AI that thinks for us,', 42, 500, 280, vw, () => C.grey);
+  wordsOnLine(QWORDS, 'but AI that makes us smarter.', 62, 600, 362, vw, w => w === 'smarter.' ? C.violet : C.ink);
 }
 
 /* ============================================================== header */
 const SC = [   // kicker per scene; notes may change within a scene. Times may depend on T.
-  { k: '01 · THE FEELING OF UNDERSTANDING', t0: .15, t1: 9.7, notes: [['Hypothetical example · conceptual map, not a neural model', .15, 9.7]] },
-  { k: '02 · THE GAP', t0: 10.0, t1: 21.7, notes: [['Simulated vacuum: no air resistance', 10.0, T => T.reveal + .1], ['Hypothetical example · conceptual maps, not neural models', T => T.reveal + .3, 21.7]] },
+  { k: '01 · THE FEELING OF UNDERSTANDING', t0: .15, t1: 9.7, notes: [['Illustration · conceptual map, not a neural model', .15, 9.7]] },
+  { k: '02 · THE GAP', t0: 10.0, t1: 21.7, notes: [['Illustration · conceptual maps, not neural models', 10.0, 21.7]] },
   { k: '03 · WHY THE GAP STAYS HIDDEN', t0: 21.95, t1: 34.25, notes: [['Conceptual diagrams, not neural activity', 21.95, 34.25]] },
-  { k: '04 · CLOSING THE GAP', t0: 34.45, t1: 48.85, notes: [['Hypothetical interaction · a potential approach that requires empirical evaluation', 34.45, 48.85]] },
-  { k: '05 · OUR MISSION', t0: 49.1, t1: T => T.logo - .3, notes: [] },
+  { k: '04 · CLOSING THE GAP', t0: 34.45, t1: 44.6, notes: [['Hypothetical interaction · a potential approach that requires empirical evaluation', 34.45, 44.6]] },
+  { k: '05 · OUR MISSION', t0: 44.85, t1: T => T.logo - .3, notes: [] },
 ];
 const tv = v => typeof v === 'function' ? v(T) : v;
 function header(t) {
@@ -354,28 +277,19 @@ function header(t) {
 /* ============================================ scene 1 · the feeling of understanding */
 function scene1(t) {
   if (t > T.erase + .6) return;
-  const A = fout(t, T.erase, .5);
-  layer(A, () => {
-    // the question, typed
-    label('YOU', ML, 330, fin(t, .2, .3), { col: C.violet });
-    let done = Math.max(0, (t - T.q0) / .015), shown = 0;
-    L1.q.forEach((ln, i) => {
-      const n = clamp(done - shown, 0, ln.length); shown += ln.length + 1;
-      const s = [...ln].slice(0, Math.floor(n)).join('');
-      txt(s, ML, L1.qy + i * 46, { size: 36, weight: 600, col: C.ink });
-      if (t < T.qEnd + .1 && n > 0 && n < ln.length + 1 && Math.floor(n) <= ln.length) {
-        const cx = ML + tw(s, 36, 600) + 3; seg(cx, L1.qy + i * 46 - 30, cx, L1.qy + i * 46 + 6, C.violet, 2, .9);
-      }
+  layer(fout(t, T.erase, .5), () => {
+    // an AI explanation: fluent, complete-looking text
+    const ca = fin(t, .4, .5), bx = CARD.x + CARD.px;
+    label('AI EXPLANATION', CARD.x, 250, ca, { col: C.blue });
+    rbox(CARD.x, CARD.y, CARD.w, CARD.h, 20, { fill: '#F7F8FB', fa: ca, stroke: C.hair, lw: 1.5, a: ca });
+    BARS.forEach((b, k) => {
+      const w = BW * b * eio(ramp(t, L1.line[k], L1.line[k] + .42)); if (w < 1) return;
+      const y = CARD.top + k * CARD.lh;
+      rbox(bx, y, w, CARD.bh, 6, { fill: '#DDE0E8' });
+      for (const [ln, f, to] of KEYS) if (ln === k) { const a0 = BW * f, a1 = Math.min(BW * to, w); if (a1 > a0 + 1) rbox(bx + a0, y, a1 - a0, CARD.bh, 6, { fill: C.blue }); }
     });
-    // the answer, fluent and correct
-    label('AI', ML, L1.ay, fin(t, T.ans0 - .25, .3), { col: C.blue });
-    for (const w of L1.w) {
-      const a = eo(ramp(t, w.t, w.t + .3)); if (a <= 0) continue;
-      txt(w.w, w.x, w.y + (1 - a) * 6, { size: 27, col: w.term !== undefined ? C.blue : '#3A3D4A', weight: w.term !== undefined ? 500 : 400, a });
-    }
-    // right: your understanding
-    const M = S1MAP, P = mapPts(M.x, M.y, M.s);
-    label('YOUR UNDERSTANDING', M.x, 196, fin(t, .6, .5), { align: 'center' });
+    // each key idea travels into "your understanding"
+    const P = mapPts(S1MAP.x, S1MAP.y, S1MAP.s);
     for (const f of L1.fly) {
       const u = ramp(t, f.t0, f.t1); if (u <= 0 || u >= 1) continue;
       const [nx, ny] = P[f.i], mx = (f.x + nx) / 2, my = Math.min(f.y, ny) - 40;
@@ -385,55 +299,51 @@ function scene1(t) {
         dot(x, y, 5 - j * .6, C.blue, Math.min(1, u * 6) * (1 - j / 6));
       }
     }
-    const st = mapSt();
-    MAP_N.forEach((n, i) => { const p = eo5(ramp(t, L1.arr[i] - .02, L1.arr[i] + .35)); Object.assign(st.n[i], { a: p, sc: lerp(.3, 1, p), v: 0 }); });
-    MAP_E.forEach((e, k) => Object.assign(st.e[k], { lent: 1, p: eio(ramp(t, L1.lit[k], L1.lit[k] + .45)) }));
-    drawMap(M.x, M.y, M.s, st);
-    const ca = fin(t, T.complete, .5);
-    check(M.x - 92, 712, 9, C.blue, 2.6, ca, eo(ramp(t, T.complete, T.complete + .35)));
-    txt('feels complete', M.x - 72, 720, { size: 24, col: C.grey, a: ca });
+    const fa = fin(t, T.complete, .5);
+    check(S1MAP.x - 92, 712, 9, C.blue, 2.6, fa, eo(ramp(t, T.complete, T.complete + .35)));
+    txt('feels complete', S1MAP.x - 72, 720, { size: 24, col: C.grey, a: fa });
   });
 }
 
-/* ================================================ scene 2 · the unexpected test */
-function scene2(t) {
-  if (t < 9.9 || t > 22) return;
-  // the test
-  const At = win(t, T.sim2, T.reveal, .5, .4);
-  layer(At, () => {
-    txt('Which lands first?', ML, 400, { fam: FD, size: 46, weight: 600, col: C.ink, a: fin(t, T.ask2) });
-    txt('Same size. Different mass. No air.', ML, 450, { size: 27, col: C.grey, a: fin(t, T.ask2 + .35) });
-    const pa = fin(t, T.tap2 - .1, .35), wrong = eo(ramp(t, T.land2 + .1, T.land2 + .4));
-    label('YOUR PREDICTION', ML, 545, pa, { col: C.violet });
-    const pc = mix(C.violet, C.mid, wrong);
-    txt('The 5 kg sphere', ML, 592, { size: 34, weight: 500, col: pc, a: pa });
-    if (wrong > 0) { const w = tw('The 5 kg sphere', 34, 500); seg(ML - 4, 580, ML - 4 + (w + 8) * wrong, 580, C.mid, 2.4, pa); }
-    txt('Both land together.', ML, 662, { size: 34, weight: 600, col: C.ink, a: fin(t, T.land2 + .3, .4) });
-    dropRig(t, { cx: 1250, floor: 800, w: 380, H: 2, g: G_EARTH, slow: 3, rel: T.rel2, ppm: 233, sep: 85, r: 34, kind: 'spheres', label: 'VACUUM · SLOW MOTION ×3', a: fin(t, T.sim2, .5) });
+/* the person's map through scenes 1 and 2: lit by the explanation, then on its own */
+function yourMap(t) {
+  if (t > 22) return;
+  const m1 = eio(ramp(t, 9.35, 10.3)), m2 = eio(ramp(t, T.cmp, T.cmp + .8));
+  const x = lerp(lerp(S1MAP.x, 960, m1), 1360, m2), y = lerp(lerp(S1MAP.y, 500, m1), 540, m2), s = lerp(1, .8, m2);
+  const u = k => eio(ramp(t, T.drain + k * .12, T.drain + k * .12 + .8));   // without the explanation, the lent blue drains
+  const st = mapSt();
+  MAP_N.forEach((n, i) => { const p = eo5(ramp(t, L1.arr[i] - .02, L1.arr[i] + .35)); Object.assign(st.n[i], { a: p, sc: lerp(.3, 1, p), v: u(2), fill: i === 3 ? 1 - u(3) : 1 }); });
+  MAP_E.forEach((e, k) => {
+    const p = eio(ramp(t, L1.lit[k], L1.lit[k] + .45)), v = u(k);
+    Object.assign(st.e[k], GAP.includes(k) ? { lent: 1 - v, gap: v, p } : { lent: 1 - v, own: v, p });
   });
-  // the gap: what the AI explained next to what you understood
-  const Ar = win(t, T.reveal + .3, 21.55, .5, .4);
-  layer(Ar, () => {
-    const XA = 560, XH = 1360, Y = 540, S = .8, u = k => eio(ramp(t, T.scan0 + k * .12, T.scan0 + k * .12 + .8));
-    const em = win(t, T.gapW - .1, 21.3, .35, .4);                   // the two links only the AI side has
-    label('AI EXPLANATION', XA, 290, 1, { align: 'center', col: C.blue });
+  layer(fout(t, 21.5, .4), () => {
+    label('YOUR UNDERSTANDING', x, y - 230 * s - 40, fin(t, .6, .5), { align: 'center', col: mix(C.grey, C.violet, Math.max(u(2), m2)) });
+    drawMap(x, y, s, st);
+    // a new situation: reached with borrowed links, which then fall away
+    const sa = win(t, T.sit, T.cmp - .3, .45, .35);
+    if (sa > 0) {
+      const P = mapPts(x, y, s), rp = eio(ramp(t, T.apply, T.apply + .6)), dr = u(4);
+      situation(P[3][0], P[3][1], x + SIT_P[0] * s, y + SIT_P[1] * s, { lent: rp > 0 ? 1 - dr : 0, gap: dr, p: rp, x: fin(t, T.fail, .3) }, sa);
+    }
+  });
+}
+
+/* ================================================================ scene 2 · the gap */
+function scene2(t) {
+  if (t < T.cmp || t > 22) return;
+  // what the AI explained, next to what you understood
+  layer(win(t, T.cmp + .25, 21.5, .5, .4), () => {
+    const XA = 560, Y = 540, S = .8, em = win(t, T.gapW - .1, 21.3, .35, .4);   // the two links only the AI side has
+    label('AI EXPLANATION', XA, Y - 230 * S - 40, 1, { align: 'center', col: C.blue });
     const sa = mapSt();
     MAP_N.forEach((n, i) => Object.assign(sa.n[i], { v: 0 }));
     MAP_E.forEach((e, k) => Object.assign(sa.e[k], { lent: 1, lw: GAP.includes(k) ? 3 + 2.5 * em : 3 }));
     drawMap(XA, Y, S, sa);
-    label('YOUR UNDERSTANDING', XH, 290, 1, { align: 'center', col: C.violet });
-    const st = mapSt();
-    MAP_E.forEach((e, k) => {
-      const v = u(k);
-      if (GAP.includes(k)) Object.assign(st.e[k], { lent: 1 - v, gap: v });
-      else Object.assign(st.e[k], { lent: 1 - v, own: v });
-    });
-    MAP_N.forEach((n, i) => Object.assign(st.n[i], { v: u(2), fill: i === 3 ? 1 - u(3) : 1 }));
-    drawMap(XH, Y, S, st);
-    const ga_ = fin(t, T.gapW - .05, .4);
-    label('THE GAP', XH, 744, ga_, { size: 17, col: C.violet, align: 'center' });
-    txt('two connections you never built', XH, 784, { size: 24, col: C.grey, align: 'center', a: fin(t, T.gapW + .35, .4) });
   });
+  const A = fout(t, 21.5, .4);
+  label('THE GAP', 1360, 744, fin(t, T.gapW - .05, .4) * A, { size: 17, col: C.violet, align: 'center' });
+  txt('two connections you never built', 1360, 784, { size: 24, col: C.grey, align: 'center', a: fin(t, T.gapW + .35, .4) * A });
 }
 
 /* ================================================== scene 3 · the cognitive gap */
@@ -445,7 +355,7 @@ function caseNode(cx, cy, s, o, a) {   // o: {own, lent, p, na}
   const na = a * o.na; if (na <= .003) return;
   rbox(x - 9, y - 9, 18, 18, 4, { fill: '#FFFFFF', fa: na, stroke: o.p >= 1 ? col : C.mid, lw: 2, a: na });
   if (o.p >= 1) rbox(x - 5.5, y - 5.5, 11, 11, 2, { fill: col, fa: na * clamp((o.own + o.lent)) });
-  label('new case', x, y + 34, na * .9, { size: 14, ls: 1, align: 'center' });
+  label('new situation', x - 18, y + 34, na * .9, { size: 14, ls: 1, align: 'center' });
 }
 function scene3(t) {
   if (t < 21.8 || t > 34.7) return;
@@ -482,103 +392,74 @@ function scene3(t) {
   });
 }
 
-/* ========================================= scene 4 · rethinking AI communication */
-const STEPS = ['PREDICT', 'TEST', 'DIAGNOSE', 'EXPLAIN', 'NEW CASE'], RAILX = [240, 600, 960, 1320, 1680];
-function stepT() { return [T.s4 + .05, T.rel4a - .1, T.diag, T.explain - .05, T.case0]; }
+
+/* ================================================= scene 4 · closing the gap */
+const STEPS = ['IDENTIFY', 'CHALLENGE', 'DEVELOP', 'APPLY'], RAILX = [390, 770, 1150, 1530];
 function rail(t, a) {
-  const st = stepT(), y = 196;
+  const st = [T.idf, T.chal, T.dev, T.use], y = 196;
   let prog = 0; st.forEach((s, k) => { if (k > 0) prog += eio(ramp(t, s - .3, s)); });
-  seg(RAILX[0], y, RAILX[4], y, C.hair, 2, a);
-  seg(RAILX[0], y, lerp(RAILX[0], RAILX[4], prog / 4), y, C.blue, 2, a);
+  seg(RAILX[0], y, RAILX[3], y, C.hair, 2, a);
+  seg(RAILX[0], y, lerp(RAILX[0], RAILX[3], prog / 3), y, C.blue, 2, a);
   STEPS.forEach((s, k) => {
-    const on = t >= st[k] - .05, cur = on && (k === 4 || t < st[k + 1] - .05), x = RAILX[k];
+    const on = t >= st[k] - .05, cur = on && (k === 3 || t < st[k + 1] - .05), x = RAILX[k];
     dot(x, y, 8, '#FFFFFF', a);
     if (on) dot(x, y, cur ? 7 : 5, C.blue, a); else ring(x, y, 6, C.mid, 2, a);
     if (cur) ring(x, y, 13, C.blue, 1.5, a * .5);
     label(s, x, y + 38, a, { align: 'center', col: cur ? C.ink : on ? C.grey : C.mid });
   });
 }
-function msg(who, s, x, y, a) {
-  if (a <= .003) return;
-  label(who === 'AI' ? 'AI' : 'YOU', x, y, a, { col: who === 'AI' ? C.blue : C.violet });
-  const L = wrap(s, 30, who === 'AI' ? 400 : 500, FS, 700);
-  L.forEach((ln, i) => txt(ln, x, y + 44 + i * 42, { size: 30, weight: who === 'AI' ? 400 : 500, col: who === 'AI' ? C.ink : C.violet, a }));
-  return L;
-}
 function scene4(t) {
-  if (t < 34.3 || t > 49.1) return;
-  layer(win(t, T.s4, 48.6, .4, .4), () => {
+  if (t < 34.3 || t > 45.1) return;
+  layer(win(t, T.s4, 44.6, .4, .4), () => {
     rail(t, fin(t, T.s4, .4));
-    // conversation: one exchange at a time
-    const pages = [
-      [T.s4 + .05, T.diag + .25, [['AI', 'Before I explain: which sphere lands first?', T.s4 + .1], ['YOU', 'The 5 kg sphere.', T.tap4a]]],
-      [T.diag + .25, T.explain - .05, [['AI', 'You assumed that more force means a faster fall.', T.diag + .35], ['AI', 'But what else changes when mass increases?', T.chal]]],
-      [T.explain - .05, T.case0, [['AI', 'Its inertia. 5× the force, but also 5× the inertia: the effects cancel.', T.explain]]],
-      [T.case0, 99, [['AI', 'New case: a hammer and a feather on the Moon. Which lands first?', T.case0 + .1], ['YOU', 'They land at the same time.', T.tap4b]]],
-    ];
-    for (const [p0, p1, ms] of pages) {
-      const pa = fout(t, p1 - .3, .3); if (t < p0 - .1 || pa <= 0) continue;
-      let y = 370;
-      ms.forEach(([who, s, t0], k) => {
-        const a = fin(t, t0, .35) * pa, L = wrap(s, 30, who === 'AI' ? 400 : 500, FS, 700);
-        msg(who, s, ML, y + (1 - fin(t, t0, .35)) * 8, a);
-        if (who === 'YOU' && k === 1 && p0 === T.s4 + .05) {           // ✗ after the test
-          const m = fin(t, T.land4a + .05, .3);
-          if (m > 0) cross(ML + tw(s, 30, 500) + 26, y + 33, 8, C.violet, 2.4, a * m);
-        }
-        if (who === 'YOU' && p0 === T.case0) {                          // ✓ after the Moon test
-          const m = eo(ramp(t, T.land4 + .1, T.land4 + .45));
-          check(ML + tw(s, 30, 500) + 28, y + 32, 9, C.violet, 2.6, a * (m > 0 ? 1 : 0), m);
-          txt('Correct, without help.', ML, y + 44 + 52, { size: 24, col: C.grey, a: a * fin(t, T.land4 + .4, .4) });
-        }
-        y += 44 + L.length * 42 + 34;
-      });
+    const M = M4, P = mapPts(M.x, M.y, M.s), ma = fin(t, T.s4 + .1, .5);
+    label('YOUR UNDERSTANDING', M.x, M.y - 230 * M.s - 40, ma, { align: 'center', col: C.violet });
+    // identify: the AI marks the gap · develop: the person builds the missing links
+    const hi = fin(t, T.idf, .45) * fout(t, T.dev + .8, .4);
+    const dv = [eio(ramp(t, T.dev + .15, T.dev + .7)), eio(ramp(t, T.dev + .55, T.dev + 1.1))];
+    const st = mapSt({ a: ma });
+    MAP_E.forEach((e, k) => {
+      if (OWN.includes(k)) Object.assign(st.e[k], { own: 1 });
+      else { const g = dv[GAP.indexOf(k)]; Object.assign(st.e[k], { gap: 1 - g, gc: mix(GAPC, C.blue, hi), own: g > 0 ? 1 : 0, p: g }); }
+    });
+    MAP_N.forEach((n, i) => Object.assign(st.n[i], { v: 1, fill: i === 3 ? eo(ramp(t, T.dev + .5, T.dev + .8)) : 1, hi: i === 3 ? hi : 0, hc: C.blue }));
+    drawMap(M.x, M.y, M.s, st);
+    // status: the gap, then closed (sequenced, never overlapping)
+    const gone = fin(t, T.dev + .95, .3), closed = fin(t, T.dev + 1.3, .35), s2 = 'GAP CLOSED · BUILT BY YOU', cw = tw(s2, 16, 500, FM, 3);
+    label('THE GAP · 2 MISSING LINKS', M.x, 800, fin(t, T.idf + .35, .4) * (1 - gone), { size: 16, col: C.violet, align: 'center' });
+    check(M.x - cw / 2 - 12, 794, 8, C.violet, 2.4, closed, eo(ramp(t, T.dev + 1.3, T.dev + 1.7)));
+    label(s2, M.x + 12, 800, closed, { size: 16, col: C.violet, align: 'center' });
+    // challenge: the AI asks instead of telling
+    const qa = win(t, T.chal - .1, T.dev + .1, .4, .35);
+    if (qa > 0) {
+      label('AI', ML, 476, qa, { col: C.blue });
+      para(wrap('Before I explain: what do you think is missing here?', 36, 500, FS, 520), ML, 532, 48, { size: 36, weight: 500, col: C.ink }, qa);
     }
-    // right: one visual at a time
-    const RX = 1380;
-    const aT = win(t, T.s4 + .05, T.diag + .15, .45, .35), aM = win(t, T.diag + .55, T.case0 - .15, .45, .3), aN = win(t, T.case0 + .2, 48.6, .45, .4);
-    label('SIMULATION · SLOW MOTION ×2', RX, 300, aT, { align: 'center' });
-    dropRig(t, { cx: RX, floor: 760, w: 300, H: 2, g: G_EARTH, slow: 2, rel: T.rel4a, ppm: 170, sep: 66, r: 28, kind: 'spheres', label: 'VACUUM', a: aT });
-    label('YOUR UNDERSTANDING', RX, 300, aM, { align: 'center' });
-    if (aM > 0) {
-      const st = mapSt({ a: aM });
-      const gp = fin(t, T.diag + .85, .5);                              // the gaps, identified
-      const chal = win(t, T.chal, T.explain + .5, .4, .4);
-      const f = [eio(ramp(t, T.explain + .15, T.explain + .7)), eio(ramp(t, T.explain + .55, T.explain + 1.1))];
-      MAP_E.forEach((e, k) => {
-        if (OWN.includes(k)) Object.assign(st.e[k], { own: 1 });
-        else { const g = GAP.indexOf(k); Object.assign(st.e[k], { gap: gp * (1 - f[g]), own: f[g] > 0 ? 1 : 0, p: f[g] }); }
-      });
-      MAP_N.forEach((n, i) => Object.assign(st.n[i], { v: 1, fill: i === 3 ? eo(ramp(t, T.explain + .5, T.explain + .8)) : 1, hi: i === 3 ? chal : 0 }));
-      drawMap(RX, 560, .85, st);
-      // the explanation, on the map itself: five times the mass on both paths
-      const x5 = aM * fin(t, T.explain + .9, .4), P = mapPts(RX, 560, .85);
-      label('×5', (P[2][0] + P[1][0]) / 2 - 26, (P[2][1] + P[1][1]) / 2 - 12, x5, { size: 17, ls: 1, col: C.violet, align: 'right' });
-      label('×5', (P[2][0] + P[3][0]) / 2 - 26, (P[2][1] + P[3][1]) / 2 + 26, x5, { size: 17, ls: 1, col: C.violet, align: 'right' });
-      label('same for both', P[4][0] + 21, P[4][1] + 32, x5, { size: 14, ls: 1, col: C.violet });
-      // sequenced, never overlapping: the gap label leaves, then the closed label arrives
-      const gone = fin(t, T.explain + .95, .3), closed = fin(t, T.explain + 1.3, .35);
-      label('THE GAP · 2 MISSING LINKS', RX, 752, aM * gp * (1 - gone), { size: 16, col: C.violet, align: 'center' });
-      const cw = tw('GAP CLOSED', 16, 500, FM, 3);
-      check(RX - cw / 2 - 18, 746, 8, C.violet, 2.4, aM * closed, eo(ramp(t, T.explain + 1.3, T.explain + 1.7)));
-      label('GAP CLOSED', RX + 6, 752, aM * closed, { size: 16, col: C.violet, align: 'center' });
+    // apply: the new situation, reached with your own understanding
+    const na = fin(t, T.use - .15, .4);
+    if (na > 0) {
+      const rp = eio(ramp(t, T.use + .2, T.use + .7));
+      situation(P[3][0], P[3][1], M.x + SIT_P[0] * M.s, M.y + SIT_P[1] * M.s,
+        { own: rp > 0 ? 1 : 0, p: rp, fill: eo(ramp(t, T.use + .65, T.use + .9)), ok: eo(ramp(t, T.use + .8, T.use + 1.15)) }, na);
     }
-    label('NEW CASE · MOON · REAL TIME', RX, 300, aN, { align: 'center' });
-    dropRig(t, { cx: RX, floor: 740, w: 420, H: 1.6, g: G_MOON, slow: 1, rel: T.rel4b, ppm: 215, sep: 80, kind: 'moon', label: 'NO ATMOSPHERE · g = 1.62 m/s²', a: aN });
   });
 }
 
 /* ===================================================== scene 5 · our mission */
 function scene5(t) {
-  if (t < 48.9) return;
+  if (t < 44.8) return;
+  // the question, word by word as it is spoken
+  const qa = fout(t, T.qOut, .4);
+  if (qa > 0) for (const q of QQ) { const e = eo(ramp(t, q.t, q.t + .4)); if (e > 0) txt(q.w, q.x, q.y + (1 - e) * 12, { fam: FD, size: q.size, weight: q.wt, ls: -1, col: q.col, a: e * qa }); }
+  if (t < T.s5m - .05) return;
   // AI and human, a gap between them; closing it turns the two maps into the Hue Labs mark
   const S = .7, Y = 560, fillE = [eio(ramp(t, T.close + .05, T.close + .5)), eio(ramp(t, T.close + .3, T.close + .75))];
   const m = eio(ramp(t, T.close + .55, T.pillars + .35));             // maps travel into the pillars
   const sides = [{ x0: 560, x1: 884, col: 0, lbl: 'AI', lc: C.blue }, { x0: 1360, x1: 1036, col: 1, lbl: 'HUMAN', lc: C.violet }];
   sides.forEach((sd, j) => {
-    const a = fin(t, 49.15 + j * .2, .5) * (1 - eio(ramp(m, .3, .75))); if (a <= .003) return;
+    const a = fin(t, T.s5m + j * .2, .5) * (1 - eio(ramp(m, .3, .75))); if (a <= .003) return;
     const x = lerp(sd.x0, sd.x1, m), sc = lerp(S, .1, m), y = lerp(Y, 600, m);
-    const st = mapSt({ a, labels: 0, r: lerp(8, 4, m) });
+    const st = mapSt({ a, r: lerp(8, 4, m) });
     MAP_N.forEach((n, i) => Object.assign(st.n[i], { v: sd.col, fill: j === 1 && i === 3 ? fillE[1] : 1 }));
     MAP_E.forEach((e, k) => {
       if (j === 0) Object.assign(st.e[k], { lent: 1 });
@@ -589,7 +470,7 @@ function scene5(t) {
     label(sd.lbl, x, 730, a * (1 - m), { size: 17, col: sd.lc, align: 'center' });
   });
   // the gap between them
-  const gx0 = lerp(780, 905, m), gx1 = lerp(1140, 1015, m), gA = fin(t, 49.6, .5) * (1 - ramp(m, 0, .6));
+  const gx0 = lerp(780, 905, m), gx1 = lerp(1140, 1015, m), gA = fin(t, T.s5m + .45, .5) * (1 - ramp(m, 0, .6));
   if (gA > 0) {
     seg(gx0, Y, gx1, Y, C.violet, 1.6, gA * .8, 1, [5, 7]);
     seg(gx0, Y - 10, gx0, Y + 10, C.violet, 1.6, gA * .8); seg(gx1, Y - 10, gx1, Y + 10, C.violet, 1.6, gA * .8);
@@ -612,7 +493,9 @@ function scene5(t) {
 /* ============================================================== subtitles */
 function subtitles(t) {
   for (const s of SUBS) {
-    if (t < s.s - .01 || t > s.e + .01 || s.s > T.l6 - .2) continue;
+    if (t < s.s - .01 || t > s.e + .01) continue;
+    const onScreen = (s.s > VO.LQ.start - .3 && s.s < VO.LQ.end) || s.s > T.l6 - .2;   // the question and the mission are set on screen
+    if (onScreen) continue;
     const a = Math.min(eo(ramp(t, s.s, s.s + .14)), 1 - ramp(t, s.e - .12, s.e));
     txt(s.text, 960, 1002, { size: 30, weight: 500, col: C.ink, align: 'center', a: a * .82 });
   }
@@ -623,7 +506,7 @@ function draw(t) {
   X.setTransform(1, 0, 0, 1, 0, 0); LA = 1; X.globalAlpha = 1;
   X.fillStyle = '#FFFFFF'; X.fillRect(0, 0, W, H);
   header(t);
-  scene1(t); scene2(t); scene3(t); scene4(t); scene5(t);
+  scene1(t); yourMap(t); scene2(t); scene3(t); scene4(t); scene5(t);
   subtitles(t);
 }
 
@@ -637,9 +520,8 @@ window.draw = draw;
 /* event times for the sound design (tools/audio.py) */
 window.cues = () => ({
   T,
-  typing: [...Q1].map((c, i) => c === ' ' ? null : T.q0 + i * .015).filter(x => x !== null),
-  answerWords: L1.w.map(w => w.t),
+  typing: L1.line.flatMap(t0 => [0, .1, .2, .3].map(d => t0 + d)),   // the explanation streaming in
   lit: L1.lit.slice().sort((a, b) => a - b),
-  question: [T.l6, T.but],
+  question: [T.q, T.l6, T.but],
 });
 window.DUR = DUR;
