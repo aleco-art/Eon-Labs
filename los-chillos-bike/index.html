@@ -476,7 +476,7 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Los Chillos Bike · Valle de Los Chillos, Ecuador</span>
-    <span><a href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener">TikTok</a> · <a data-wa="Hola Los Chillos Bike" target="_blank" rel="noopener">WhatsApp</a> · <a href="#admin" title="Panel administrativo">Admin</a></span>
+    <span><a href="https://www.tiktok.com/@loschillosbike" target="_blank" rel="noopener">TikTok</a> · <a data-wa="Hola Los Chillos Bike" target="_blank" rel="noopener">WhatsApp</a> · <a href="/admin" title="Panel administrativo">Panel admin</a></span>
   </div>
 </footer>
 
@@ -831,7 +831,7 @@ window.addEventListener('hashchange',route);
 function route(){
   const h=location.hash;
   if(h.startsWith('#moto/'))openSheet(h.slice(6));
-  if(h==='#admin')openAdmin();
+  if(h==='#admin'||location.pathname.replace(/\/+$/,'')==='/admin')openAdmin();
 }
 
 /* ============ PANEL ADMINISTRATIVO ============ */
@@ -852,7 +852,7 @@ async function refreshAdmin(){
   if(SB){try{DATA=await fetchRemote();DATA.promos=DATA.promos.map(p=>({...p}))}catch(e){toast('No se pudo cargar el inventario')}}
   renderAdmin();
 }
-function closeAdmin(){$('#admin').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);renderAll()}
+function closeAdmin(){$('#admin').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname.replace(/\/admin\/?$/,'/')+location.search);renderAll()}
 function renderLogin(){
   $('#admin').innerHTML=`<form class="login" id="loginF"><span class="eyebrow">Los Chillos Bike</span><h3>Panel administrativo</h3>
     ${SB?`<input type="email" id="email" placeholder="Correo" autocomplete="username" required>`:''}
