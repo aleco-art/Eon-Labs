@@ -264,7 +264,23 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
 .row-acts button{padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.82rem;font-weight:700}
 .row-acts button:hover{border-color:var(--muted)}
 .row-acts button.del:hover{border-color:#e11d48;color:#fb7185}
-@media(max-width:760px){.inv .hide-m{display:none}}
+@media(max-width:760px){.inv .hide-m{display:none}
+  .adm-top .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}
+  .adm-tabs{width:100%;overflow-x:auto;padding-bottom:2px}
+  .adm-tabs>*{flex:none}
+  .adm-tools .field{min-width:0;flex:1 1 100%}
+  .adm-tools .btn{flex:1 1 100%}
+  table.inv,.inv tbody{display:block}
+  .inv thead{display:none}
+  .inv tr{display:grid;grid-template-columns:72px 1fr;gap:8px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .inv td{border:0;padding:0}
+  .inv td:first-child{grid-row:span 4}
+  .inv .thumb{width:72px;height:54px}
+  .inv input.p{width:100%}
+  .inv input.p::before{content:"Precio"}
+  .row-acts{justify-content:flex-start;flex-wrap:wrap}
+  .row-acts button{padding:9px 12px}
+}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
 .form input,.form select,.form textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;outline:0;color:var(--ink)}
@@ -288,6 +304,17 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
 .login .err{color:#fb7185;font-size:.86rem;min-height:1.2em}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:200;transition:transform .25s}
 .toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){
+  .dlg{padding:0;align-items:flex-end}
+  .dlg .box{border-radius:20px 20px 0 0;max-height:94vh;padding:22px 18px;width:100%}
+  .dlg .box h3{font-size:1.8rem}
+  .dlg .form{grid-template-columns:1fr;min-width:0}
+  .dlg .form input,.dlg .form select,.dlg .form textarea{width:100%;min-width:0}
+  .dlg .form input[type=checkbox]{width:20px;height:20px;flex:none}
+  .dlg .form .check{justify-content:flex-start}
+  .dlg .box .end{position:sticky;bottom:-22px;background:var(--bg-2);padding:12px 0 16px;margin-bottom:-22px}
+  .dlg .box .end .btn{flex:1}
+}
 </style>
 </head>
 <body>
@@ -503,6 +530,7 @@ const CONFIG = {
   // Supabase: URL del proyecto y clave pública "anon" (es pública por diseño; la seguridad la dan las políticas RLS)
   supabaseUrl: 'https://zdfnudryskcuxmmtfamv.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkZm51ZHJ5c2tjdXhtbXRmYW12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2OTA3MDgsImV4cCI6MjExMzI2NjcwOH0.IqxIK0HO5k1pd50jABckJROugSuyjbE25YAnpJ6NVCU',
+  userDomain: 'loschillosbike.app', // usuario 'chillosadmin' = chillosadmin@loschillosbike.app en Supabase
   adminPin: 'chillos2026',     // solo para el modo demo (sin Supabase)
   storageKey: 'lcb_inventario_v1'
 };
@@ -847,6 +875,7 @@ async function openAdmin(recovery){
   }
   if(sessionStorage.getItem('lcb_admin')==='1')renderAdmin();else renderLogin();
 }
+function toEmail(u){u=u.trim().toLowerCase();return u.includes('@')?u:`${u}@${CONFIG.userDomain}`}
 async function checkAdmin(){const{data,error}=await SB.rpc('is_admin');return !error&&data===true}
 async function refreshAdmin(){
   if(SB){try{DATA=await fetchRemote();DATA.promos=DATA.promos.map(p=>({...p}))}catch(e){toast('No se pudo cargar el inventario')}}
@@ -855,7 +884,7 @@ async function refreshAdmin(){
 function closeAdmin(){$('#admin').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname.replace(/\/admin\/?$/,'/')+location.search);renderAll()}
 function renderLogin(){
   $('#admin').innerHTML=`<form class="login" id="loginF"><span class="eyebrow">Los Chillos Bike</span><h3>Panel administrativo</h3>
-    ${SB?`<input type="email" id="email" placeholder="Correo" autocomplete="username" required>`:''}
+    ${SB?`<input type="text" id="email" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>`:''}
     <input type="password" id="pin" placeholder="${SB?'Contraseña':'Clave de acceso'}" autocomplete="current-password" required>
     <div class="err" id="err"></div><button class="btn btn-fire" id="loginBtn">Entrar</button>
     ${SB?`<button type="button" class="btn btn-ghost btn-sm" data-adm="forgot">Olvidé mi contraseña</button>`:''}
@@ -865,8 +894,8 @@ function renderLogin(){
     e.preventDefault();$('#err').textContent='';
     if(!SB){if($('#pin').value===CONFIG.adminPin){sessionStorage.setItem('lcb_admin','1');renderAdmin()}else $('#err').textContent='Clave incorrecta';return}
     $('#loginBtn').disabled=true;$('#loginBtn').textContent='Entrando…';
-    const{error}=await SB.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pin').value});
-    if(error){$('#err').textContent='Correo o contraseña incorrectos';$('#loginBtn').disabled=false;$('#loginBtn').textContent='Entrar';return}
+    const{error}=await SB.auth.signInWithPassword({email:toEmail($('#email').value),password:$('#pin').value});
+    if(error){$('#err').textContent='Usuario o contraseña incorrectos';$('#loginBtn').disabled=false;$('#loginBtn').textContent='Entrar';return}
     if(!await checkAdmin()){await SB.auth.signOut();$('#err').textContent='Este usuario no tiene permiso de administrador';$('#loginBtn').disabled=false;$('#loginBtn').textContent='Entrar';return}
     refreshAdmin();
   };
@@ -1020,7 +1049,7 @@ document.addEventListener('click',async e=>{
     case 'cancel':closeDlg();break;
     case 'rmphoto':_draftFotos.splice(+b.dataset.i,1);drawPhotos();break;
     case 'mainphoto':{const [f]=_draftFotos.splice(+b.dataset.i,1);_draftFotos.unshift(f);drawPhotos();break}
-    case 'forgot':{const em=$('#email').value.trim();if(!em){$('#err').textContent='Escribe tu correo primero';break}
+    case 'forgot':{const em=$('#email').value.trim();if(!em.includes('@')){$('#err').textContent='Pide al dueño del negocio que te restablezca la contraseña.';break}
       const{error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#admin'});
       $('#err').textContent=error?error.message:'Te enviamos un correo para crear una nueva contraseña.';break}
     case 'chpass':renderNewPass();break;
