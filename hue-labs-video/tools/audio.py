@@ -107,7 +107,7 @@ for k, (a, b, bass, ups) in enumerate(CHORDS):
         for ch, det in ((0, -.0015), (1, .0015)):
             wob = 1 + .0009 * np.sin(2 * np.pi * (.13 + .05 * j) * (a + tt) + j)
             # fragmentation in scene 1: the bed slowly drifts out of tune, then recovers
-            if a == 0.0: wob = wob * (1 + .006 * np.clip(((a + tt) - T['fall']) / 2.0, 0, 1) * np.sin(2 * np.pi * (.7 + .3 * j) * (a + tt)) * np.clip((9.8 - (a + tt)) / 1.0, 0, 1))
+            if a == 0.0: wob = wob * (1 + .006 * np.clip(((a + tt) - T['send']) / 2.0, 0, 1) * np.sin(2 * np.pi * (.7 + .3 * j) * (a + tt)) * np.clip((9.8 - (a + tt)) / 1.0, 0, 1))
             ph = 2 * np.pi * np.cumsum(f * (1 + det) * wob) / SR + j
             v = np.sin(ph) + .22 * np.sin(2 * ph) + .06 * np.sin(3 * ph)
             amp = (.7 + .3 * np.sin(2 * np.pi * (.07 + .031 * j) * (a + tt) + 1.3 * j))
@@ -140,29 +140,33 @@ for t in sorted(x for x in cues['typing'] if x is not None):  # explanation type
     add(sfx, click(.008, 4000, 11000), t, rng.uniform(-.25, .25), .05)
 add(sfx, glass(note('A5'), 1.6, .5), T['accurate'], .2, .09)
 add(sfx, glass(note('D6'), 2.0, .6), T['accurate'] + .09, .3, .08)
-for f in cues['frags']:  # fragmentation: digital glitches in flight; muted arrivals
-    pan = (f['x'] - 540) / 540 * .7
-    add(sfx, blip(rng.uniform(1200, 3200), .04, crush=6), f['tf'] + rng.uniform(0, .1), pan, .05)
+for f in cues['words']:  # each word crosses the channel as a packet, then decodes (or breaks apart) on arrival
+    pan = .25 + f['x'] / 960 * .45
+    add(sfx, blip(rng.uniform(1500, 2600), .035) * .6, f['tf'], 0, .04)
     if f['lost']:
-        add(sfx, blip(rng.uniform(500, 1400), .07, crush=4), f['tf'] + f['dur'] * rng.uniform(.3, .6), pan * 1.3, .04)
+        add(sfx, blip(rng.uniform(700, 1500), .06, crush=5), f['tf'] + f['dur'] + .05, pan, .05)
+        add(sfx, blip(rng.uniform(400, 900), .08, crush=3), f['tf'] + f['dur'] + .3, pan, .04)
     else:
-        add(sfx, pluck_muted(rng.choice([note('D4'), note('E4'), note('G#3'), note('C4')])), f['tf'] + f['dur'], pan * .5, .06)
+        add(sfx, pluck_muted(rng.choice([note('D4'), note('E4'), note('G#3'), note('C4')])), f['tf'] + f['dur'], pan, .06)
 add(sfx, swell([note('D3'), note('D#3')], 2.6, 1.0, 1.4, 700), T['nothing'] - .2, 0, .22)   # hollow, slightly dissonant
 for t0 in (9.45, 21.4, 35.55, 49.6):
     add(sfx, whoosh(1.1, 300, 3000), t0, 0, .05)
 
 # ------------------------------------------------------------------ scene 2
-for k, ct in enumerate(cues['cards']):
-    add(sfx, sm(click(.014, 1800, 6000) * .7, blip(1320, .05) * .4), ct + .05, 0, .09)
-    tau0 = ct + .35
-    rows = {0: [(.25, 1.0, 27), (1.05, 1.55, 23)], 1: [(.25, .9, 22), (1.15, 1.8, 24)], 2: [(.95, 1.5, 26), (1.55, 2.1, 27)]}[k]
-    for a, b, n in rows:
-        for i in range(n): add(sfx, click(.006, 4500, 11000), tau0 + a + (b - a) * i / n, .15, .035)
-    if k == 0: add(sfx, mallet(note('F#4')) * .8, tau0 + 2.0, -.1, .14); add(sfx, mallet(note('F4')), tau0 + 2.12, .1, .1)
-    if k == 1: add(sfx, swell([note('C#4')], 1.0, .25, .7, 900), tau0 + 1.8, 0, .25)
-    if k == 2:
-        add(sfx, glass(note('E5'), 1.0, .25), tau0 + 1.6, .2, .07)
-        add(sfx, swell([note('F3')], 1.0, .25, .7, 700), tau0 + 2.1, 0, .25)
+S2 = cues['s2']
+for k in range(3):
+    add(sfx, sm(click(.014, 1800, 6000) * .7, blip(1320, .05) * .4), S2['in'][k] + .05, (k - 1) * .5, .08)
+    for t0, n in ((S2['ai'][k], 32), (S2['und'][k], 30)):   # rows typed
+        for i in range(n): add(sfx, click(.006, 4500, 11000), t0 + .1 + .65 * i / n, (k - 1) * .5, .03)
+    add(sfx, glass(note(['A5', 'B5', 'C#6'][k]), 1.0, .3), T['accuracy'] + k * .12, (k - 1) * .5, .05)   # ✓ accurate
+    add(sfx, pluck_muted(note(['F4', 'E4', 'D#4'][k])), T['mistakes'] + k * .12, (k - 1) * .5, .09)     # ✗ misread
+ta, tu = S2['ai'], S2['und']
+add(sfx, mallet(note('A4')) * .7, ta[0] + .8, -.5, .08)                                  # squares: grid of four
+add(sfx, swell([note('F4')], .9, .2, .6, 900), tu[0] + .25, -.5, .14)                     # ...read as two
+for j in range(3): add(sfx, blip(1760, .04) * .6, ta[1] + .3 + j * .15, 0, .04)           # doses every 8 h
+for j in range(3): add(sfx, blip(990, .05) * .6, tu[1] + .25 + j * .15, 0, .045)          # ...taken 4 h apart
+add(sfx, glass(note('E5'), 1.0, .25), ta[2] + .6, .5, .05)                                # bars with intervals
+add(sfx, swell([note('F3')], 1.0, .25, .7, 700), tu[2] + .25, .5, .2)                     # ...a "winner" picked
 for t, nm in ((T['edu'], ('E5', 'C#5')), (T['health'], ('D5', 'B4')), (T['dec'], ('C#5', 'A4'))):
     add(sfx, mallet(note(nm[0])), t - .03, -.2, .12); add(sfx, mallet(note(nm[1])), t + .09, .2, .11)
 add(sfx, swell([note('G2'), note('D3'), note('C#4')], 3.0, 1.0, 1.6, 900), T['conseq'] - .2, 0, .35)
@@ -220,7 +224,7 @@ for key, L in tl['lines'].items():
 # a touch of room so the voice sits with the music
 ir_t = tvec(.6); ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / .12); ir = sosfilt(sos_lp(5000), ir); ir /= np.sqrt(np.sum(ir ** 2))
 vo_wet = np.stack([fftconvolve(vo[:, 0], ir)[:N], fftconvolve(vo[:, 1], np.roll(ir, 37))[:N]], 1)
-vo = vo + .07 * vo_wet
+vo = vo + .03 * vo_wet
 
 # ducking: music and SFX dip under the voice (smoothed speech mask)
 mask = np.zeros(N)
