@@ -492,6 +492,7 @@ table.inv{width:100%;border-collapse:collapse;font-size:.92rem}
 <div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <script>
 /* ============ CONFIG (editar aquí) ============ */
 const CONFIG = {
@@ -499,7 +500,10 @@ const CONFIG = {
   tiktok: 'https://www.tiktok.com/@loschillosbike',
   direccion: 'Valle de Los Chillos, Quito – Ecuador',
   mapsQuery: 'Los Chillos Bike, Sangolquí, Ecuador',
-  adminPin: 'chillos2026',     // clave del panel (cámbiala)
+  // Supabase: URL del proyecto y clave pública "anon" (es pública por diseño; la seguridad la dan las políticas RLS)
+  supabaseUrl: '',
+  supabaseAnonKey: '',
+  adminPin: 'chillos2026',     // solo para el modo demo (sin Supabase)
   storageKey: 'lcb_inventario_v1'
 };
 
@@ -549,24 +553,66 @@ function parseSeed([name,tipo],i){
 const DEFAULT_DATA = {motos:SEED.map(parseSeed),promos:[]};
 
 /* ============ Estado / persistencia ============ */
+// Si CONFIG.supabaseUrl está configurado, todo se lee y guarda en Supabase (publicado al instante).
+// Si no, la web funciona en modo demo con el listado incluido y cambios guardados en este navegador.
 let DATA;
-function load(){
-  try{const s=localStorage.getItem(CONFIG.storageKey);if(s)return JSON.parse(s)}catch(e){}
-  return null;
-}
-function save(){
+const SB = (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase)
+  ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const fromRow=r=>({id:r.id,marca:r.marca,modelo:r.modelo,cc:r.cc||0,color:r.color||'',tipo:r.tipo,precio:r.precio==null?null:+r.precio,
+  precioAntes:r.precio_antes==null?null:+r.precio_antes,estado:r.estado,destacada:!!r.destacada,fotos:r.fotos||[],extras:r.extras||[],
+  descripcion:r.descripcion||'',anio:r.anio||'',km:r.km??'',orden:r.orden||0});
+const toRow=m=>({id:m.id,marca:m.marca,modelo:m.modelo,cc:+m.cc||0,color:m.color||'',tipo:m.tipo,precio:m.precio,precio_antes:m.precioAntes,
+  estado:m.estado,destacada:!!m.destacada,fotos:m.fotos||[],extras:m.extras||[],descripcion:m.descripcion||'',anio:m.anio||'',
+  km:m.km===''||m.km==null?null:+m.km,orden:m.orden||0});
+const promoRow=p=>({id:p.id,titulo:p.titulo,texto:p.texto||'',hasta:p.hasta||null,activa:p.activa!==false});
+
+function load(){try{const s=localStorage.getItem(CONFIG.storageKey);if(s)return JSON.parse(s)}catch(e){}return null}
+function saveLocal(){
   try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(DATA));return true}
   catch(e){toast('No hay espacio: usa fotos más livianas o exporta el inventario');return false}
 }
-async function boot(){
-  DATA=load();
-  if(!DATA){
-    // Si existe inventario.json junto a esta página, se usa como inventario publicado
-    try{const r=await fetch('inventario.json',{cache:'no-store'});if(r.ok){DATA=await r.json()}}catch(e){}
+function fail(err){console.error(err);toast('No se pudo guardar: '+(err?.message||'revisa tu conexión'));return false}
+async function fetchRemote(){
+  const [m,p]=await Promise.all([
+    SB.from('motos').select('*').order('orden',{ascending:true}).order('created_at',{ascending:false}),
+    SB.from('promos').select('*').order('created_at',{ascending:false})]);
+  if(m.error)throw m.error; if(p.error)throw p.error;
+  return {motos:m.data.map(fromRow),promos:p.data.map(r=>({...r,hasta:r.hasta||''}))};
+}
+const store={
+  async saveMoto(m){if(!SB)return saveLocal();const{error}=await SB.from('motos').upsert(toRow(m));return error?fail(error):true},
+  async saveMotos(list){if(!SB)return saveLocal();const{error}=await SB.from('motos').upsert(list.map(toRow));return error?fail(error):true},
+  async deleteMoto(m){if(!SB)return saveLocal();const{error}=await SB.from('motos').delete().eq('id',m.id);if(error)return fail(error);await store.removePhotos(m.fotos);return true},
+  async savePromo(p){if(!SB)return saveLocal();const{error}=await SB.from('promos').upsert(promoRow(p));return error?fail(error):true},
+  async deletePromo(p){if(!SB)return saveLocal();const{error}=await SB.from('promos').delete().eq('id',p.id);return error?fail(error):true},
+  async uploadPhoto(dataUrl,motoId){
+    if(!SB)return dataUrl;
+    const blob=await (await fetch(dataUrl)).blob();
+    const path=`${motoId}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+    const{error}=await SB.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
+    if(error)throw error;
+    return SB.storage.from('fotos').getPublicUrl(path).data.publicUrl;
+  },
+  async removePhotos(urls){
+    if(!SB||!urls?.length)return;
+    const paths=urls.map(u=>(u.split('/object/public/fotos/')[1]||'')).filter(Boolean).map(decodeURIComponent);
+    if(paths.length)await SB.storage.from('fotos').remove(paths);
   }
-  if(!DATA) DATA=structuredClone(DEFAULT_DATA);
+};
+async function boot(){
+  if(SB){
+    try{DATA=await fetchRemote()}catch(e){console.error(e)}
+    if(DATA&&!DATA.motos.length&&!DATA.promos.length)DATA=null; // base vacía: se muestra el listado inicial
+  }else{
+    DATA=load();
+    if(!DATA){try{const r=await fetch('inventario.json',{cache:'no-store'});if(r.ok)DATA=await r.json()}catch(e){}}
+  }
+  if(!DATA)DATA=structuredClone(DEFAULT_DATA);
+  DATA.promos=(DATA.promos||[]).map(p=>({id:p.id||uid(),...p}));
   renderAll();
   route();
+  if(SB)SB.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){location.hash='#admin';openAdmin(true)}});
 }
 
 /* ============ Utilidades ============ */
@@ -789,35 +835,69 @@ function route(){
 }
 
 /* ============ PANEL ADMINISTRATIVO ============ */
-let admTab='inv', admQ='';
-function openAdmin(){
+let admTab='inv', admQ='', busy=false;
+const LOGO=`<span class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="26" r="6"/><circle cx="31" cy="26" r="6"/><path d="M9 26l7-10h8l7 10M16 16l-2-4h-3M24 16l3-5h4M17 26h6l-3-10"/></svg></span>`;
+async function openAdmin(recovery){
   $('#admin').classList.add('open');document.body.style.overflow='hidden';
+  if(recovery===true)return renderNewPass();
+  if(SB){
+    const{data}=await SB.auth.getSession();
+    if(data.session&&await checkAdmin())return refreshAdmin();
+    return renderLogin();
+  }
   if(sessionStorage.getItem('lcb_admin')==='1')renderAdmin();else renderLogin();
+}
+async function checkAdmin(){const{data,error}=await SB.rpc('is_admin');return !error&&data===true}
+async function refreshAdmin(){
+  if(SB){try{DATA=await fetchRemote();DATA.promos=DATA.promos.map(p=>({...p}))}catch(e){toast('No se pudo cargar el inventario')}}
+  renderAdmin();
 }
 function closeAdmin(){$('#admin').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);renderAll()}
 function renderLogin(){
   $('#admin').innerHTML=`<form class="login" id="loginF"><span class="eyebrow">Los Chillos Bike</span><h3>Panel administrativo</h3>
-    <input type="password" id="pin" placeholder="Clave de acceso" autocomplete="current-password" autofocus>
-    <div class="err" id="err"></div><button class="btn btn-fire">Entrar</button>
+    ${SB?`<input type="email" id="email" placeholder="Correo" autocomplete="username" required>`:''}
+    <input type="password" id="pin" placeholder="${SB?'Contraseña':'Clave de acceso'}" autocomplete="current-password" required>
+    <div class="err" id="err"></div><button class="btn btn-fire" id="loginBtn">Entrar</button>
+    ${SB?`<button type="button" class="btn btn-ghost btn-sm" data-adm="forgot">Olvidé mi contraseña</button>`:''}
     <button type="button" class="btn btn-ghost" data-adm="exit">Volver a la web</button></form>`;
-  $('#loginF').onsubmit=e=>{e.preventDefault();if($('#pin').value===CONFIG.adminPin){sessionStorage.setItem('lcb_admin','1');renderAdmin()}else $('#err').textContent='Clave incorrecta'};
+  ($('#email')||$('#pin')).focus();
+  $('#loginF').onsubmit=async e=>{
+    e.preventDefault();$('#err').textContent='';
+    if(!SB){if($('#pin').value===CONFIG.adminPin){sessionStorage.setItem('lcb_admin','1');renderAdmin()}else $('#err').textContent='Clave incorrecta';return}
+    $('#loginBtn').disabled=true;$('#loginBtn').textContent='Entrando…';
+    const{error}=await SB.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pin').value});
+    if(error){$('#err').textContent='Correo o contraseña incorrectos';$('#loginBtn').disabled=false;$('#loginBtn').textContent='Entrar';return}
+    if(!await checkAdmin()){await SB.auth.signOut();$('#err').textContent='Este usuario no tiene permiso de administrador';$('#loginBtn').disabled=false;$('#loginBtn').textContent='Entrar';return}
+    refreshAdmin();
+  };
+}
+function renderNewPass(){
+  $('#admin').innerHTML=`<form class="login" id="npF"><span class="eyebrow">Los Chillos Bike</span><h3>Nueva contraseña</h3>
+    <input type="password" id="np1" placeholder="Nueva contraseña (mín. 8)" minlength="8" autocomplete="new-password" required>
+    <input type="password" id="np2" placeholder="Repítela" minlength="8" autocomplete="new-password" required>
+    <div class="err" id="err"></div><button class="btn btn-fire">Guardar contraseña</button></form>`;
+  $('#npF').onsubmit=async e=>{e.preventDefault();
+    if($('#np1').value!==$('#np2').value){$('#err').textContent='Las contraseñas no coinciden';return}
+    const{error}=await SB.auth.updateUser({password:$('#np1').value});
+    if(error){$('#err').textContent=error.message;return}
+    toast('Contraseña actualizada');(await checkAdmin())?refreshAdmin():renderLogin();};
 }
 function renderAdmin(){
   const ms=DATA.motos, sold=ms.filter(m=>m.estado==='vendida').length;
   $('#admin').innerHTML=`
   <div class="adm-top"><div class="wrap">
-    <div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="26" r="6"/><circle cx="31" cy="26" r="6"/><path d="M9 26l7-10h8l7 10M16 16l-2-4h-3M24 16l3-5h4M17 26h6l-3-10"/></svg></span><span><b>PANEL <span>ADMIN</span></b><small>${ms.length-sold} disponibles · ${sold} vendidas</small></span></div>
+    <div class="brand">${LOGO}<span><b>PANEL <span>ADMIN</span></b><small>${ms.length-sold} disponibles · ${sold} vendidas</small></span></div>
     <div class="adm-tabs">
       <button class="chip ${admTab==='inv'?'on':''}" data-adm="tab" data-t="inv">Inventario</button>
       <button class="chip ${admTab==='promo'?'on':''}" data-adm="tab" data-t="promo">Promociones</button>
-      <button class="chip ${admTab==='data'?'on':''}" data-adm="tab" data-t="data">Publicar / respaldo</button>
+      <button class="chip ${admTab==='data'?'on':''}" data-adm="tab" data-t="data">${SB?'Cuenta':'Publicar / respaldo'}</button>
       <button class="btn btn-ghost btn-sm" data-adm="exit">Ver web</button>
     </div></div></div>
-  <div class="wrap adm-body">${admTab==='inv'?admInv():admTab==='promo'?admPromo():admData()}</div>`;
+  <div class="wrap adm-body">${SB?'':`<div class="adm-note"><b>Modo demo:</b> la base de datos no está conectada; los cambios se guardan solo en este navegador.</div>`}${admTab==='inv'?admInv():admTab==='promo'?admPromo():admData()}</div>`;
   const qi=$('#admQ'); if(qi){qi.value=admQ;qi.oninput=e=>{admQ=e.target.value;$('#invBody').innerHTML=invRows()}}
 }
 function admInv(){
-  return `<div class="adm-tools"><div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="admQ" placeholder="Buscar en inventario…"></div>
+    return `<div class="adm-tools"><div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="admQ" placeholder="Buscar en inventario…"></div>
     <button class="btn btn-fire btn-sm" data-adm="new">+ Agregar moto</button></div>
     <div style="overflow-x:auto"><table class="inv"><thead><tr><th></th><th>Moto</th><th class="hide-m">Tipo</th><th class="hide-m">cc</th><th>Precio (USD)</th><th>Estado</th><th></th></tr></thead>
     <tbody id="invBody">${invRows()}</tbody></table></div>`;
@@ -826,7 +906,7 @@ function invRows(){
   const q=admQ.toLowerCase();
   return DATA.motos.filter(m=>!q||(title(m)+' '+m.color).toLowerCase().includes(q)).map(m=>`<tr>
     <td><div class="thumb">${photoOrArt(m)}</div></td>
-    <td><b>${esc(title(m))}</b>${m.color?`<br><small style="color:var(--dim)">${esc(m.color)}</small>`:''}${m.destacada?' <span class="pill-s ok">★</span>':''}</td>
+    <td><b>${esc(title(m))}</b>${m.color?`<br><small style="color:var(--dim)">${esc(m.color)}</small>`:''}${m.destacada?' <span class="pill-s ok">★</span>':''}${m.fotos?.length?` <small style="color:var(--dim)">· ${m.fotos.length} foto${m.fotos.length>1?'s':''}</small>`:''}</td>
     <td class="hide-m">${TYPES[m.tipo]?.short||''}</td><td class="hide-m">${m.cc||''}</td>
     <td><input class="p" type="number" min="0" step="10" value="${m.precio??''}" placeholder="Consultar" data-price="${m.id}"></td>
     <td><span class="pill-s ${m.estado==='vendida'?'no':'ok'}">${m.estado==='vendida'?'Vendida':'Disponible'}</span></td>
@@ -838,10 +918,17 @@ function invRows(){
 function admPromo(){
   const ps=DATA.promos||[];
   return `<div class="adm-tools"><p style="color:var(--muted);flex:1">Las promociones activas aparecen en una barra arriba de la web y en su propia sección.</p><button class="btn btn-fire btn-sm" data-adm="newpromo">+ Nueva promoción</button></div>
-   <div class="promos">${ps.map((p,i)=>`<div class="promo"><span class="until">${p.activa===false?'Pausada':p.hasta?'Hasta '+esc(p.hasta):'Sin fecha de fin'}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
-     <div class="row-acts" style="justify-content:flex-start"><button data-adm="editpromo" data-i="${i}">Editar</button><button data-adm="togglepromo" data-i="${i}">${p.activa===false?'Activar':'Pausar'}</button><button class="del" data-adm="delpromo" data-i="${i}">Eliminar</button></div></div>`).join('')||'<p class="empty">Aún no hay promociones.</p>'}</div>`;
+   <div class="promos">${ps.map(p=>`<div class="promo"><span class="until">${p.activa===false?'Pausada':p.hasta?'Hasta '+esc(p.hasta):'Sin fecha de fin'}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
+     <div class="row-acts" style="justify-content:flex-start"><button data-adm="editpromo" data-p="${p.id}">Editar</button><button data-adm="togglepromo" data-p="${p.id}">${p.activa===false?'Activar':'Pausar'}</button><button class="del" data-adm="delpromo" data-p="${p.id}">Eliminar</button></div></div>`).join('')||'<p class="empty">Aún no hay promociones.</p>'}</div>`;
 }
 function admData(){
+  if(SB)return `<div class="adm-note" style="background:#0d2016;border-color:#1c5a34;color:#a7f3c4"><b>Conectado:</b> cada cambio que guardas se publica al instante para todos los clientes.</div>
+   <div class="hero-cta">
+     <button class="btn btn-ghost" data-adm="chpass">Cambiar mi contraseña</button>
+     <button class="btn btn-ghost" data-adm="export">Descargar respaldo (JSON)</button>
+     <label class="btn btn-ghost" style="cursor:pointer">Restaurar desde respaldo<input type="file" accept="application/json" id="impF" hidden></label>
+     <button class="btn btn-fire" data-adm="logout">Cerrar sesión</button>
+   </div>`;
   return `<div class="adm-note"><b>Importante:</b> los cambios del panel se guardan en <b>este navegador</b>. Para que todos los clientes los vean, pulsa <b>“Descargar inventario.json”</b> y sube ese archivo junto a la página web (misma carpeta que <code>index.html</code>). La web lo cargará automáticamente.</div>
    <div class="hero-cta">
      <button class="btn btn-fire" data-adm="export">Descargar inventario.json</button>
@@ -851,9 +938,10 @@ function admData(){
    </div>`;
 }
 
+let _draftFotos=[], _draftId='';
 function motoForm(m){
   const isNew=!m; m=m||{id:'',marca:'',modelo:'',cc:'',color:'',tipo:'trail',precio:null,precioAntes:null,estado:'disponible',destacada:false,fotos:[],extras:[],descripcion:'',anio:'',km:''};
-  window._draftFotos=[...(m.fotos||[])];
+  _draftFotos=[...(m.fotos||[])]; _draftId=m.id||('moto-'+uid().slice(0,8));
   $('#dlgBox').innerHTML=`<h3>${isNew?'Agregar moto':'Editar '+esc(title(m))}</h3>
   <form class="form" id="mf">
     <label>Marca<input name="marca" required value="${esc(m.marca)}" list="brandList"></label>
@@ -874,64 +962,92 @@ function motoForm(m){
   </form>
   <div class="end"><button class="btn btn-ghost" data-adm="cancel">Cancelar</button><button class="btn btn-fire" data-adm="savemoto" data-id="${m.id}">Guardar</button></div>`;
   drawPhotos(); $('#dlg').classList.add('open');
-  $('#photoIn').onchange=async e=>{for(const f of e.target.files){_draftFotos.push(await shrink(f))}drawPhotos();e.target.value=''};
+  $('#photoIn').onchange=async e=>{
+    const files=[...e.target.files];e.target.value='';
+    for(const f of files){
+      const tmp='uploading';_draftFotos.push(tmp);drawPhotos();
+      try{const url=await store.uploadPhoto(await shrink(f),_draftId);_draftFotos[_draftFotos.indexOf(tmp)]=url}
+      catch(err){_draftFotos.splice(_draftFotos.indexOf(tmp),1);fail(err)}
+      drawPhotos();
+    }
+  };
 }
 function drawPhotos(){
-  $('#photos').innerHTML=_draftFotos.map((f,i)=>`<div class="ph"><img src="${f}" alt=""><button type="button" data-adm="rmphoto" data-i="${i}" aria-label="Quitar">×</button></div>`).join('')+`<label class="add" for="photoIn">+ Subir<br>fotos</label>`;
+  $('#photos').innerHTML=_draftFotos.map((f,i)=>f==='uploading'
+    ?`<div class="ph" style="display:grid;place-items:center;color:var(--dim);font-size:.75rem">Subiendo…</div>`
+    :`<div class="ph"><img src="${f}" alt=""><button type="button" data-adm="rmphoto" data-i="${i}" aria-label="Quitar">×</button>${i?`<button type="button" data-adm="mainphoto" data-i="${i}" style="left:4px;right:auto" title="Hacer principal" aria-label="Hacer principal">★</button>`:''}</div>`).join('')+`<label class="add" for="photoIn">+ Subir<br>fotos</label>`;
 }
-function shrink(file,max=1280,q=.78){
+function shrink(file,max=1600,q=.8){
   return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
     const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)});
 }
-function promoForm(i){
-  const p=i!=null?DATA.promos[i]:{titulo:'',texto:'',hasta:'',activa:true};
-  $('#dlgBox').innerHTML=`<h3>${i!=null?'Editar':'Nueva'} promoción</h3>
+function promoForm(id){
+  const p=id?DATA.promos.find(x=>x.id===id):{titulo:'',texto:'',hasta:'',activa:true};
+  $('#dlgBox').innerHTML=`<h3>${id?'Editar':'Nueva'} promoción</h3>
    <form class="form" id="pf"><label class="full">Título<input name="titulo" required value="${esc(p.titulo)}" placeholder="Ej: Matrícula gratis en motos trail"></label>
    <label class="full">Detalle<textarea name="texto" rows="3">${esc(p.texto)}</textarea></label>
    <label>Válida hasta (opcional)<input type="date" name="hasta" value="${esc(p.hasta)}"></label></form>
-   <div class="end"><button class="btn btn-ghost" data-adm="cancel">Cancelar</button><button class="btn btn-fire" data-adm="savepromo" data-i="${i??''}">Guardar</button></div>`;
+   <div class="end"><button class="btn btn-ghost" data-adm="cancel">Cancelar</button><button class="btn btn-fire" data-adm="savepromo" data-p="${id||''}">Guardar</button></div>`;
   $('#dlg').classList.add('open');
 }
 function closeDlg(){$('#dlg').classList.remove('open')}
 
-document.addEventListener('change',e=>{
+document.addEventListener('change',async e=>{
   const p=e.target.closest('[data-price]');
-  if(p){const m=DATA.motos.find(x=>x.id===p.dataset.price);m.precio=p.value===''?null:+p.value;save();toast('Precio actualizado')}
-  if(e.target.id==='impF'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.motos))throw 0;DATA=d;DATA.promos=DATA.promos||[];save();renderAdmin();toast('Inventario importado')}).catch(()=>toast('Archivo no válido'))}
+  if(p){const m=DATA.motos.find(x=>x.id===p.dataset.price);const old=m.precio;m.precio=p.value===''?null:+p.value;
+    if(await store.saveMoto(m))toast('Precio actualizado');else{m.precio=old;p.value=old??''}}
+  if(e.target.id==='impF'){const f=e.target.files[0];if(!f)return;
+    try{const d=JSON.parse(await f.text());if(!Array.isArray(d.motos))throw 0;
+      if(SB&&!confirm(`Se guardarán ${d.motos.length} motos y ${(d.promos||[]).length} promociones en la base de datos. ¿Continuar?`))return;
+      d.promos=(d.promos||[]).map(x=>({...x,id:x.id||uid()}));
+      if(SB){if(!await store.saveMotos(d.motos))return;for(const x of d.promos)await store.savePromo(x);await refreshAdmin()}
+      else{DATA=d;saveLocal();renderAdmin()}
+      toast('Inventario importado')}catch(err){toast('Archivo no válido')}}
 });
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-adm]'); if(!b)return;
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-adm]'); if(!b||busy)return;
   const a=b.dataset.adm, id=b.dataset.id, m=id&&DATA.motos.find(x=>x.id===id);
-  switch(a){
+  const P=b.dataset.p&&DATA.promos.find(x=>x.id===b.dataset.p);
+  busy=true;try{switch(a){
     case 'exit':closeAdmin();break;
     case 'tab':admTab=b.dataset.t;renderAdmin();break;
     case 'new':motoForm();break;
     case 'edit':motoForm(m);break;
-    case 'sold':m.estado=m.estado==='vendida'?'disponible':'vendida';save();renderAdmin();toast(m.estado==='vendida'?'Marcada como vendida':'Disponible otra vez');break;
-    case 'del':if(confirm(`¿Eliminar ${title(m)} del inventario?`)){DATA.motos=DATA.motos.filter(x=>x!==m);save();renderAdmin();toast('Moto eliminada')}break;
+    case 'sold':{const old=m.estado;m.estado=old==='vendida'?'disponible':'vendida';
+      if(await store.saveMoto(m)){renderAdmin();toast(m.estado==='vendida'?'Marcada como vendida':'Disponible otra vez')}else m.estado=old;break}
+    case 'del':if(confirm(`¿Eliminar ${title(m)} del inventario?`)&&await store.deleteMoto(m)){DATA.motos=DATA.motos.filter(x=>x!==m);if(!SB)saveLocal();renderAdmin();toast('Moto eliminada')}break;
     case 'cancel':closeDlg();break;
     case 'rmphoto':_draftFotos.splice(+b.dataset.i,1);drawPhotos();break;
+    case 'mainphoto':{const [f]=_draftFotos.splice(+b.dataset.i,1);_draftFotos.unshift(f);drawPhotos();break}
+    case 'forgot':{const em=$('#email').value.trim();if(!em){$('#err').textContent='Escribe tu correo primero';break}
+      const{error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#admin'});
+      $('#err').textContent=error?error.message:'Te enviamos un correo para crear una nueva contraseña.';break}
+    case 'chpass':renderNewPass();break;
     case 'savemoto':{
-      const f=$('#mf');if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));
+      if(_draftFotos.includes('uploading')){toast('Espera a que terminen de subir las fotos');break}
+      const f=$('#mf');if(!f.reportValidity())break;const v=Object.fromEntries(new FormData(f));
       const obj={marca:v.marca.trim(),modelo:v.modelo.trim(),cc:+v.cc||0,tipo:v.tipo,color:v.color.trim(),estado:v.estado,
         precio:v.precio===''?null:+v.precio,precioAntes:v.precioAntes===''?null:+v.precioAntes,anio:v.anio.trim(),km:v.km===''?'':+v.km,
-        extras:v.extras.split('\n').map(s=>s.trim()).filter(Boolean),descripcion:v.descripcion.trim(),destacada:!!v.destacada,fotos:_draftFotos};
-      if(id){Object.assign(DATA.motos.find(x=>x.id===id),obj)}else{DATA.motos.unshift({id:slug(obj.marca+' '+obj.modelo)+'-'+Date.now().toString(36),...obj})}
-      if(save()){closeDlg();renderAdmin();toast('Guardado')}
-      break;}
+        extras:v.extras.split('\n').map(s=>s.trim()).filter(Boolean),descripcion:v.descripcion.trim(),destacada:!!v.destacada,fotos:[..._draftFotos]};
+      b.disabled=true;b.textContent='Guardando…';
+      if(id){const cur=DATA.motos.find(x=>x.id===id);const removed=(cur.fotos||[]).filter(u=>!obj.fotos.includes(u));
+        const next={...cur,...obj};if(await store.saveMoto(next)){Object.assign(cur,next);if(!SB)saveLocal();await store.removePhotos(removed);closeDlg();renderAdmin();toast('Guardado')}}
+      else{const minO=Math.min(0,...DATA.motos.map(x=>x.orden||0));const nm={id:_draftId,orden:minO-1,...obj};
+        if(await store.saveMoto(nm)){DATA.motos.unshift(nm);if(!SB)saveLocal();closeDlg();renderAdmin();toast('Moto agregada')}}
+      b.disabled=false;b.textContent='Guardar';break;}
     case 'newpromo':promoForm(null);break;
-    case 'editpromo':promoForm(+b.dataset.i);break;
-    case 'togglepromo':{const p=DATA.promos[+b.dataset.i];p.activa=p.activa===false;save();renderAdmin();break}
-    case 'delpromo':if(confirm('¿Eliminar esta promoción?')){DATA.promos.splice(+b.dataset.i,1);save();renderAdmin()}break;
-    case 'savepromo':{const f=$('#pf');if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));
-      const p={titulo:v.titulo.trim(),texto:v.texto.trim(),hasta:v.hasta,activa:true};DATA.promos=DATA.promos||[];
-      if(b.dataset.i!==''){Object.assign(DATA.promos[+b.dataset.i],p)}else DATA.promos.unshift(p);
-      save();closeDlg();renderAdmin();toast('Promoción guardada');break;}
-    case 'export':{const blob=new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='inventario.json';l.click();URL.revokeObjectURL(u);break}
+    case 'editpromo':promoForm(P.id);break;
+    case 'togglepromo':{P.activa=P.activa===false;if(await store.savePromo(P))renderAdmin();else P.activa=!P.activa;break}
+    case 'delpromo':if(confirm('¿Eliminar esta promoción?')&&await store.deletePromo(P)){DATA.promos=DATA.promos.filter(x=>x!==P);if(!SB)saveLocal();renderAdmin()}break;
+    case 'savepromo':{const f=$('#pf');if(!f.reportValidity())break;const v=Object.fromEntries(new FormData(f));
+      const cur=b.dataset.p?DATA.promos.find(x=>x.id===b.dataset.p):null;
+      const p={id:cur?.id||uid(),titulo:v.titulo.trim(),texto:v.texto.trim(),hasta:v.hasta,activa:cur?cur.activa!==false:true};
+      if(await store.savePromo(p)){if(cur)Object.assign(cur,p);else DATA.promos.unshift(p);if(!SB)saveLocal();closeDlg();renderAdmin();toast('Promoción guardada')}break;}
+    case 'export':{const blob=new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=`inventario-${new Date().toISOString().slice(0,10)}.json`;l.click();URL.revokeObjectURL(u);break}
     case 'reset':if(confirm('Esto borra los cambios guardados en este navegador y vuelve al listado original. ¿Continuar?')){localStorage.removeItem(CONFIG.storageKey);DATA=structuredClone(DEFAULT_DATA);renderAdmin();toast('Inventario restaurado')}break;
-    case 'logout':sessionStorage.removeItem('lcb_admin');closeAdmin();break;
-  }
+    case 'logout':if(SB)await SB.auth.signOut();sessionStorage.removeItem('lcb_admin');closeAdmin();break;
+  }}finally{busy=false}
 });
 
 boot();
