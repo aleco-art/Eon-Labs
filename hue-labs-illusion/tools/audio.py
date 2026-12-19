@@ -130,7 +130,7 @@ music += np.stack([air, np.roll(air, 977)], 1)
 
 # sparse computational arpeggio under scenes 3 and 4 (chord tones, soft)
 for i, t in enumerate(np.arange(22.6, 48.6, 0.3125)):
-    if rng.random() < .5: continue
+    if rng.random() < .7: continue
     if T['diag'] - .2 < t < T['explain']: continue          # hold back while the misconception is named
     ch = [c for c in CHORDS if c[0] <= t < c[1]][-1]
     f = note(rng.choice(ch[3])) * 2
@@ -153,10 +153,6 @@ add(sfx, glass(note('D5')), .3, 0, .08)
 for i, t in enumerate(cues['typing']):            # the question being typed
     if i % 2 == 0: add(sfx, click(.007, 4000, 11000), t, .2 + rng.uniform(-.1, .1), .035)
 add(sfx, tap(), T['qEnd'] + .1, .25, .07)          # sent
-for i, t in enumerate(cues['answerWords']):        # the answer streams in, fluently
-    if i % 3 == 0: add(sfx, blip(rng.uniform(1700, 2600), .03) * .6, t, rng.uniform(-.3, .3), .022)
-for n in range(4, 15):                              # the AI lattice's pulse
-    if 2.7 < n / .7 < 10.2: add(sfx, sm(blip(1760, .03) * .5, click(.01, 1500, 5000) * .3), n / .7, -.4, .022)
 for k, t in enumerate(cues['lit']):                 # each connection lights up
     add(sfx, mallet(note(['D5', 'E5', 'F#5', 'A5', 'B5', 'C#6'][k]), .7, .2), t + .25, (k - 2.5) * .15, .06)
 add(sfx, glass(note('A5'), 1.8, .55), T['complete'], -.1, .08)   # "feels complete"
@@ -169,22 +165,14 @@ add(sfx, tap(), T['tap2'], .3, .09)
 add(sfx, click(.02, 600, 3000), T['rel2'] - .05, -.3, .06)          # release
 add(sfx, thud(), T['land2'], -.3, .30)                               # one sound: both land together
 add(sfx, pluck_muted(note('F4')), T['land2'] + .1, .3, .08)          # ✗ prediction
-add(sfx, glass(note('B5'), 1.2, .3), T['land2'] + .16, .3, .05)       # ✓ same time
-# the reveal: a scan exposes the gaps beneath the apparently complete structure
-add(sfx, whoosh(.9, 500, 3000), T['reveal'] + .2, .3, .03)                     # back to the network
-t_ = tvec(1.3); sweep = np.sin(2 * np.pi * np.cumsum(420 * 2 ** (t_ / 1.3)) / SR) * np.sin(np.pi * t_ / 1.3) ** 2
-add(sfx, sosfilt(sos_lp(2400), sweep), T['scan0'], -.2, .035)
-add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['scan0'] + .25, 0, .24)
-for k in range(2): add(sfx, blip(620 - 90 * k, .09, crush=4) * .7, T['scan0'] + .55 + k * .3, (-.3, .25)[k], .03)
+# the reveal: without the explanation, the lent links drain away
+add(sfx, whoosh(.9, 500, 3000), T['reveal'] + .2, .3, .03)                     # back to the map
+add(sfx, swell([note('D3'), note('D#3')], 3.2, .9, 1.8, 700), T['scan0'], 0, .24)
 
 # ------------------------------------------------------------------ scene 3
 for i, t0 in enumerate(T['col']):
     add(sfx, mallet(note(['B4', 'D5', 'F#5'][i]), .7, .2), t0, (i - 1) * .45, .08)
-add(sfx, glass(note('A5'), 1.0, .3), T['marks'], -.45, .05)                       # ✓ seen it
-add(sfx, pluck_muted(note('E4')), T['marks'] + .3, 0, .07)                        # ? explain why
-add(sfx, pluck_muted(note('C4')), T['marks'] + .6, .45, .08)                      # ✗ new case
 add(sfx, swell([note('E5'), note('A5'), note('B5')], 3.4, 1.1, 1.8, 5200), T['veil'] - .2, 0, .10)   # a glossy sheen
-for k in range(10): add(sfx, glass(note(['E6', 'B5', 'A5', 'E6', 'F#6'][k % 5]), .6, .14), T['veil'] + .1 + k * .14, rng.uniform(-.6, .6), .018)
 
 # ------------------------------------------------------------------ scene 4
 add(sfx, glass(note('F#5'), 1.0, .3), T['s4'] + .25, .3, .05)
@@ -193,18 +181,14 @@ add(sfx, click(.02, 600, 3000), T['rel4a'] - .05, -.4, .06)
 add(sfx, thud(), T['land4a'], -.4, .28)
 add(sfx, pluck_muted(note('F4')), T['land4a'] + .1, .3, .07)
 add(sfx, swell([note('G3'), note('G#3')], 2.4, .6, 1.4, 800), T['diag'] - .1, 0, .14)     # the misconception, named
-for k in range(3): add(sfx, blip(700, .07, crush=5) * .6, T['diag'] + .45 + k * .67, (-.3, .25, -.1)[k], .02)
-for i in range(3):                                                              # the principle, step by step
-    add(sfx, glass(note(['D5', 'F#5', 'A5'][i]), 1.2, .35), T['explain'] + .3 + i * .55, .35, .06)
-for k in range(2):                                                              # missing links form
-    add(sfx, mallet(note(['E5', 'A5'][k]), .8, .25), T['form0'] + .35 + k * .5, (-.2, .1)[k], .07)
+for k in range(2):                                                              # the missing links form
+    add(sfx, mallet(note(['E5', 'A5'][k]), .8, .25), T['explain'] + .2 + k * .4, (-.2, .1)[k], .07)
 add(sfx, whoosh(1.2, 500, 3500), T['case0'] - .3, 0, .035)
 add(sfx, glass(note('E5'), 1.0, .3), T['case0'] + .3, .3, .05)
 add(sfx, tap(), T['tap4b'], .3, .08)
 add(sfx, click(.02, 600, 3000), T['rel4b'] - .05, -.4, .06)
 add(sfx, thud(.45) * .8, T['land4'], -.35, .22)                                  # Moon: same moment
 for j, nm in enumerate(['A5', 'C#6', 'E6']): add(sfx, glass(note(nm), 1.6, .45), T['land4'] + .12 + j * .09, .3, .06)
-add(sfx, mallet(note('D5'), .9, .3), T['land4'] + .55, .2, .07)                    # new link to the case
 # resolution: two tones beat against each other, slowing into unison as understanding becomes coherent
 i0, i1 = int((T['diag'] - .2) * SR), int(48.6 * SR); tt = t_all[i0:i1]
 x = np.clip((tt - T['explain']) / (T['land4'] + .2 - T['explain']), 0, 1); s_ = np.where(x < .5, 4 * x ** 3, 1 - (-2 * x + 2) ** 3 / 2)
