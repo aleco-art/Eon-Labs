@@ -69,6 +69,9 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('fotos', 'fotos', true, 5242880, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do nothing;
 
+drop policy if exists "fotos leer admin" on storage.objects;
+create policy "fotos leer admin" on storage.objects for select to authenticated
+  using (bucket_id = 'fotos' and public.is_admin());  -- necesario para poder borrar
 drop policy if exists "fotos subir admin" on storage.objects;
 create policy "fotos subir admin" on storage.objects for insert to authenticated
   with check (bucket_id = 'fotos' and public.is_admin());
